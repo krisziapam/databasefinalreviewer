@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL MO, SAGOT MO: Database Finals Survival Arcade</title>
+<style>
+:root{--bg:#0e1020;--bg2:#161a33;--card:#1c2040;--ink:#eef0ff;--mut:#a3aad0;--pri:#8b6cff;--pri2:#5ad1ff;--ok:#2ee59d;--bad:#ff5c7a;--warn:#ffd25c;--line:#2f3566;--code:#0a0c1a;--sh:0 8px 24px #0006}
+[data-theme=light]{--bg:#f3f5ff;--bg2:#e9ecff;--card:#fff;--ink:#1a1f45;--mut:#5a6290;--pri:#6a4cf0;--pri2:#0b8fd1;--ok:#0b8f5e;--bad:#d6334f;--warn:#9a6d00;--line:#d2d8f5;--code:#f0f2ff;--sh:0 8px 24px #3a3f7a22}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 600px at 10% -10%,#2a2170 0,transparent 60%),var(--bg);color:var(--ink);min-height:100vh}
+[data-theme=light] body{background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:940px;margin:auto;padding:8px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.3px;margin-right:auto;font-size:1rem}
+.logo small{display:block;font-weight:600;color:var(--mut);font-size:.7rem}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.wrap{max-width:940px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+h1,h2,h3{line-height:1.2;margin:.2em 0 .5em}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:.95rem;cursor:pointer;transition:transform .1s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{padding:6px 10px;font-size:.8rem;border-radius:9px}
+.btn.on{background:var(--pri2);color:#06121f}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mode{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);cursor:pointer;font-size:.9rem}
+.mode:hover{border-color:var(--pri)}.mode b{display:block;font-size:1.05rem;margin-bottom:2px}
+label{display:block;font-size:.8rem;color:var(--mut);font-weight:700}
+select,input[type=text]{width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:1rem}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-size:.75rem;font-weight:700;margin-right:6px;color:var(--mut)}
+.mut{color:var(--mut);font-size:.9rem}
+.note{border-left:4px solid var(--warn);background:var(--bg2);padding:10px 12px;border-radius:10px;font-size:.88rem}
+.bar{height:12px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .4s}
+.bar.red .fill{background:linear-gradient(90deg,#ff5c7a,#ffb35c)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;font-weight:700;font-size:.9rem}
+.stats .btn{margin-left:auto}
+.stage{display:flex;gap:12px;align-items:center;margin:8px 0}
+.catw{position:relative;width:96px;flex:none}
+.cat{width:96px;height:96px;display:block;overflow:visible}
+.cemo{position:absolute;right:-8px;top:-10px;font-size:26px;animation:pop .5s}
+.bub{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;position:relative;font-size:.95rem;flex:1}
+.bub:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.cat .en,.cat .eh,.cat .ej,.cat .es,.cat .ex,.cat .mn,.cat .mh,.cat .ms{display:none}
+.cat[data-m=idle] .en,.cat[data-m=judge] .ej,.cat[data-m=happy] .eh,.cat[data-m=excited] .eh,.cat[data-m=sad] .es,.cat[data-m=resign] .ex,.cat[data-m=idle] .mn,.cat[data-m=judge] .mn,.cat[data-m=happy] .mh,.cat[data-m=excited] .mh,.cat[data-m=sad] .ms,.cat[data-m=resign] .ms{display:inline}
+.cat[data-m=idle]{animation:bob 3s ease-in-out infinite}
+.cat[data-m=happy]{animation:jump .6s ease 2}
+.cat[data-m=excited]{animation:dance .35s ease infinite alternate}
+.cat[data-m=sad]{animation:shake .5s ease 2}
+.cat[data-m=judge]{animation:tilt 1s ease forwards}
+.cat[data-m=resign]{animation:slump 1s ease forwards}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes jump{50%{transform:translateY(-16px)}}
+@keyframes dance{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-8px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes tilt{to{transform:rotate(-12deg)}}
+@keyframes slump{to{transform:translateY(8px) rotate(6deg);filter:grayscale(.6)}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.qt{font-size:1.1rem;font-weight:700;margin:8px 0}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+code{background:var(--code);padding:1px 6px;border-radius:6px;font:.9em ui-monospace,Consolas,monospace;border:1px solid var(--line)}
+.oc{font:14px/1.45 ui-monospace,Consolas,monospace;word-break:break-word}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;font-size:1rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt .ol{flex:none;width:28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.opt.sel{border-color:var(--pri2);background:color-mix(in srgb,var(--pri2) 15%,var(--bg2))}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg2))}
+.opt.badc{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--bg2))}
+.opt.dim{opacity:.55}.opt.elim{opacity:.3;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.blanks{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.lb{width:32px;height:40px;border-bottom:3px solid var(--pri);display:grid;place-items:center;font:800 1.2rem ui-monospace,monospace;background:var(--bg2);border-radius:6px 6px 0 0}
+.lb.g{border-color:var(--ok);color:var(--ok)}.lb.b{border-color:var(--bad);color:var(--bad)}
+.gap{width:18px}
+.fbk{border-radius:16px;padding:14px;margin-top:12px;border:2px solid var(--line);background:var(--bg2)}
+.fbk.g{border-color:var(--ok)}.fbk.b{border-color:var(--bad)}
+.fbk h3{margin-top:0}.gc{color:var(--ok)}
+.memo{background:var(--card);border-left:4px solid var(--warn);padding:8px 12px;border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.jump{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.jump button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:700;cursor:pointer}
+.jump button.a{background:var(--pri);color:#fff}.jump button.c{outline:2px solid var(--pri2)}
+.big{font-size:2.4rem;font-weight:900}
+.badges{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.bdg{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.bdg.lock{opacity:.45;filter:grayscale(1)}
+.fcard{min-height:230px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,var(--card),var(--bg2));border:2px solid var(--pri);border-radius:20px;padding:20px;cursor:pointer;animation:pop .25s}
+.fcard h2{font-size:1.7rem}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;font-size:.88rem;text-align:left;vertical-align:top}
+th{background:var(--bg2)}
+.tw{overflow-x:auto}
+summary{cursor:pointer;font-weight:900;font-size:1.15rem}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20;max-width:90vw;text-align:center}
+#toast.s{opacity:1}
+.viz{background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:12px;margin:12px 0;text-align:center}
+.vc{margin:8px 0 0;font-size:.85rem;color:var(--mut)}
+.vb{border:2px solid var(--pri);border-radius:10px;padding:8px;display:inline-block;font:13px ui-monospace,monospace}
+.v-in{border-color:var(--ok);margin:4px;animation:glow 1.6s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 transparent}to{box-shadow:0 0 12px var(--ok)}}
+.win{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--pri2);border-radius:10px;padding:8px 12px;font-size:1.4rem}
+.rows{display:flex;flex-direction:column;font-size:.8rem;text-align:left}
+.rows i{font-style:normal;animation:fi 3s infinite}.rows i:nth-child(2){animation-delay:.5s}.rows i:nth-child(3){animation-delay:1s}
+@keyframes fi{0%{opacity:0;transform:translateX(-8px)}20%,80%{opacity:1;transform:none}100%{opacity:0}}
+.pc{display:grid;place-items:center;min-height:40px}
+.pc>span{grid-area:1/1;animation:swA 4s infinite}.pc>span+span{animation-name:swB}
+@keyframes swA{0%,45%{opacity:1}55%,100%{opacity:0}}
+@keyframes swB{0%,45%{opacity:0}55%,100%{opacity:1}}
+.dom{display:flex;gap:12px;justify-content:center;align-items:flex-end;height:64px}
+.dom i{width:10px;height:46px;background:var(--pri);border-radius:2px;transform-origin:bottom left;animation:fall 3s infinite}
+.dom i:nth-of-type(2){animation-delay:.25s}.dom i:nth-of-type(3){animation-delay:.5s}.dom i:nth-of-type(4){animation-delay:.75s}
+@keyframes fall{0%,10%{transform:rotate(0)}35%,85%{transform:rotate(72deg)}100%{transform:rotate(0)}}
+.bk,.cc,.dl,.sg,.lp,.dr,.at{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:1.05rem}
+.mv{display:inline-block;animation:mvR 2.4s infinite}.mv.l{animation-name:mvL}
+@keyframes mvR{0%{transform:translateX(-26px);opacity:.2}60%{transform:translateX(26px);opacity:1}100%{transform:translateX(26px);opacity:0}}
+@keyframes mvL{0%{transform:translateX(26px);opacity:.2}60%{transform:translateX(-26px);opacity:1}100%{transform:translateX(-26px);opacity:0}}
+.at i{font-style:normal;padding:4px 8px;border-radius:8px;background:var(--card);animation:rbk 4s infinite;font-size:.9rem}
+@keyframes rbk{0%,55%{opacity:1;transform:none}75%,100%{opacity:.15;transform:scale(.85)}}
+.at b,.dr .rb{animation:appear 4s infinite}
+@keyframes appear{0%,55%{opacity:0}70%,100%{opacity:1}}
+.dl .a{animation:nR 1.2s infinite alternate}.dl .b{animation:nL 1.2s infinite alternate}
+@keyframes nR{to{transform:translateX(10px)}}@keyframes nL{to{transform:translateX(-10px)}}
+.spin{display:inline-block;animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.cc span{animation:bump 1.2s infinite}.cc span:nth-child(2){animation-delay:.3s}.cc span:nth-child(3){animation-delay:.6s}
+@keyframes bump{50%{transform:translateY(-8px) scale(1.15)}}
+.lp .key{animation:wig 1s infinite alternate}@keyframes wig{to{transform:rotate(8deg)}}
+.lp s{opacity:.5}
+.dr .un{animation:fi 4s infinite;font-style:normal}
+body.noanim *,body.noanim *:before{animation:none!important;transition:none!important}
+body.noanim .pc>span+span,body.noanim .dr .rb{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pc>span+span,.dr .rb{display:none}}
+@media (max-width:560px){.catw,.cat{width:72px;height:72px}.big{font-size:2rem}.lb{width:26px;height:36px;font-size:1rem}.hin{gap:5px}.logo small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+<div class="logo">🐱 SQL MO, SAGOT MO<small>Database Finals Survival Arcade · PUP BSIT</small></div>
+<nav id="nav"></nav>
+<button class="btn g sm" data-a="snd" id="bsnd" title="Sound effects (muted by default)">🔇</button>
+<button class="btn g sm" data-a="ani" id="bani" title="Toggle animations">🎞️</button>
+<button class="btn g sm" data-a="thm" id="bthm" title="Dark / light mode">🌙</button>
+</div></header>
+<main class="wrap" id="app"><noscript>Kailangan ng JavaScript para gumana ang reviewer na ito.</noscript></main>
+<div id="toast"></div>
+<script>
+'use strict';
+/* ====== QUESTION BANK (100): A=Advanced SQL Objects 50 · B=Backup 20 · S=Security & Concurrency 30 ======
+ t topic · f format · d difficulty(1 foundational,2 application,3 challenging) · q question · c code/context · o options · a correct idx · ans accepted answers (fill-in)
+ e explanation · m memory roast · w wrong-option notes · v visual mnemonic · k concept key · oc options are code */
+/*BANK*/
+const BANK=[
+// ---------- A: ADVANCED SQL OBJECTS (50) ----------
+{t:'A',f:'mc',d:1,k:'sub',v:'sub',q:`What is a subquery?`,o:[`A query nested inside another SQL statement`,`A saved SELECT that behaves like a virtual table`,`A block that fires automatically after an INSERT`,`A smaller backup copy of a table`],a:0,e:`Ang {{subquery}} (inner query) ay SELECT na nasa loob ng ibang statement, usually sa WHERE, FROM, o SELECT list. Una itong ina-evaluate para magamit ng outer query.`,m:`Subquery = query sa loob ng query. Parang GC sa loob ng GC: mas maliit, pero kailangan mo pa ring sagutin bago umusad ang main chat.`,w:{1:`Yung "virtual table" ay VIEW, hindi subquery.`,2:`Yung automatic na kumikilos ay TRIGGER, beh.`}},
+{t:'A',f:'fb',d:2,k:'sub',v:'sub',q:`A subquery that returns exactly one value (one row, one column), like {{(SELECT AVG(grade) FROM grades)}}, is called a ____ subquery.`,ans:['SCALAR','SCALAR SUBQUERY','SINGLE-VALUE','SINGLE VALUE'],e:`Ang {{scalar subquery}} ay isang value lang ang ibinabalik, kaya puwede mong gamitin sa comparison gaya ng {{grade > (SELECT AVG(grade) ...)}}.`,m:`Scalar = "isang sagot lang po." Isang row, isang column, walang paligoy-ligoy. Parang sagot ng prof pag late ka na: "Okay."`},
+{t:'A',f:'code',d:1,k:'sub',oc:1,q:`Which query correctly lists students who have at least one enrollment? (Many students are enrolled, so {{enrolled}} has many rows.)`,c:`students(student_id, name)\nenrolled(student_id, course)`,o:[`SELECT name FROM students WHERE student_id IN (SELECT student_id FROM enrolled);`,`SELECT name FROM students WHERE student_id = (SELECT student_id FROM enrolled);`,`SELECT name FROM students WHERE student_id IN SELECT student_id FROM enrolled;`,`SELECT name FROM (SELECT student_id FROM enrolled);`],a:0,e:`{{IN}} ang tamang operator para sa subquery na maraming rows. Ang {{=}} ay mag-e-error (1242) kapag higit isa ang rows; ang pangatlo ay kulang sa parentheses; ang pang-apat ay walang alias at walang {{name}} column.`,m:`Ang "=" ay crush na iisa lang ang gusto. Pag maraming dumating, magwawala si MySQL. Si IN ang barkadang tanggap lahat.`,w:{1:`Parang "=" lang ang kaya mong i-handle na iisa. Maraming rows = Error 1242.`,2:`Kulang ang parentheses ng subquery, beh. Required yan.`,3:`Derived table walang alias, tapos wala pang {{name}}. Double kapalpakan.`}},
+{t:'A',f:'bad',d:2,k:'sub',oc:1,q:`Which statement will produce an ERROR in MySQL?`,o:[`SELECT * FROM (SELECT student_id, AVG(grade) AS avg_g FROM grades GROUP BY student_id) AS t WHERE avg_g < 3;`,`SELECT * FROM (SELECT student_id, AVG(grade) AS avg_g FROM grades GROUP BY student_id) WHERE avg_g < 3;`,`SELECT name FROM students WHERE EXISTS (SELECT 1 FROM grades g WHERE g.student_id = students.student_id);`,`SELECT name, (SELECT COUNT(*) FROM grades g WHERE g.student_id = s.student_id) AS n FROM students s;`],a:1,e:`Sa MySQL, kailangan ng alias ang bawat derived table (subquery sa FROM): Error 1248. Valid ang ibang tatlo.`,m:`Derived table = pansamantalang table na kailangan ng pangalan. Walang alias, walang entry. Parang walang ID sa gate ng PUP.`},
+{t:'A',f:'mc',d:2,k:'sub',v:'sub',q:`What makes a subquery "correlated"?`,o:[`It references a column from the outer query, so it is evaluated for each outer row`,`It returns more than one row`,`It uses two or more tables`,`It is stored in the database with a name`],a:0,e:`Ang {{correlated subquery}} ay umaasa sa outer query (hal. {{g.student_id = s.student_id}}), kaya conceptually ina-evaluate ito per outer row.`,m:`Correlated = tinatanong ang bawat estudyante isa-isa, hindi announcement sa buong klase. Kaya mabagal kapag 40,000 ang enrollees.`,w:{1:`Hindi sa dami ng rows nakikilala ang correlated; sa pag-refer sa outer query.`,3:`Yung may pangalan na stored ay procedure/view, hindi subquery.`}},
+{t:'A',f:'out',d:2,k:'sub',oc:1,q:`What does this query return?`,c:`grades\nstudent_id | subject | grade\n1 | DBA | 1.50\n2 | DBA | 2.00\n3 | DBA | 1.25\n4 | DBA | 3.00\n\nSELECT student_id FROM grades\nWHERE grade < (SELECT AVG(grade) FROM grades);`,o:[`1 and 3`,`2 and 4`,`1, 2 and 3`,`Error 1242: Subquery returns more than 1 row`],a:0,e:`AVG = (1.50 + 2.00 + 1.25 + 3.00) / 4 = 1.9375. Ang grade na mas mababa dito ay 1.50 (id 1) at 1.25 (id 3). Scalar subquery ito kaya walang error.`,m:`Sa PH, mas mababa ang grade = mas maganda. Pero si SQL, numbers lang ang tingin: "mas mababa sa average" ay literal na mas maliit na number, hindi mas magaling na estudyante.`,w:{1:`Baligtad ka, beh. Yan ang mas mataas sa average.`,3:`AVG() ay isang value lang, kaya hindi mag-e-error.`}},
+{t:'A',f:'tf',d:2,k:'sub',q:`True or False: {{WHERE student_id = (SELECT student_id FROM enrolled)}} is always safe, even if {{enrolled}} has many rows.`,o:[`True`,`False`],a:1,e:`False. Ang {{=}} ay inaasahang isang value lang. Kapag higit isa ang ibinalik, Error 1242. Gamitin ang {{IN}} o {{ANY}} kung maraming values.`,m:`Isang "=", isang sagot lang. Pag maraming sumagot sa subquery, sasabog si MySQL: "Subquery returns more than 1 row."`},
+{t:'A',f:'mc',d:3,k:'sub',oc:1,q:`student_id values: students has 1, 2, 3. enrolled.student_id has 1, 2, NULL. What does the query return?`,c:`SELECT name FROM students\nWHERE student_id NOT IN (SELECT student_id FROM enrolled);`,o:[`Only student 3`,`No rows at all`,`All three students`,`An error because of the NULL`],a:1,e:`Ang {{3 NOT IN (1, 2, NULL)}} ay nagiging UNKNOWN, hindi TRUE, dahil sa NULL. Kaya walang row na lumalabas. Mas safe ang {{NOT EXISTS}} o i-filter ang NULL sa subquery.`,m:`NOT IN + NULL = trap. Parang "wala akong ex" pero may "ewan" na hindi mo matukoy kung sino. Unknown pa rin ang resulta, kaya zero ang lumalabas.`,w:{0:`Kung walang NULL, tama sana yan. Pero may NULL, kaya UNKNOWN ang result.`}},
+{t:'A',f:'con',d:1,k:'sub',q:`Which operator checks only whether a subquery returns at least one row?`,o:[`EXISTS`,`ANY`,`ALL`,`DISTINCT`],a:0,e:`Ang {{EXISTS}} ay TRUE kapag may kahit isang row ang subquery; hindi niya tinitingnan ang laman. Kaya madalas {{SELECT 1}} ang nakasulat sa loob.`,m:`EXISTS = "May tao ba sa loob?" Hindi niya tinatanong kung sino, basta may sumagot. Parang nagtatanong ka sa GC kung may nakabasa na ng announcement.`,w:{1:`ANY ay nagko-compare ng value sa mga resulta, hindi lang nagche-check ng existence.`}},
+{t:'A',f:'con',d:3,k:'sub',q:`What does {{price > ALL (SELECT price FROM items WHERE category = 'Snacks')}} mean?`,o:[`price is greater than the highest snack price`,`price is greater than at least one snack price`,`price equals the average snack price`,`price is greater than the lowest snack price only`],a:0,e:`Ang {{> ALL}} ay kailangang mas mataas sa LAHAT ng values, kaya mas mataas sa maximum. Ang {{> ANY}} ay mas mataas sa kahit isa lang (mas mataas sa minimum).`,m:`ALL = lampas sa lahat. Parang gusto mong mas matangkad sa lahat ng kasama mo sa group photo. Dapat mas matangkad ka sa pinakamatangkad.`,w:{1:`Yan ang ANY, beh.`}},
+{t:'A',f:'mc',d:1,k:'view',v:'view',q:`What is a view?`,o:[`A virtual table defined by a stored SELECT`,`A physical copy of a table`,`A stored program that runs automatically on INSERT`,`A user permission`],a:0,e:`Ang {{view}} ay virtual table na batay sa SELECT. Kadalasan hindi siya nag-iimbak ng sariling rows; kinukuha niya ang current data mula sa base table.`,m:`View = virtual table, beh. Mukhang table, ginagamit na parang table, pero walang sariling stored rows. Parang relationship status mong mukhang official pero hindi pala.`,w:{1:`Hindi view ang physical copy. Yan ay table (o backup).`,2:`Yung automatic ay trigger, hindi view.`}},
+{t:'A',f:'fb',d:1,k:'view',v:'view',q:`Complete the statement: {{CREATE ____ v_honors AS SELECT name FROM students WHERE gpa <= 1.75;}}`,ans:['VIEW'],e:`{{CREATE VIEW view_name AS SELECT ...}} ang syntax sa MySQL.`,m:`CREATE VIEW: gumagawa ka ng bintana, hindi ng bahay. Kaya V _ E _ lang ang kailangan mong tandaan.`},
+{t:'A',f:'sc',d:2,k:'view',v:'view',q:`The PUP class officer should see only student names and sections, not GPAs, from the {{students}} table. What is the best approach?`,o:[`Create a view with only name and section, then GRANT SELECT on the view`,`GRANT SELECT on the whole students table`,`Create a trigger that hides the GPA column`,`Copy the table manually every night without the GPA`],a:0,e:`Ang view ay puwedeng mag-expose ng piling columns lang. I-GRANT ang SELECT sa view, hindi sa buong table. Ito ay security at least privilege sa isang move.`,m:`Hindi porket class officer ka, dapat may access ka na sa lahat ng grades. Bintana lang ang ibibigay sa'yo, hindi buong bahay.`,w:{1:`Binigay mo na ang buong grades. Hindi yan least privilege.`,3:`Manual copy tuwing gabi? Outdated agad at nakakapagod. Mas simple ang view.`}},
+{t:'A',f:'tf',d:1,k:'view',v:'view',q:`True or False: A view always stores its own separate copy of the rows.`,o:[`True`,`False`],a:1,e:`False. Ang regular view ay nag-iimbak lang ng definition (SELECT). Kapag ni-query mo, kinukuha niya ang current data mula sa base table.`,m:`View = live feed, hindi photo. Kung naka-screenshot ka ng GC, luma agad. Ang view, laging updated.`},
+{t:'A',f:'out',d:2,k:'view',v:'view',oc:1,q:`What does the last query return?`,c:`products(id, name, price)\n1 | Pen      | 10\n2 | Notebook | 50\n3 | Bag      | 500\n\nCREATE VIEW cheap AS SELECT name, price FROM products WHERE price < 100;\nUPDATE products SET price = 20 WHERE id = 3;\nSELECT COUNT(*) FROM cheap;`,o:[`3`,`2`,`1`,`0`],a:0,e:`Dahil laging tumitingin ang view sa current data, pumasok na rin ang Bag (price 20 < 100). Pen, Notebook, Bag = 3.`,m:`Nag-sale ang Bag mo ng ₱500 → ₱20, kaya pasok na sa "cheap" window. Live ang view, walang paalam.`,w:{1:`Luma ang data mo. Hindi nag-stale ang view.`}},
+{t:'A',f:'bad',d:2,k:'view',oc:1,q:`Which statement is NOT valid MySQL?`,o:[`CREATE OR REPLACE VIEW v_honors AS SELECT name FROM students WHERE gpa <= 1.75;`,`ALTER VIEW v_honors AS SELECT name, gpa FROM students WHERE gpa <= 1.75;`,`DROP VIEW IF EXISTS v_honors;`,`DELETE VIEW v_honors;`],a:3,e:`Walang {{DELETE VIEW}}. Ang tamang pagtanggal ng view ay {{DROP VIEW}}. Ang DELETE ay para sa rows.`,m:`DELETE = tanggal ng rows. DROP = tanggal ng object. "DELETE VIEW" ay parang breakup text na hindi valid ang format.`},
+{t:'A',f:'mc',d:3,k:'view',q:`A view is defined as {{SELECT * FROM students WHERE program = 'BSIT' WITH CHECK OPTION}}. What happens when you INSERT a row with program = 'BSCS' through the view?`,o:[`The INSERT is rejected with an error`,`The row is inserted but hidden from the view`,`The row is inserted and the view's condition changes automatically`,`The row is inserted into a new table`],a:0,e:`Ang {{WITH CHECK OPTION}} ay nagpapatupad na ang INSERT/UPDATE sa pamamagitan ng view ay dapat pumasa sa WHERE condition ng view. Kung hindi, rejected.`,m:`WITH CHECK OPTION = guard ng bintana. Hindi puwedeng pumasok ang BSCS sa BSIT window, kahit anong pilit ng "kaibigan lang po."`,w:{1:`Yan ang mangyayari kung WALANG check option. Dito, may guard.`}},
+{t:'A',f:'mc',d:2,k:'view',q:`Which view is generally NOT updatable in MySQL?`,o:[`A view defined with SUM() and GROUP BY`,`A view selecting some columns from one table`,`A view with a simple WHERE condition`,`A view that selects all columns from one table`],a:0,e:`Ang view na may aggregate, GROUP BY, DISTINCT, o UNION ay hindi direktang updatable, dahil hindi na malinaw kung aling base row ang babaguhin.`,m:`Pag buod na ang view (SUM/GROUP BY), parang average ng grades mo: hindi mo mababago ang average nang hindi binabago ang mismong mga grade.`},
+{t:'A',f:'con',d:1,k:'view',q:`Which statement shows the SQL definition used to create a view named {{v_honors}}?`,o:[`SHOW CREATE VIEW v_honors;`,`DESCRIBE v_honors;`,`SHOW VIEW v_honors;`,`SELECT VIEW v_honors;`],a:0,e:`{{SHOW CREATE VIEW}} ang nagpapakita ng definition. Ang {{DESCRIBE}} ay column list lang. Wala namang {{SHOW VIEW}} o {{SELECT VIEW}} na ganyan.`,m:`SHOW CREATE VIEW = tingnan ang recipe. DESCRIBE = listahan lang ng ingredients, walang paraan ng pagluluto.`},
+{t:'A',f:'sc',d:3,k:'view',q:`You run {{DROP TABLE products;}} but the view {{cheap}} (based on products) still exists. What happens when you later run {{SELECT * FROM cheap;}}?`,o:[`The view remains defined, but the query fails with an error`,`The view is dropped automatically`,`The view keeps its own copy of the data and still works`,`The view turns into a regular table`],a:0,e:`Hindi awtomatikong nabubura ang view kapag dinrop ang base table. Pero kapag ni-query mo, mag-e-error dahil wala nang table na pagbabasehan.`,m:`Binuwag mo ang bahay, bintana na lang ang naiwan. Nakasabit pa, pero wala ka nang makikita. Error ang sasalubong sa'yo.`,w:{2:`Walang sariling data ang view. Wala nang ibang source.`}},
+{t:'A',f:'con',d:1,k:'proc',v:'proc',q:`Which database object is a named set of SQL statements stored in the database that runs only when you explicitly invoke it with CALL?`,o:[`Stored procedure`,`Trigger`,`View`,`Index`],a:0,e:`Ang {{stored procedure}} ay nire-run sa pamamagitan ng {{CALL procedure_name(...)}}. Hindi siya kusang kumikilos.`,m:`Trigger ang automatic kumikilos. Si Stored Procedure kailangan pang i-CALL. Parang groupmate mong kailangan pang i-tag nang limang beses bago gumalaw.`,w:{1:`Trigger ang kusang gumagana. Ang tanong ay yung kailangang i-CALL.`}},
+{t:'A',f:'fb',d:1,k:'proc',v:'proc',q:`To execute a stored procedure in MySQL, you use the ____ statement.`,ans:['CALL'],e:`Ang syntax ay {{CALL procedure_name(args);}}.`,m:`CALL = gising na, Mingming! Hindi SELECT, hindi RUN, at hindi "please naman po."`},
+{t:'A',f:'code',d:2,k:'proc',oc:1,q:`Assume {{DELIMITER //}} is already set. Which statement correctly creates a procedure with no parameters?`,o:[`CREATE PROCEDURE get_students() BEGIN SELECT * FROM students; END //`,`CREATE PROCEDURE get_students BEGIN SELECT * FROM students; END //`,`CREATE PROC get_students() BEGIN SELECT * FROM students; END //`,`CREATE STORED PROCEDURE get_students() BEGIN SELECT * FROM students; END //`],a:0,e:`Kailangan ang parentheses {{()}} kahit walang parameter. Ang {{PROC}} ay T-SQL, at walang {{CREATE STORED PROCEDURE}} sa MySQL.`,m:`Kahit walang parameter, may () pa rin. Parang kahit wala kang load, nasa phone mo pa rin ang SIM.`,w:{2:`PROC ay SQL Server. Nasa MySQL ka, beh.`,3:`"STORED" ay hindi keyword sa CREATE PROCEDURE.`}},
+{t:'A',f:'mc',d:2,k:'proc',q:`Which parameter mode is used only to send a result back to the caller (its initial value is ignored)?`,o:[`IN`,`OUT`,`INOUT`,`RETURN`],a:1,e:`{{IN}} = papasok na value. {{OUT}} = palabas na value (NULL sa simula). {{INOUT}} = papasok at palabas. Walang {{RETURN}} parameter mode.`,m:`IN = pasok, OUT = labas, INOUT = pasok-labas. Parang gate ng PUP na may guard.`,w:{2:`INOUT ay may input rin. Ang hinahanap ay output lang.`}},
+{t:'A',f:'out',d:2,k:'proc',oc:1,q:`The {{students}} table has 40 rows. What does the final SELECT return?`,c:`CREATE PROCEDURE count_students(OUT total INT)\nBEGIN\n  SELECT COUNT(*) INTO total FROM students;\nEND //\n\nCALL count_students(@t);\nSELECT @t;`,o:[`40`,`NULL`,`1`,`Error: OUT cannot be used with SELECT INTO`],a:0,e:`Ang {{SELECT ... INTO total}} ay nagsusulat sa OUT parameter, na naka-bind sa session variable na {{@t}}. Kaya 40 ang resulta.`,m:`@t ay tupperware mo, nilagyan ng ulam na 40. Pag bubuksan mo, nandiyan na.`},
+{t:'A',f:'sc',d:2,k:'proc',v:'proc',q:`The SIS needs to enroll a student: insert into {{enrollment}}, reduce {{sections.slots}} by 1, and send back a status. The app passes student ID and section ID. What object fits best?`,o:[`A stored procedure with IN parameters and an OUT status`,`A view`,`A trigger on sections`,`An index on student_id`],a:0,e:`Multi-step action na tinatawag ng app na may parameters: classic na stored procedure. Hindi puwede ang view (read-only definition), at ang trigger ay hindi tinatawag nang may parameters.`,m:`Enrollment sa PUP ay maraming pirma at proseso. Ganyan ang procedure: sunud-sunod na steps na isang CALL lang.`,w:{1:`View lang ang tinitingnan. Hindi gumagawa ng multi-step transaction.`,2:`Trigger ay kusa, walang parameters mula sa app.`}},
+{t:'A',f:'bad',d:3,k:'proc',oc:1,q:`Which IF block is INVALID in MySQL stored-program syntax?`,o:[`IF gpa <= 1.75 THEN SET remark = 'Pasado'; END IF;`,`IF gpa <= 1.75 THEN SET remark = 'Pasado'; ELSE SET remark = 'Retake'; END IF;`,`IF gpa <= 1.75 { SET remark = 'Pasado'; }`,`IF gpa <= 1.75 THEN SET remark = 'Pasado'; ELSEIF gpa <= 3 THEN SET remark = 'Ok'; END IF;`],a:2,e:`Gumagamit ang MySQL ng {{THEN ... END IF}}, hindi curly braces. Valid ang {{ELSEIF}} (isang salita).`,m:`Hindi ito JavaScript, beh. Sa MySQL, THEN at END IF. Walang curly braces na pang-flex.`},
+{t:'A',f:'mc',d:1,k:'proc',q:`Which statement removes a stored procedure?`,o:[`DROP PROCEDURE IF EXISTS get_students;`,`DELETE PROCEDURE get_students;`,`REMOVE PROCEDURE get_students;`,`TRUNCATE PROCEDURE get_students;`],a:0,e:`{{DROP PROCEDURE}} ang tamang command. Ang DELETE/TRUNCATE ay para sa rows.`,m:`DROP para sa objects, DELETE para sa rows. Wag mong i-"delete" ang procedure na parang chat na ayaw mo nang basahin.`},
+{t:'A',f:'mc',d:2,k:'proc',q:`Why do we change the DELIMITER (e.g., to //) before creating a stored procedure in the mysql client?`,o:[`So the client doesn't end the statement at the first semicolon inside the procedure body`,`To make the procedure run faster`,`To encrypt the procedure body`,`To allow the procedure to access multiple databases`],a:0,e:`May mga {{;}} sa loob ng BEGIN...END. Kapag hindi binago ang delimiter, puputulin ng client ang statement sa unang semicolon.`,m:`Kung walang DELIMITER, parang kausap mong pinuputol ka bago mo matapos ang punto. Sa unang tuldok-kuwit, "okay next."`},
+{t:'A',f:'mc',d:3,k:'proc',q:`Which is TRUE of MySQL stored procedures but NOT of stored functions?`,o:[`They are invoked with CALL and can have OUT/INOUT parameters`,`They can be used inside a SELECT expression`,`They must contain a RETURN statement`,`They must be declared DETERMINISTIC`],a:0,e:`Ang procedure ay {{CALL}}, may {{OUT/INOUT}} parameters, at puwedeng magbalik ng result sets. Ang function ay ginagamit sa expressions at kailangan ng {{RETURN}}.`,m:`Procedure = CALL. Function = SELECT. Kung gusto mong gamitin sa loob ng SELECT, function. Kung may OUT o gusto mong maraming steps, procedure.`},
+{t:'A',f:'code',d:2,k:'func',oc:1,q:`Given {{CREATE FUNCTION calc_tax(amount DECIMAL(10,2)) RETURNS DECIMAL(10,2) DETERMINISTIC RETURN amount * 0.12;}} which statement correctly uses it?`,o:[`SELECT calc_tax(500);`,`CALL calc_tax(500);`,`EXEC calc_tax 500;`,`RUN calc_tax(500);`],a:0,e:`Ang stored function ay tinatawag sa expression, gaya ng {{SELECT calc_tax(500)}}. Ang {{CALL}} ay para sa procedure.`,m:`Function = SELECT ang gamit. Pag ni-CALL mo, parang nag-order ka ng pizza sa jeep.`,w:{1:`CALL ay para sa procedure.`,2:`EXEC ay SQL Server.`}},
+{t:'A',f:'fb',d:1,k:'func',q:`A stored function must contain a ____ statement to send back its value.`,ans:['RETURN'],e:`Ang function ay laging may {{RETURNS type}} sa header at {{RETURN value}} sa body.`,m:`Function laging may ibinabalik. Walang RETURN, parang "Seen" lang sa chat. Hindi natapos ang usapan.`},
+{t:'A',f:'out',d:2,k:'func',oc:1,q:`Using the same {{calc_tax}} function (amount * 0.12 with DECIMAL(10,2)), what does this return?`,c:`SELECT calc_tax(1000);`,o:[`120.00`,`12.00`,`1012.00`,`0.12`],a:0,e:`1000 × 0.12 = 120. Dahil DECIMAL(10,2), lalabas ito bilang 120.00.`,m:`Kahit 12% lang ang VAT, ramdam mo pa rin sa wallet. 120.00 sa isang libo.`},
+{t:'A',f:'mc',d:3,k:'func',q:`Which function should NOT be declared DETERMINISTIC?`,o:[`One that returns the number of days left until today's deadline using CURDATE()`,`One that returns UPPER(name)`,`One that adds 12% VAT to an amount`,`One that returns amount * 2`],a:0,e:`Ang {{DETERMINISTIC}} ay nangangahulugang pareho ang input = pareho palagi ang output. Ang {{CURDATE()}} ay nagbabago araw-araw.`,m:`CURDATE() = "bukas na lang" mo sa deadline: iba ang sagot depende sa petsa. Hindi deterministic ang excuse mo.`},
+{t:'A',f:'sc',d:2,k:'func',q:`The SIS needs a letter remark (e.g., "Excellent") for every row: {{SELECT student_id, grade_remark(grade) FROM grades;}} Which object should you create?`,o:[`A stored function`,`A stored procedure`,`A trigger`,`An index`],a:0,e:`Kailangan ng reusable computation na magagamit sa loob ng SELECT: stored function. Hindi puwedeng gamitin ang procedure sa expression.`,m:`Function = calculator na hawak mo habang naghahabol ng deadline. Ilalagay mo sa SELECT, may sagot agad.`,w:{1:`Procedure ay CALL; hindi siya puwedeng ipasok sa SELECT expression.`}},
+{t:'A',f:'mc',d:2,k:'trg',v:'trg',q:`Which pair are the valid trigger timings in MySQL?`,o:[`BEFORE and AFTER`,`INSTEAD OF and AFTER`,`WHILE and AFTER`,`FIRST and LAST`],a:0,e:`Sa MySQL, {{BEFORE}} at {{AFTER}} lang ang timing. Ang {{INSTEAD OF}} triggers ay nasa ibang DBMS, hindi sa MySQL.`,m:`BEFORE o AFTER lang. Parang deadline: bago ang due date o pagkatapos, at lagi kang "after" kapag nag-submit nang late.`},
+{t:'A',f:'fb',d:1,k:'trg',v:'trg',q:`Which database object automatically executes when a specified database event occurs?`,ans:['TRIGGER'],e:`Ang {{trigger}} ay kusang tumatakbo kapag may INSERT, UPDATE, o DELETE sa table.`,m:`Trigger ang automatic kumikilos. Hindi na kailangang i-tag nang limang beses. Kapag may event, boom, gising agad.`},
+{t:'A',f:'code',d:2,k:'trg',v:'trg',oc:1,q:`Which statement correctly creates a trigger that sets {{created_at}} before a new student is inserted?`,o:[`CREATE TRIGGER trg_bi BEFORE INSERT ON students FOR EACH ROW SET NEW.created_at = NOW();`,`CREATE TRIGGER trg_bi BEFORE INSERT ON students SET NEW.created_at = NOW();`,`CREATE TRIGGER trg_bi BEFORE INSERT ON students FOR EACH ROW SET OLD.created_at = NOW();`,`CREATE TRIGGER trg_bi BEFORE CALL ON students FOR EACH ROW SET NEW.created_at = NOW();`],a:0,e:`Kailangan ang {{FOR EACH ROW}}. Sa INSERT, {{NEW}} ang available (walang OLD). Walang {{CALL}} event sa trigger.`,m:`FOR EACH ROW ay required, parang ID sa gate. NEW ang bagong dating, OLD ay wala pa kasi bago pa lang siya.`,w:{1:`Kulang ang FOR EACH ROW.`,2:`Walang OLD sa INSERT. Wala pa kasing lumang row.`}},
+{t:'A',f:'mc',d:1,k:'trg',q:`In an UPDATE trigger, which keyword refers to the column value BEFORE the update?`,o:[`OLD`,`NEW`,`PREV`,`BEFORE`],a:0,e:`{{OLD.column}} ang dating value, {{NEW.column}} ang bagong value. Sa UPDATE trigger, pareho silang available.`,m:`OLD = before picture, NEW = after picture ng glow-up. Kapag audit log, kailangan mo yung dalawa.`},
+{t:'A',f:'tf',d:2,k:'trg',q:`True or False: In a MySQL INSERT trigger, you can read {{OLD.column}} to get the previous value of the row.`,o:[`True`,`False`],a:1,e:`False. Sa INSERT, wala pang lumang row, kaya {{NEW}} lang. Ang {{OLD}} ay para sa UPDATE at DELETE.`,m:`Walang OLD sa INSERT. Wala pang ex, bagong dating pa lang.`},
+{t:'A',f:'sc',d:2,k:'trg',v:'trg',q:`Whenever a grade in {{grades}} is updated, the old and new values must be logged in {{grade_log}} with a timestamp, no matter which app does the update. What should you use?`,o:[`An AFTER UPDATE trigger on grades`,`A view on grades`,`A stored procedure that users must remember to call`,`An index on grade`],a:0,e:`Kailangan ng kusang gumagana kahit anong app ang nag-update: {{AFTER UPDATE}} trigger. Ang procedure ay kailangang i-CALL at puwedeng malimutan.`,m:`Trigger parang CCTV: hindi na kailangang paalalahanan si guard. Ang procedure naman, groupmate na "nakalimutan ko po."`,w:{2:`Kapag nakalimutan i-CALL, wala kang audit. Ayaw natin ng "oops."`}},
+{t:'A',f:'tf',d:2,k:'trg',q:`True or False: A trigger can be executed manually with {{CALL trigger_name;}}.`,o:[`True`,`False`],a:1,e:`False. Hindi puwedeng i-CALL ang trigger. Kusa itong tumatakbo kapag nangyari ang INSERT/UPDATE/DELETE event.`,m:`Procedure ang kailangan pang i-CALL. Trigger? Kusang kumikilos. Wag mo siyang i-tag, nandiyan na siya.`},
+{t:'A',f:'out',d:3,k:'trg',v:'trg',oc:1,q:`items has one row: item_id 1, stock 10. What is the final stock?`,c:`CREATE TRIGGER trg_stock AFTER INSERT ON orders\nFOR EACH ROW\n  UPDATE items SET stock = stock - NEW.qty WHERE item_id = NEW.item_id;\n\nINSERT INTO orders(item_id, qty) VALUES (1, 3), (1, 2);\nSELECT stock FROM items WHERE item_id = 1;`,o:[`5`,`7`,`8`,`10`],a:0,e:`Ang {{FOR EACH ROW}} trigger ay tumatakbo per inserted row. Dalawang rows: 10 - 3 - 2 = 5.`,m:`Dominoes: bawat row, isang bagsak. Dalawang order, dalawang beses nabawasan ang stock. Sale sa Shopee, ubos agad.`,w:{3:`Hindi tumakbo ang trigger? Tumakbo, per row pa nga.`}},
+{t:'A',f:'bad',d:3,k:'trg',oc:1,q:`Which trigger definition is INVALID in MySQL?`,o:[`CREATE TRIGGER t1 AFTER DELETE ON students FOR EACH ROW INSERT INTO archive VALUES (OLD.id, OLD.name);`,`CREATE TRIGGER t2 BEFORE UPDATE ON students FOR EACH ROW SET NEW.gpa = ROUND(NEW.gpa, 2);`,`CREATE TRIGGER t3 AFTER INSERT ON students FOR EACH ROW SET NEW.name = UPPER(NEW.name);`,`CREATE TRIGGER t4 AFTER UPDATE ON students FOR EACH ROW INSERT INTO log VALUES (OLD.gpa, NEW.gpa);`],a:2,e:`Hindi puwedeng baguhin ang {{NEW}} sa AFTER trigger (tapos na ang write). Gamitin ang {{BEFORE}} para magbago ng NEW values.`,m:`AFTER na, beh: tapos na ang kasal, hindi mo na mababago ang pangalan sa invitation. BEFORE ka dapat nag-edit.`},
+{t:'A',f:'fb',d:1,k:'trg',q:`Complete the statement to remove a trigger: {{____ TRIGGER IF EXISTS trg_stock;}}`,ans:['DROP'],e:`{{DROP TRIGGER}} ang tamang command.`,m:`DROP ulit. Kung gusto mong alisin ang trigger, DROP. Walang "UNDO TRIGGER" kahit gusto mo nang kalimutan ang ex mo.`},
+{t:'A',f:'mc',d:1,k:'trg',q:`Which statement lists triggers in the current database?`,o:[`SHOW TRIGGERS;`,`LIST TRIGGERS;`,`SELECT * FROM TRIGGERS;`,`DESCRIBE TRIGGERS;`],a:0,e:`{{SHOW TRIGGERS}} ang tamang command (puwede ring information_schema.TRIGGERS).`,m:`SHOW TRIGGERS = listahan ng lahat ng kusang kumikilos. Chismis report ng database.`},
+{t:'A',f:'sc',d:3,k:'trg',q:`A trigger {{AFTER UPDATE ON grades}} tries to run {{UPDATE grades SET remark = 'Pasado' WHERE ...}} on the same table. What happens?`,o:[`MySQL raises an error (1442): it can't update the table already used by the invoking statement`,`It loops forever until the server crashes`,`It works normally and updates the table`,`It is silently ignored`],a:0,e:`Hindi puwedeng i-update ng trigger ang table na ginagamit na ng statement na nag-invoke dito. Error 1442.`,m:`Parang group project na ikaw ang nag-assign sa sarili mo habang binabantayan ang sarili mong gawa. MySQL says no.`,w:{1:`Hindi loop; agad itong tatanggihan ng MySQL.`}},
+{t:'A',f:'con',d:1,k:'misc',q:`Which object speeds up searches on a column such as {{student_number}}, like the index at the back of a book?`,o:[`Index`,`View`,`Trigger`,`Event`],a:0,e:`Ang {{index}} ay data structure na nagpapabilis ng lookup, kapalit ng dagdag na espasyo at bahagyang bagal sa writes.`,m:`Index = index ng libro. Hindi mo binabasa lahat ng pahina para hanapin ang "Foreign Key."`},
+{t:'A',f:'code',d:2,k:'misc',oc:1,q:`Which statement creates an index on {{students.last_name}}?`,o:[`CREATE INDEX idx_lastname ON students (last_name);`,`CREATE INDEX idx_lastname (last_name) ON students;`,`ADD INDEX students.last_name;`,`MAKE INDEX idx_lastname ON students (last_name);`],a:0,e:`Syntax: {{CREATE INDEX index_name ON table (column)}}.`,m:`Tamang order: pangalan ng index, ON table, tapos column. Parang address: Bahay, Kalye, Barangay. Hindi pabaligtad.`},
+{t:'A',f:'con',d:2,k:'misc',q:`Which MySQL object runs SQL on a schedule (for example, deleting expired OTPs every midnight)?`,o:[`Event`,`Trigger`,`View`,`Stored function`],a:0,e:`Ang {{EVENT}} (Event Scheduler) ay parang cron job sa loob ng MySQL. Kailangan naka-on ang {{event_scheduler}}.`,m:`Event = alarm clock ng database. Kapag oras na, gigising siya kahit walang nag-CALL at walang INSERT.`,w:{1:`Trigger ay naghihintay ng table event, hindi oras.`}},
+// ---------- B: DATABASE BACKUP (20) ----------
+{t:'B',f:'mc',d:1,k:'bkp',v:'bkp',q:`What is a database backup?`,o:[`A separate copy of data (and structure) used to recover after data loss`,`A view that mirrors the production table`,`A trigger that duplicates every INSERT`,`An index that speeds up recovery`],a:0,e:`Ang {{backup}} ay hiwalay na kopya ng database na magagamit mo para mag-restore kapag may corruption, pagkakamali, o disaster.`,m:`Wala kang backup? Ang tapang mo naman. Pati thesis mo ba nakaasa lang sa awa ng universe?`},
+{t:'B',f:'fb',d:1,k:'bkp',v:'rest',q:`The process of copying data from a backup back into the database after loss or corruption is called ____.`,ans:['RESTORE','RESTORATION','RECOVERY','RECOVER'],e:`{{Restore}} ang pagbabalik ng data mula sa backup.`,m:`Restore = bawi. Yung nawalang folder, bumabalik sa dating bahay. Sana ganyan din ang mga nawawalang flash drive.`},
+{t:'B',f:'mc',d:1,k:'bkp',q:`Which backup type copies only the data that changed since the LAST backup of any type?`,o:[`Incremental backup`,`Differential backup`,`Full backup`,`Mirror backup`],a:0,e:`{{Incremental}} = changes since the last backup (full man o incremental). Maliit at mabilis, pero mas maraming files ang kailangan sa restore.`,m:`Incremental = "update lang since last chat." Mabilis i-send, pero kailangan mong basahin lahat ng messages para maintindihan.`,w:{1:`Differential ay changes since the last FULL backup.`}},
+{t:'B',f:'sc',d:3,k:'bkp',q:`You take a full backup on Sunday and incremental backups Monday to Thursday. The server crashes Friday morning. What do you restore?`,o:[`Sunday full, then Monday, Tuesday, Wednesday and Thursday incrementals in order`,`Thursday incremental only`,`Sunday full plus Thursday incremental only`,`Thursday incremental, then Sunday full`],a:0,e:`Kailangan ng full backup, tapos lahat ng incrementals nang sunud-sunod. Bawat incremental ay changes lang mula sa nakaraang backup.`,m:`Para itong series na kailangang panoorin lahat ng episodes. Hindi puwedeng Season Finale agad, mawawala ka sa kuwento.`,w:{2:`Kulang. Nawala ang changes ng Mon, Tue, Wed.`}},
+{t:'B',f:'sc',d:3,k:'bkp',q:`You take a full backup on Sunday and differential backups Monday to Thursday. The server crashes Friday morning. What do you restore?`,o:[`Sunday full plus the Thursday differential`,`Sunday full plus Monday, Tuesday, Wednesday and Thursday differentials`,`Thursday differential only`,`Monday differential plus Thursday differential`],a:0,e:`Ang {{differential}} ay changes since the last FULL backup, kaya cumulative. Full + latest differential lang ang kailangan.`,m:`Differential = "since Sunday, lahat ng nangyari." Yung latest, kumpleto na, parang recap na hindi ka na kailangan manood ng buong season.`,w:{1:`Hindi na kailangan lahat ng differential, cumulative na kasi yung latest.`}},
+{t:'B',f:'mc',d:1,k:'bkp',q:`Which MySQL utility creates logical backups as SQL statements?`,o:[`mysqldump`,`mysqlcheck`,`mysqladmin`,`mysqld`],a:0,e:`Ang {{mysqldump}} ay gumagawa ng logical backup file (CREATE at INSERT statements).`,m:`mysqldump = dump ng lahat sa isang .sql file. Parang pag-save ng buong chat history bago mag-reformat ng phone.`},
+{t:'B',f:'code',d:1,k:'bkp',v:'bkp',oc:1,q:`Which command backs up the {{sis}} database to a file?`,o:[`mysqldump -u root -p sis > sis_backup.sql`,`mysql -u root -p sis > sis_backup.sql`,`mysqldump -u root -p < sis_backup.sql sis`,`BACKUP DATABASE sis TO 'sis_backup.sql';`],a:0,e:`Syntax: {{mysqldump -u user -p db > file.sql}}. Ang {{BACKUP DATABASE}} ay T-SQL (SQL Server).`,m:`">" = palabas papunta sa file. Ang "<" ay papasok. Parang arrow ng pagbibigay: ikaw ang nagbibigay ng backup, hindi humihingi.`,w:{3:`BACKUP DATABASE ay SQL Server. Nasa MySQL tayo.`}},
+{t:'B',f:'code',d:2,k:'bkp',v:'rest',oc:1,q:`Which command restores {{sis_backup.sql}} into the existing database {{sis}}?`,o:[`mysql -u root -p sis < sis_backup.sql`,`mysqldump -u root -p sis < sis_backup.sql`,`mysql -u root -p sis > sis_backup.sql`,`RESTORE DATABASE sis FROM 'sis_backup.sql';`],a:0,e:`Gamitin ang {{mysql}} client at i-redirect ang file papasok gamit ang {{<}}. Ang {{>}} ay mag-o-overwrite sa file ng output.`,m:`Mali ang direction = nabura mo pa ang backup file mo. Backup mo na nga, binura mo pa. Ang "<" ay papasok.`,w:{2:`Ang ">" ay overwrite ng file. Aray ng backup mo.`}},
+{t:'B',f:'tf',d:2,k:'bkp',q:`True or False: {{mysqldump --all-databases}} can back up all databases on the MySQL server in one command.`,o:[`True`,`False`],a:0,e:`True. Ang {{--all-databases}} (o {{-A}}) ay nagda-dump ng lahat ng databases (maliban sa ilang internal schemas gaya ng information_schema).`,m:`--all-databases = "isama mo lahat, wag kang mamili." Parang group photo na walang pinatatanggal.`},
+{t:'B',f:'mc',d:3,k:'bkp',q:`Which mysqldump option takes a consistent snapshot of InnoDB tables without locking them for the whole dump?`,o:[`--single-transaction`,`--no-data`,`--add-drop-table`,`--lock-all-tables`],a:0,e:`Ang {{--single-transaction}} ay gumagamit ng consistent snapshot sa InnoDB, kaya puwedeng patuloy ang writes habang nagba-backup. (Supplementary topic.)`,m:`Single transaction = freeze-frame na hindi pinapatay ang party. Tuloy ang sayawan, may snapshot ka pa rin.`,w:{3:`Yan ay naglo-lock, kabaligtaran ng hinahanap.`}},
+{t:'B',f:'mc',d:2,k:'bkp',q:`Which mysqldump option dumps only the table structure (CREATE statements) with no rows?`,o:[`--no-data`,`--no-create-info`,`--skip-triggers`,`--single-transaction`],a:0,e:`{{--no-data}} = structure lang. Ang {{--no-create-info}} ay kabaligtaran: rows lang, walang CREATE TABLE.`,m:`--no-data = blueprint lang, walang laman na gamit. Parang bahay na pinturado pero wala pang muebles.`,w:{1:`Baligtad yan: data lang, walang structure.`}},
+{t:'B',f:'con',d:2,k:'bkp',q:`Which backup copies the actual database files at the file-system level (such as data and log files) rather than SQL statements?`,o:[`Physical backup`,`Logical backup`,`Schema-only backup`,`Query backup`],a:0,e:`{{Physical backup}} = raw files. Mabilis i-restore at maganda para sa malalaking DB. Ang {{logical}} ay SQL statements (mysqldump).`,m:`Physical = kinopya mo ang buong folder. Logical = isinulat mo kung paano gawin ulit. Una mas mabilis, ikalawa mas portable.`},
+{t:'B',f:'mc',d:2,k:'bkp',q:`Which backup is taken while the database is completely shut down?`,o:[`Cold backup`,`Hot backup`,`Warm backup`,`Incremental backup`],a:0,e:`{{Cold}} = server naka-off. {{Hot}} = tumatakbo at available. {{Warm}} = tumatakbo pero limitado (hal. read-only).`,m:`Cold backup = natutulog ang database. Hot backup = tuloy ang trabaho habang kinukunan. Warm = pinaupo lang muna.`},
+{t:'B',f:'sc',d:2,k:'bkp',v:'bkp',q:`A student stores the thesis database backup in the SAME disk as the database. The disk fails. What is the main problem?`,o:[`The backup was lost together with the original data`,`The backup was too large`,`mysqldump cannot read disks`,`The database needed an index`],a:0,e:`Dapat nasa ibang lokasyon/media ang backup para hindi sabay mawala sa failure, sunog, o ransomware.`,m:`Pinatong ang backup sa parehong disk. Parang nagtago ka ng spare key sa loob ng bahay na naka-lock. Kapag nasira ang pinto, wala kang plan B.`},
+{t:'B',f:'mc',d:3,k:'bkp',q:`What does the 3-2-1 backup rule mean?`,o:[`3 copies of data, on 2 different media, with 1 copy offsite`,`3 full backups, 2 incrementals, 1 differential`,`3 users, 2 servers, 1 database`,`3 backups per day, 2 per week, 1 per month`],a:0,e:`3 copies, 2 magkaibang media, 1 offsite. Ito ay best practice para sa resilience.`,m:`3-2-1: tatlong kopya, dalawang klase ng storage, isa sa malayo. Parang thesis mo: laptop, flash drive, at cloud. Sagot sa "nawala laptop ko po."`},
+{t:'B',f:'con',d:3,k:'bkp',q:`Which MySQL feature records data changes as events and enables point-in-time recovery after restoring a full backup?`,o:[`Binary log`,`General query log`,`Slow query log`,`Error log`],a:0,e:`Ang {{binary log}} (binlog) ay tala ng changes. I-replay mo ito pagkatapos ng restore para makarating sa eksaktong oras bago ang problema. (Supplementary topic.)`,m:`Binlog = CCTV footage ng bawat pagbabago. Kaya mong i-rewind hanggang bago ang krimen.`,w:{1:`General log ay lahat ng queries, pero hindi ito ang tipikal na gamit para sa point-in-time recovery.`}},
+{t:'B',f:'sc',d:3,k:'bkp',q:`Your full backup was taken Sunday midnight. On Wednesday at 1:55 PM someone runs {{DELETE FROM grades;}} (autocommit is ON). You discover it at 2:10 PM. What gives the least data loss?`,o:[`Restore the full backup, then replay binary logs up to just before 1:55 PM`,`Restore the Sunday backup only`,`Run ROLLBACK`,`Reinstall MySQL`],a:0,e:`Point-in-time recovery: full backup + binlog replay hanggang bago ang pagkakamali. Hindi gagana ang {{ROLLBACK}} dahil na-commit na ng autocommit.`,m:`Kung may ROLLBACK lang sana sa mga maling desisyon mo. Pero committed na ito, kaya backup + binlog na lang ang pag-asa.`,w:{2:`Autocommit ON, committed na. Walang ROLLBACK diyan.`}},
+{t:'B',f:'tf',d:2,k:'bkp',q:`True or False: A backup is considered reliable even if you have never tested restoring it.`,o:[`True`,`False`],a:1,e:`False. Kailangang i-test ang restore dahil puwedeng corrupted, incomplete, o mali ang procedure.`,m:`Backup na hindi pa na-test restore = parang "may jowa ako, nasa ibang school." Walang proof.`},
+{t:'B',f:'fb',d:2,k:'bkp',q:`A backup of only the data changed since the last FULL backup is called a ____ backup.`,ans:['DIFFERENTIAL'],e:`{{Differential backup}} = changes since the last full backup.`,m:`Differential = "since Sunday" recap. Differ-ential, ibang-iba na sa Sunday.`},
+{t:'B',f:'con',d:3,k:'bkp',q:`The registrar says: "We can accept losing at most 1 hour of data." Which metric is this?`,o:[`RPO (Recovery Point Objective)`,`RTO (Recovery Time Objective)`,`MTBF`,`ACID`],a:0,e:`{{RPO}} = gaano karaming data (sa oras) ang puwedeng mawala. Ang {{RTO}} = gaano katagal bago bumalik ang serbisyo. (Supplementary topic.)`,m:`RPO = "hanggang kailan ako puwedeng mawalan ng progress." RTO = "gaano katagal bago ako makabalik sa laro."`,w:{1:`RTO ay downtime. Ang tanong ay tungkol sa data loss.`}},
+// ---------- S: DATABASE SECURITY AND CONCURRENCY (30) ----------
+{t:'S',f:'mc',d:1,k:'sec',v:'sec',q:`What are the three goals of the CIA triad in database security?`,o:[`Confidentiality, Integrity, Availability`,`Control, Index, Authorization`,`Consistency, Isolation, Atomicity`,`Compression, Integrity, Access`],a:0,e:`{{Confidentiality}} (hindi nakikita ng hindi dapat), {{Integrity}} (tama at hindi binabago nang walang pahintulot), {{Availability}} (mapupuntahan kapag kailangan).`,m:`CIA: Confidential para hindi ma-chismis ang grades, Integrity para hindi mapeke, Available para makita mo bago mag-deadline.`},
+{t:'S',f:'con',d:1,k:'sec',v:'sec',q:`Verifying WHO you are, such as checking a username and password, is called ____.`,o:[`Authentication`,`Authorization`,`Auditing`,`Accounting`],a:0,e:`{{Authentication}} = sino ka? {{Authorization}} = ano ang puwede mong gawin?`,m:`Authentication = pinakita mo ang ID. Authorization = sinabi ni guard kung anong building lang ang puwede mong pasukan.`,w:{1:`Authorization yan, yung pag-apruba sa gagawin mo.`}},
+{t:'S',f:'sc',d:2,k:'sec',v:'sec',q:`Ana logs in successfully but gets "DELETE command denied" when trying to delete from {{grades}}. Which process blocked her?`,o:[`Authorization (privilege checking)`,`Authentication`,`Encryption`,`Backup`],a:0,e:`Pumasa siya sa authentication (tama ang login), pero walang DELETE privilege, kaya authorization ang humarang.`,m:`Nakapasok ka sa gate (authentication), pero hindi ka puwede sa faculty room (authorization). Class officer ka lang, hindi dean.`,w:{1:`Nag-login nga siya, kaya pasado sa authentication.`}},
+{t:'S',f:'fb',d:1,k:'sec',v:'lp',q:`Giving users only the minimum permissions they need is called the Principle of Least ____.`,ans:['PRIVILEGE','PRIVILEGES'],e:`{{Least privilege}}: ibigay lang ang kailangan para sa trabaho.`,m:`Hindi porket class officer ka, dapat may access ka na sa lahat ng grades. Kalma, hindi ikaw ang database administrator.`},
+{t:'S',f:'code',d:1,k:'sec',v:'lp',oc:1,q:`Which statement follows least privilege by letting {{officer}} only read the {{students}} table in {{sis}}?`,o:[`GRANT SELECT ON sis.students TO 'officer'@'localhost';`,`GRANT ALL PRIVILEGES ON *.* TO 'officer'@'localhost';`,`GRANT SELECT TO 'officer'@'localhost' ON sis.students;`,`ALLOW SELECT ON sis.students TO 'officer'@'localhost';`],a:0,e:`Syntax: {{GRANT privilege ON db.table TO 'user'@'host'}}. Ang {{ALL PRIVILEGES ON *.*}} ay sobrang dami.`,m:`ALL PRIVILEGES on *.* = binigay mo ang master key ng buong campus sa estudyanteng magpa-photocopy lang. SELECT lang, beh.`,w:{1:`Valid syntax, pero sobra. Hindi least privilege.`}},
+{t:'S',f:'code',d:2,k:'sec',oc:1,q:`Which statement removes the INSERT privilege on {{sis.grades}} from {{'intern'@'localhost'}}?`,o:[`REVOKE INSERT ON sis.grades FROM 'intern'@'localhost';`,`REVOKE INSERT ON sis.grades TO 'intern'@'localhost';`,`DELETE PRIVILEGE INSERT ON sis.grades FROM 'intern'@'localhost';`,`DROP INSERT ON sis.grades FROM 'intern'@'localhost';`],a:0,e:`{{GRANT ... TO}} pero {{REVOKE ... FROM}}.`,m:`GRANT = TO (ibibigay sa'yo). REVOKE = FROM (babawiin mula sa'yo). Parang hiram na notes: kinuha ulit.`,w:{1:`TO ay sa GRANT, FROM sa REVOKE.`}},
+{t:'S',f:'code',d:1,k:'sec',oc:1,q:`Which statement correctly creates a MySQL user?`,o:[`CREATE USER 'ana'@'localhost' IDENTIFIED BY 'P@ssw0rd!';`,`CREATE USER ana PASSWORD 'P@ssw0rd!';`,`ADD USER 'ana'@'localhost' WITH PASSWORD 'P@ssw0rd!';`,`INSERT USER 'ana'@'localhost' IDENTIFIED BY 'P@ssw0rd!';`],a:0,e:`Syntax: {{CREATE USER 'user'@'host' IDENTIFIED BY 'password';}}.`,m:`CREATE USER, hindi "ADD USER" na parang nag-add ng friend sa FB.`},
+{t:'S',f:'mc',d:3,k:'sec',q:`What does {{WITH GRANT OPTION}} allow when a privilege is granted?`,o:[`The grantee can pass those privileges to other users`,`The privilege is automatically revoked after 24 hours`,`The grantee gets all privileges on all databases`,`The privilege is encrypted`],a:0,e:`Puwedeng i-GRANT ng user ang parehong privileges sa iba. Mapanganib kung hindi kontrolado.`,m:`GRANT OPTION = binigyan mo ng susi ang officer, tapos puwede na rin siyang gumawa ng duplicate at ipamigay. Kalma, hindi siya ang admin.`},
+{t:'S',f:'con',d:2,k:'sec',q:`Which statement shows the privileges granted to {{'ana'@'localhost'}}?`,o:[`SHOW GRANTS FOR 'ana'@'localhost';`,`SHOW PRIVILEGES FOR 'ana'@'localhost';`,`DESCRIBE USER 'ana'@'localhost';`,`SELECT PRIVILEGES 'ana'@'localhost';`],a:0,e:`{{SHOW GRANTS FOR user}} ang tamang command. Ang {{SHOW PRIVILEGES}} ay listahan ng available privilege types, hindi ng na-grant sa user.`,m:`SHOW GRANTS = "ano na ba ang binigay sa'yo?" Parang audit ng kung sinong may hawak ng susi.`},
+{t:'S',f:'mc',d:2,k:'sec',q:`Which is the best defense against SQL injection in application code?`,o:[`Prepared (parameterized) statements`,`Hiding table names`,`Connecting the app as root`,`Using longer table names`],a:0,e:`Ang {{prepared statements}} ay hiwalay ang SQL code sa user input, kaya hindi na-e-execute ang input bilang SQL.`,m:`Pag nag-type ang user ng "' OR '1'='1", hindi ka dapat nagtataka. Prepared statements ang bodyguard, hindi ang "secret table name."`,w:{2:`Root pa talaga? Ang gaan ng pag-hack mo niyan.`}},
+{t:'S',f:'out',d:3,k:'sec',oc:1,q:`A login form builds this query by string concatenation. The attacker types {{admin' #}} as username (anything as password). What happens?`,c:`SELECT * FROM users\nWHERE username = '$u' AND password = '$p';`,o:[`The password check is commented out, so the attacker may log in as admin`,`MySQL always returns an error`,`Nothing: MySQL ignores the # character`,`The users table is deleted`],a:0,e:`Ang {{'}} ay nagsasara ng string at ang {{#}} ay nagko-comment sa natitira, kaya nawawala ang password condition. Solusyon: prepared statements.`,m:`Isang apostrophe lang, na-bypass na ang password. Hindi ito multo; input validation lang ang kulang.`},
+{t:'S',f:'mc',d:2,k:'sec',q:`Which is a recommended way to store user passwords in the database?`,o:[`Store salted hashes`,`Store plain text for easy recovery`,`Store reversible encryption with the key in the same table`,`Store them as Base64`],a:0,e:`Hash with salt (hal. bcrypt/Argon2). Hindi dapat plain text. Ang Base64 ay encoding lang, hindi security.`,m:`Plain text password = nakasulat sa sticky note na nakadikit sa monitor. Hash + salt, hindi kayang basahin pabalik.`},
+{t:'S',f:'mc',d:2,k:'sec',q:`Which protects data while it travels between an application and the MySQL server?`,o:[`TLS/SSL encrypted connections`,`A view`,`An index`,`Daily backups`],a:0,e:`Ang {{TLS/SSL}} ay nag-e-encrypt ng data in transit para hindi ma-sniff sa network.`,m:`Walang TLS = parang sumisigaw ka ng password sa loob ng jeep. Lahat ng sakay, may narinig.`},
+{t:'S',f:'mc',d:1,k:'conc',v:'conc',q:`What is concurrency in a database?`,o:[`Multiple users or transactions accessing the same data at the same time`,`Copying data to a second server`,`Encrypting data at rest`,`Compressing a table`],a:0,e:`{{Concurrency}} = sabay-sabay na access. Kailangan ng control (locks, isolation) para hindi magulo ang data.`,m:`Concurrency = 3,000 estudyante sabay-sabay nag-eenroll sa last slot. Kailangan ng pila, hindi gera.`},
+{t:'S',f:'mc',d:1,k:'conc',v:'atom',q:`What is a transaction?`,o:[`A logical unit of work made of one or more SQL operations treated as a single unit`,`A user account with privileges`,`A saved SELECT statement`,`A copy of a table`],a:0,e:`Ang {{transaction}} ay grupo ng operations na dapat sabay na matagumpay o sabay na bawiin.`,m:`Transaction = group project. Sabay-sabay dapat matapos o sabay-sabay na bawi. Hindi puwedeng isa lang ang nag-submit.`},
+{t:'S',f:'fb',d:2,k:'conc',q:`A lock that lets many transactions READ the same row but blocks others from changing it is called a ____ lock.`,ans:['SHARED','SHARE','S'],e:`{{Shared (S) lock}} = pwedeng sabay-sabay magbasa. {{Exclusive (X) lock}} = isa lang ang puwedeng mag-modify.`,m:`Shared lock = sabay-sabay nagbabasa ng bulletin board. Exclusive = isa lang ang may hawak ng marker.`},
+{t:'S',f:'fb',d:1,k:'conc',v:'atom',q:`Which ACID property guarantees that a transaction is completed entirely or not at all?`,ans:['ATOMICITY','ATOMIC'],e:`{{Atomicity}} = all or nothing. Kapag may bumagsak na step, ibabalik ang buong transaction.`,m:`All or nothing ang Atomicity. Hindi ito situationship na puwedeng half-committed.`},
+{t:'S',f:'con',d:2,k:'conc',q:`After a transaction commits, all rules (primary keys, foreign keys, constraints) are still satisfied. For example, no enrollment points to a non-existent student. Which ACID property is this?`,o:[`Consistency`,`Atomicity`,`Isolation`,`Durability`],a:0,e:`{{Consistency}} = mula sa isang valid state papunta sa isa pang valid state; hindi nilalabag ang rules.`,m:`Consistency = may rules ang database. Hindi puwedeng may enrollment sa estudyanteng hindi naman nag-e-exist. Multo ba yan?`},
+{t:'S',f:'con',d:2,k:'conc',q:`After you COMMIT and the power suddenly goes out, your data is still there when the server restarts. Which ACID property is this?`,o:[`Durability`,`Consistency`,`Isolation`,`Atomicity`],a:0,e:`{{Durability}} = kapag committed, permanente kahit mag-crash ang system.`,m:`Durability = committed na, kahit brownout pa. Hindi ka puwedeng i-ghost ng data.`},
+{t:'S',f:'con',d:2,k:'conc',q:`Two students enroll at the same time, and each transaction behaves as if the other were not running. Which ACID property is this?`,o:[`Isolation`,`Durability`,`Atomicity`,`Consistency`],a:0,e:`{{Isolation}} = ang concurrent transactions ay hindi nakakaabala sa isa't isa.`,m:`Isolation = parang exam room na may kanya-kanyang upuan. Hindi pwedeng sumilip sa papel ng katabi.`},
+{t:'S',f:'out',d:2,k:'conc',v:'atom',oc:1,q:`accounts: id 1 has balance 1000. What does the last SELECT return?`,c:`START TRANSACTION;\nUPDATE accounts SET balance = balance - 500 WHERE id = 1;\nROLLBACK;\nSELECT balance FROM accounts WHERE id = 1;`,o:[`1000`,`500`,`1500`,`Error`],a:0,e:`Binawi ng {{ROLLBACK}} ang uncommitted changes, kaya bumalik sa 1000.`,m:`Kung may ROLLBACK lang sana sa mga maling desisyon mo. Pero sa database, at least may chance pang bawiin ang uncommitted changes.`,w:{1:`Hindi natuloy ang -500 dahil ni-rollback.`}},
+{t:'S',f:'out',d:3,k:'conc',oc:1,q:`Table t(id INT) is empty. What does the final SELECT return?`,c:`START TRANSACTION;\nINSERT INTO t VALUES (1);\nSAVEPOINT sp1;\nINSERT INTO t VALUES (2);\nROLLBACK TO sp1;\nCOMMIT;\nSELECT * FROM t;`,o:[`1`,`1 and 2`,`2`,`No rows`],a:0,e:`Binawi ng {{ROLLBACK TO sp1}} ang changes pagkatapos ng savepoint (ang 2). Na-commit ang 1.`,m:`SAVEPOINT = checkpoint sa game. Natalo ka sa boss na INSERT 2, bumalik ka sa checkpoint. Tuloy si 1.`,w:{1:`Binawi ang 2 dahil ROLLBACK TO sp1.`}},
+{t:'S',f:'sc',d:3,k:'conc',q:`With autocommit ON (default), someone runs {{DELETE FROM grades;}} and then immediately types {{ROLLBACK;}}. What happens?`,o:[`The rows stay deleted because autocommit already committed the DELETE`,`All rows are restored`,`Half of the rows are restored`,`The server restarts and restores the table`],a:0,e:`Sa autocommit, bawat statement ay committed na kaagad kapag walang {{START TRANSACTION}}. Wala nang babawiin ang ROLLBACK.`,m:`ROLLBACK pagkatapos ng autocommit = pag-"unsend" ng message na nabasa na. Seen na, beh.`},
+{t:'S',f:'con',d:2,k:'dirty',v:'dirty',q:`Transaction A reads data that Transaction B changed but has NOT committed yet. What is this problem called?`,o:[`Dirty read`,`Non-repeatable read`,`Phantom read`,`Lost update`],a:0,e:`Ang {{dirty read}} ay pagbasa ng uncommitted data. Posible sa {{READ UNCOMMITTED}}. Kung mag-rollback si B, mali ang nabasa ni A.`,m:`Binasa mo agad kahit hindi pa committed. Marites ka rin pala, pati uncommitted data pinapakialaman mo.`,w:{1:`Non-repeatable read ay committed update ng iba sa pagitan ng dalawang read mo.`}},
+{t:'S',f:'con',d:3,k:'conc',q:`T1 reads Ana's grade as 2.0. T2 updates it to 1.5 and COMMITS. T1 reads the same row again in the same transaction and gets 1.5. What is this called?`,o:[`Non-repeatable read`,`Dirty read`,`Phantom read`,`Deadlock`],a:0,e:`Parehong row, magkaibang value sa dalawang read dahil committed update ng iba. Iyan ang {{non-repeatable read}}.`,m:`Kanina 2.0, ngayon 1.5? Nag-glow up si grade. Pero hindi mo mapagkakatiwalaan ang "pareho dapat" na read.`,w:{1:`Committed na ang update ni T2, kaya hindi ito dirty read.`}},
+{t:'S',f:'con',d:3,k:'conc',q:`T1 runs {{SELECT COUNT(*) FROM enrolled WHERE section = 7}} and gets 39. T2 inserts a new enrollment for section 7 and commits. T1 repeats the query and gets 40. What is this called?`,o:[`Phantom read`,`Dirty read`,`Non-repeatable read`,`Lost update`],a:0,e:`May bagong "multo" na row na lumitaw sa parehong query: {{phantom read}}. Iba ito sa non-repeatable read kasi dito may bagong rows, hindi lang nagbago ang value ng existing row.`,m:`Phantom = may bagong rows na biglang sumulpot. Parang crush na lumitaw sa friend list mo na wala naman kanina.`,w:{2:`Non-repeatable ay pagbabago ng existing row. Dito, bagong row ang dumagdag.`}},
+{t:'S',f:'mc',d:2,k:'conc',q:`What is the default transaction isolation level of InnoDB in MySQL?`,o:[`REPEATABLE READ`,`READ UNCOMMITTED`,`READ COMMITTED`,`SERIALIZABLE`],a:0,e:`Default ng InnoDB ay {{REPEATABLE READ}}. Ang READ UNCOMMITTED ay pinaka-mahina (dirty reads), at SERIALIZABLE ang pinaka-mahigpit.`,m:`REPEATABLE READ = default. Parang snapshot ng klase mo: pag nag-tanong ka ulit, pareho ang sagot kahit may nagbago sa labas.`},
+{t:'S',f:'sc',d:3,k:'conc',v:'conc',q:`Two staff both read {{slots = 1}} for the last seat in a section, and both enroll a student, so the section is overbooked. Which approach prevents this?`,o:[`Inside a transaction, use {{SELECT slots FROM sections WHERE id = 1 FOR UPDATE}} before updating`,`Add an index on slots`,`Create a view on sections`,`Run mysqldump every hour`],a:0,e:`Ang {{SELECT ... FOR UPDATE}} ay nagla-lock ng row sa loob ng transaction, kaya maghihintay ang pangalawang staff hanggang matapos ang una.`,m:`Last slot = last piece ng pizza. Kapag walang lock, dalawa kayong kukuha, tapos "ay, wala na pala." FOR UPDATE = pinuwesto mo na ang kamay mo.`,w:{1:`Index = bilis ng hanap, hindi proteksyon sa race condition.`}},
+{t:'S',f:'con',d:1,k:'dead',v:'dead',q:`Two transactions each hold a lock the other needs, and both wait forever. What is this called?`,o:[`Deadlock`,`Dirty read`,`Phantom read`,`Rollback`],a:0,e:`{{Deadlock}} = circular waiting. Walang makaka-proceed hanggang may mag-release.`,m:`Pareho kayong naghihintayan kung sino ang unang bibitaw. Database transaction ba ito o dalawang taong mataas ang pride?`},
+{t:'S',f:'sc',d:3,k:'dead',v:'dead',q:`InnoDB detects a deadlock between two transactions. What does it do?`,o:[`Rolls back one transaction (the victim) so the other can continue, and the app should retry`,`Waits forever`,`Shuts down the MySQL server`,`Commits both transactions automatically`],a:0,e:`Pipili ang InnoDB ng victim at i-rollback ito (Error 1213). Dapat may retry logic ang application.`,m:`Parang guro na nagsabing "isa sa inyo ang uuwi muna." Rollback ang isa para makauna ang isa. Hindi puwedeng sabay kayong mag-pride.`,w:{3:`Hindi nagko-commit ang InnoDB nang kusa para lang ayusin ang deadlock.`}}
+];
+/*ENDBANK*/
+/* ====== FLASHCARDS: [topic, term, definition, analogy] ====== */
+const CARDS=[
+['A','Subquery','A query nested inside another SQL statement; the inner query runs to feed the outer query.','GC sa loob ng GC. Maliit, pero kailangan sagutin muna.'],
+['A','Scalar subquery','Subquery that returns a single value (one row, one column).','"Isang sagot lang po." Walang paligoy-ligoy.'],
+['A','Correlated subquery','Inner query that references columns of the outer query, evaluated per outer row.','Tinatanong ng prof ang bawat estudyante isa-isa.'],
+['A','EXISTS','TRUE if the subquery returns at least one row; the values don\'t matter.','"May tao ba sa loob?" Hindi niya tinatanong kung sino.'],
+['A','NOT IN with NULL','If the subquery list contains NULL, NOT IN yields UNKNOWN and returns no rows.','"Wala akong ex" pero may "ewan." Unknown ang result.'],
+['A','Derived table','A subquery in FROM; MySQL requires an alias.','Walang alias, walang entry. Parang walang ID sa gate.'],
+['A','View','A virtual table defined by a stored SELECT; no own stored rows.','Bintana, hindi bahay. Mukhang table pero hindi.'],
+['A','WITH CHECK OPTION','Makes INSERT/UPDATE through a view obey the view\'s WHERE condition.','Guard ng bintana: BSCS hindi puwede sa BSIT window.'],
+['A','Stored procedure','Named block of SQL stored in the DB, run with CALL; supports IN/OUT/INOUT.','Natutulog na pusa. Kailangan pang i-CALL.'],
+['A','DELIMITER','Client command to change the statement terminator so ; inside a body doesn\'t end it.','Para hindi ka putulin sa unang tuldok-kuwit.'],
+['A','IN / OUT / INOUT','Parameter modes: input, output only, input and output.','Gate ng PUP: papasok, palabas, pasok-labas.'],
+['A','Stored function','Routine with RETURN that can be used inside expressions like SELECT.','Calculator na hawak mo habang naghahabol ng deadline.'],
+['A','DETERMINISTIC','Same input always gives the same output.','CURDATE() = "bukas na lang." Hindi deterministic.'],
+['A','Trigger','Code that runs automatically on INSERT, UPDATE, or DELETE (BEFORE/AFTER).','Dominoes. Isang bagsak, tuloy-tuloy na.'],
+['A','NEW and OLD','NEW = new row values (INSERT/UPDATE); OLD = previous values (UPDATE/DELETE).','Before and after picture ng glow-up.'],
+['A','Event','Scheduled SQL task run by the Event Scheduler, like a cron job.','Alarm clock ng database.'],
+['A','Index','Data structure that speeds up lookups at the cost of storage and slower writes.','Index sa likod ng libro.'],
+['B','Backup','A separate copy of data used to recover after loss.','Insurance ng thesis mo.'],
+['B','Restore','Copying data from a backup back into the database.','Bumabalik ang nawalang folder sa bahay.'],
+['B','Full backup','Copies all selected data every time.','Buong photocopy ng notebook.'],
+['B','Incremental backup','Copies changes since the last backup of any type.','"Update lang since last chat."'],
+['B','Differential backup','Copies changes since the last FULL backup.','Recap mula Sunday. Cumulative.'],
+['B','mysqldump','MySQL utility that creates logical backups as SQL statements.','Dump ng lahat sa isang .sql file.'],
+['B','Logical vs Physical','Logical = SQL statements (portable). Physical = raw data files (fast).','Logical: recipe. Physical: kinopya ang buong kusina.'],
+['B','Binary log / PITR','Binlog records changes; replay after restore for point-in-time recovery.','CCTV footage na kaya mong i-rewind.'],
+['B','3-2-1 rule','3 copies, 2 media types, 1 offsite.','Laptop, flash drive, cloud.'],
+['B','RPO vs RTO','RPO = acceptable data loss time; RTO = acceptable downtime.','RPO: gaano karaming progress ang mawawala. RTO: gaano katagal bago makabalik.'],
+['S','Authentication','Verifying who the user is.','Pinakita mo ang ID sa gate.'],
+['S','Authorization','Deciding what an authenticated user may do.','Sinabi ni guard kung saang building ka lang puwede.'],
+['S','Least privilege','Give users only the permissions they need.','Susi lang ng kuwarto mo, hindi master key.'],
+['S','GRANT / REVOKE','GRANT ... TO gives privileges; REVOKE ... FROM removes them.','TO = ibibigay. FROM = babawiin.'],
+['S','SQL injection','Attack where input is interpreted as SQL. Defense: prepared statements.','Isang apostrophe, bukas na ang gate.'],
+['S','Transaction','A logical unit of work: all succeed or all rolled back.','Group project: sabay-sabay matatapos o sabay na bawi.'],
+['S','Atomicity','All or nothing.','Hindi situationship na half-committed.'],
+['S','Consistency','Database moves from one valid state to another; constraints preserved.','May rules ang database.'],
+['S','Isolation','Concurrent transactions don\'t interfere with each other.','Exam room na may kanya-kanyang upuan.'],
+['S','Durability','Committed data survives crashes.','Committed na kahit brownout.'],
+['S','Dirty read','Reading uncommitted data from another transaction.','Marites na nakikialam sa hindi pa final.'],
+['S','Non-repeatable read','Same row read twice gives different committed values.','Kanina 2.0, ngayon 1.5?'],
+['S','Phantom read','New rows appear when the same query is repeated.','Crush na biglang lumitaw.'],
+['S','Deadlock','Two transactions wait on each other\'s locks forever; InnoDB rolls back one.','Dalawang taong mataas ang pride.'],
+['S','Shared vs Exclusive lock','Shared = many readers. Exclusive = one writer.','Bulletin board vs iisang marker.'],
+['S','Isolation levels','READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ (InnoDB default), SERIALIZABLE.','Mula "chismis ok lang" hanggang "isa-isa lang pumasok."']
+];
+/* ====== VISUAL MNEMONICS ====== */
+const VIZ={
+sub:`<div class="viz"><div class="vb">SELECT name FROM students WHERE gpa &lt; <span class="vb v-in">(SELECT AVG(gpa) FROM students)</span></div><p class="vc">🔍 Subquery: maliit na query sa loob ng malaking query. Inner muna ang tumatakbo.</p></div>`,
+view:`<div class="viz"><div class="win">🪟<span class="rows"><i>Ana · 1.25</i><i>Ben · 1.50</i><i>Cris · 1.75</i></span></div><p class="vc">🪟 View: bintana sa piling rows/columns. Walang sariling stored rows.</p></div>`,
+proc:`<div class="viz"><div class="pc"><span>😴🐱 <small>zzz... (stored procedure)</small></span><span>😼 <code>CALL enroll(...)</code> gising na!</span></div><p class="vc">😴 Stored Procedure: tulog hanggang i-CALL.</p></div>`,
+trg:`<div class="viz"><div class="dom"><b>📥 INSERT</b><i></i><i></i><i></i><i></i><b>📝 LOG</b></div><p class="vc">🁢 Trigger: isang event, automatic na tuloy-tuloy ang bagsak ng dominoes.</p></div>`,
+bkp:`<div class="viz"><div class="bk"><span>📁 sis_db</span><span class="mv">📄</span><span>➜</span><span>🔒☁️ safe storage</span></div><p class="vc">💾 Backup: kinokopya ang folder papunta sa ligtas na lugar.</p></div>`,
+rest:`<div class="viz"><div class="bk"><span>🏠 original</span><span class="mv l">📁</span><span>🔒💾 backup</span></div><p class="vc">♻️ Restore: bumabalik ang nawalang folder sa dating lokasyon.</p></div>`,
+atom:`<div class="viz"><div class="at"><i>✅ Debit ₱500</i><i>✅ Credit ₱500</i><i>❌ Log failed</i><b>↩️ ROLLBACK lahat!</b></div><p class="vc">⚛️ Atomicity: sabay-sabay mag-succeed o sabay-sabay mag-rollback.</p></div>`,
+dead:`<div class="viz"><div class="dl"><span class="a">🐱🔑A</span><span class="spin">⏳</span><span class="b">🔑B🐱</span></div><p class="vc">🔒 Deadlock: hawak ni Cat 1 ang Key A at gusto ang B. Hawak ni Cat 2 ang B at gusto ang A. Walang bibitaw.</p></div>`,
+conc:`<div class="viz"><div class="cc"><span>🐱</span><span>🐱</span><span>🐱</span><span>➜</span><b>🗄️ students</b></div><p class="vc">🐾 Concurrency: maraming pusa, iisang table, kailangan ng pila (locks).</p></div>`,
+sec:`<div class="viz"><div class="sg"><span>🐱💂 <small>tsek ID...</small></span><div class="pc"><span>✅ SELECT allowed</span><span>⛔ DELETE denied</span></div></div><p class="vc">🛡️ Database Security: security guard cat checks permissions.</p></div>`,
+lp:`<div class="viz"><div class="lp"><span>🐱</span><span class="key">🔑 SELECT only</span><s>🗝️ ALL PRIVILEGES</s></div><p class="vc">🔑 Least Privilege: isang susi lang na kailangan, hindi master key.</p></div>`,
+dirty:`<div class="viz"><div class="dr"><span>👀🐱</span><span>📝 <i class="un">UPDATE... (uncommitted)</i></span><span class="rb">↩️ ROLLBACK, poof!</span></div><p class="vc">🕵️ Dirty Read: sumilip ang Marites na pusa sa uncommitted transaction.</p></div>`
+};
+/* ====== HUMOR POOLS ====== */
+const OK={
+gentle:['Tama! Galing mo!','Ayos! Nag-aral ka talaga.','Correct! Keep it up, future DBA!','Nice one! Sakto!','Tama ka diyan! Proud si DB Mingming.'],
+roast:['Wow, may utak pala si bes. SELECT * FROM Brain, may result!','Tama! Hindi ka pala puro "Seen" sa lectures.','Correct! Dean\'s Lister vibes, kahit 11PM ka nag-aral.','Ayan! Parang COMMIT: permanent ang galing mo (sana).','Sakto! Sinong nagsabing puro tulog ka sa klase?'],
+savage:['Tama?! Hala, hindi ako prepared. Akala ko manghuhula ka lang.','Correct. Nagulat ako, pati si server. Baka may hidden talent ka.','Tama! Sana ganito ka rin ka-consistent sa pag-submit ng requirements.','Oh? Nag-load na pala utak mo. Matagal mag-buffer pero ayos.','Correct! Wag kang yumabang, may marami pa tayong tanong.']};
+const BAD={
+gentle:['Hindi pa tama, pero okay lang yan.','Malapit na! Review natin ulit.','Oops! Learning opportunity ito.','Di pa tama. Basahin natin nang dahan-dahan.','Konting review lang, kaya mo yan.'],
+roast:['Beh, hindi.','Aray ko, beh. Mali.','Confident ka pa talaga niyan, no?','Ayan na naman ang "sure ako diyan" energy mo.','Hala beh, nag-guess ka lang, aminin.'],
+savage:['Wrong. Pati si DB Mingming napa-facepalm sa sagot mo.','Ang tapang mo namang sumagot nang ganyan.','Kung ang sagot mo ay record, ide-DELETE na yan sa audit log.','Mali. Ihahabilin na kita sa Registrar, baka may remedial.','Grabe, may ROLLBACK pa ba yang desisyon mo?']};
+const SAV=['Review ka muna bago humirit ulit, bes.','Charot lang. Pero totoo, review pa.','Wag kang mag-alala, si DB Mingming lang ang nakakita. (At lahat ng nasa GC, charot.)','Ginagawa mo bang sugal ang finals?','Sana ganyan ka rin ka-confident sa pag-save ng files bago mag-brownout.'];
+const CAT_OK={gentle:['Magaling! 😸','Ayos yan!','Tama! Proud ako.'],roast:['Hmm, may natutunan pala.','Okay, pasado yan sa DBA standards.','Aba, SELECT * FROM Brain.'],savage:['Sino ka at anong ginawa mo sa totoong ikaw?','Hindi ko inasahan yan.','Fine. Valid. Pero huwag kang pumalag.']};
+const CAT_BAD={gentle:['Okay lang yan, balikan natin.','Basahin ulit ang explanation.','Next one, kaya mo yan.'],roast:['*facepalm* Beh...','Hindi tayo ganyan, bes.','Ulitin natin, dahan-dahan.'],savage:['Nag-submit ka ba ng sagot o ng resignation letter?','Kinuha ko na ang tasa ng kape ko.','Wow. Just wow.']};
+const STREAK={gentle:['{n} sunod! Ang galing!','{n} correct streak! Tuloy lang!'],roast:['{n} sunod! Baka may pag-asa ka sa finals!','Streak {n}! Wag kang magbuhat ng sariling bangko.'],savage:["{n} sunod?! Sino ang nag-aral para sa'yo?","Streak {n}. Sinong tumulong sa'yo, ChatGPT? Charot."]};
+const RESIGN=['Effective immediately, nagre-resign na ako bilang DBA mo. 📄','Tatlong sunod na mali. Ni-revoke ko na ang privileges ko.','Pakilagay na lang ng resignation letter ko sa admin office.'];
+const IDLE=['Handa ka na ba, future DBA?','Sagot na! Walang ROLLBACK ang oras.','Basahin mo muna ang tanong. Oo, buo.'];
+const LEVELS=['Freshman Intern','SQL Padawan','Junior DBA','Senior DBA','Database Dean','DBA Legend'];
+/* ====== STATE & STORAGE ====== */
+const KEY='sqlmo-sagotmo-v1';
+let canStore=true;
+const DEF=()=>({xp:0,best:0,bestStreak:0,done:{},ok:{},miss:{},flag:{},badges:{},tot:{ans:0,ok:0,un:0,hi:0},cfg:{humor:'roast',anim:true,theme:'dark',sound:false,topic:'all',count:'20',fmt:'all',order:'rand'}});
+function load(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){canStore=false;return null}}
+function save(){if(!canStore)return;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){canStore=false}}
+let P=DEF();const L=load();if(L){P=Object.assign(DEF(),L);P.cfg=Object.assign(DEF().cfg,L.cfg||{});P.tot=Object.assign(DEF().tot,L.tot||{})}
+let V='home',G=null,FC={t:'all',deck:[],i:0,f:false};
+const TOP={A:'Advanced SQL Objects',B:'Database Backup',S:'Security & Concurrency'};
+const TI={A:'🧩',B:'💾',S:'🛡️'};
+const FMT={mc:'Multiple Choice',sc:'Scenario',fb:'Fill in the Blank',tf:'True or False',code:'SQL Code ID',out:'Output Prediction',bad:'Find the Incorrect SQL',con:'Identify the Concept'};
+const DIF={1:'Foundational',2:'Application',3:'Challenging'};
+const K={};BANK.forEach((q,i)=>{(K[q.k]=K[q.k]||[]).push(i);(K['T'+q.t]=K['T'+q.t]||[]).push(i)});
+/* ====== HELPERS ====== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=s=>esc(s).replace(/\{\{(.+?)\}\}/g,'<code>$1</code>');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cur=()=>G.pool[G.i];
+const level=()=>Math.floor(P.xp/150)+1;
+const lvName=()=>LEVELS[Math.min(level()-1,LEVELS.length-1)];
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='s';clearTimeout(tt);tt=setTimeout(()=>t.className='',3000)}
+let AC=null;
+function beep(seq){if(!P.cfg.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
+const S_OK=[[523,.1],[659,.1],[784,.18]],S_BAD=[[300,.15],[200,.25]],S_WIN=[[523,.1],[659,.1],[784,.1],[1047,.3]];
+const norm=s=>String(s).toLowerCase().replace(/[;"'`]/g,'').replace(/\s+/g,' ').trim();
+const sq=s=>norm(s).replace(/[\s\-_]/g,'');
+function check(q,r){if(q.ans)return q.ans.some(a=>norm(a)==norm(r)||sq(a)==sq(r));return r===q.a}
+/* ====== MASCOT ====== */
+const CAT=`<svg class="cat" id="cat" data-m="MOOD" viewBox="0 0 120 120" role="img" aria-label="DB Mingming, the sarcastic DBA cat"><path d="M26 62 22 22 52 42Z" fill="#f2a65a"/><path d="M94 62 98 22 68 42Z" fill="#f2a65a"/><path d="M30 54 29 31 45 43Z" fill="#ffb3b3"/><path d="M90 54 91 31 75 43Z" fill="#ffb3b3"/><ellipse cx="60" cy="72" rx="40" ry="34" fill="#f2a65a"/><path d="M52 42v9M60 40v11M68 42v9" stroke="#c97b2e" stroke-width="3" stroke-linecap="round"/><g class="en"><circle cx="46" cy="69" r="5.5" fill="#1b1b2f"/><circle cx="74" cy="69" r="5.5" fill="#1b1b2f"/></g><g class="eh" stroke="#1b1b2f" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M40 71q6-10 12 0M68 71q6-10 12 0"/></g><g class="ej"><circle cx="46" cy="70" r="5.5" fill="#1b1b2f"/><circle cx="74" cy="70" r="5.5" fill="#1b1b2f"/><path d="M37 65h18M65 65h18" stroke="#f2a65a" stroke-width="6"/></g><g class="es"><circle cx="46" cy="70" r="5.5" fill="#1b1b2f"/><circle cx="74" cy="70" r="5.5" fill="#1b1b2f"/><path d="M38 61l16 5M82 61l-16 5" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round"/></g><g class="ex" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round"><path d="M41 64l10 10M51 64l-10 10M69 64l10 10M79 64l-10 10"/></g><g fill="none" stroke="#1b1b2f" stroke-width="2.4"><circle cx="46" cy="69" r="10"/><circle cx="74" cy="69" r="10"/><path d="M56 69h8"/></g><path d="M56 80h8l-4 4z" fill="#e0608a"/><path class="mn" d="M52 91h16" stroke="#1b1b2f" stroke-width="3" fill="none" stroke-linecap="round"/><path class="mh" d="M50 87q10 10 20 0" stroke="#1b1b2f" stroke-width="3" fill="none" stroke-linecap="round"/><path class="ms" d="M52 94q8-8 16 0" stroke="#1b1b2f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 80l18 3M18 90l18-3M102 80l-18 3M102 90l-18-3" stroke="#fff" opacity=".7" stroke-width="1.6"/></svg>`;
+function mascot(m,t,e){return `<div class="stage"><div class="catw">${e?`<span class="cemo">${e}</span>`:''}${CAT.replace('MOOD',m||'idle')}</div><div class="bub">${esc(t||'')}</div></div>`}
+/* ====== PERSIST / BADGES ====== */
+const ratio=keys=>{const ids=[].concat(...keys.map(k=>K[k]||[]));return ids.length?ids.filter(i=>P.done[i]).length/ids.length:0};
+const kOK=k=>(K[k]||[]).some(i=>P.ok[i]);
+const BADGES=[
+['brain','SELECT * FROM Brain','First correct answer',()=>Object.keys(P.ok).length>0],
+['trg','Trigger Happy','Master 80% of trigger questions (answered correctly without hints)',()=>ratio(['trg'])>=.8],
+['marites','Certified Marites','Correctly identify a dirty read',()=>kOK('dirty')],
+['dead','Hindi Ka Na Deadlock','Master 80% of concurrency and transaction questions',()=>ratio(['conc','dirty','dead'])>=.8],
+['bkp','Backup Bago Breakdown','Master 80% of database backup questions',()=>ratio(['TB'])>=.8],
+['ego','ROLLBACK Your Ego','Correct a previously missed answer',()=>!!P.flag.redeemed],
+['dean','Dean\'s Lister ng Database','Score 90%+ in a session of 20+ questions',()=>!!P.flag.dean],
+['streak','Streak Kuya','Get a 5-answer correct streak',()=>P.bestStreak>=5],
+['boss','Boss Slayer ng Finals','Finish a Boss Battle with lives remaining',()=>!!P.flag.boss],
+['nohint','Walang Hint, Walang Takot','10 correct answers with no hints',()=>P.tot.un>=10]];
+function chk(){const n=[];BADGES.forEach(b=>{if(!P.badges[b[0]]&&b[3]()){P.badges[b[0]]=1;n.push(b);toast('🏅 New badge: '+b[1])}});return n}
+function record(id,ok,hint){
+ const was=!!P.miss[id];P.tot.ans++;
+ if(ok){P.ok[id]=1;delete P.miss[id];P.tot.ok++;if(hint){P.tot.hi++;P.xp+=5}else{P.done[id]=1;P.tot.un++;P.xp+=10+Math.min(G.streak,5)*2}if(was)P.flag.redeemed=1}
+ else{P.miss[id]=1;P.xp+=1}
+ if(G.streak>P.bestStreak)P.bestStreak=G.streak;
+}
+/* ====== ACTIONS ====== */
+const ACT={};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset,b)});
+document.addEventListener('change',e=>{const k=e.target.dataset.cfg;if(k){P.cfg[k]=e.target.value;save();if(k=='humor')toast('Humor level: '+e.target.options[e.target.selectedIndex].text)}
+ if(e.target.dataset.fc){FC.t=e.target.value;FC.deck=[];FC.i=0;FC.f=false;render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='fbi'){e.preventDefault();ACT.fbsub()}});
+ACT.go=d=>{V=d.v;if(V=='cards'){FC.deck=[];FC.i=0;FC.f=false}render(true)};
+ACT.snd=()=>{P.cfg.sound=!P.cfg.sound;save();hdr();if(P.cfg.sound)beep(S_OK)};
+ACT.ani=()=>{P.cfg.anim=!P.cfg.anim;save();hdr();toast(P.cfg.anim?'Animations ON':'Animations OFF')};
+ACT.thm=()=>{P.cfg.theme=P.cfg.theme=='dark'?'light':'dark';save();hdr()};
+ACT.start=d=>{
+ const c=P.cfg,mode=d.m;
+ let ids=BANK.map((_,i)=>i).filter(i=>(c.topic=='all'||BANK[i].t==c.topic)&&(c.fmt=='all'||BANK[i].f==c.fmt));
+ if(mode=='boss')ids=ids.filter(i=>BANK[i].d==3||['sc','out','bad'].includes(BANK[i].f));
+ if(mode=='redemption')ids=ids.filter(i=>P.miss[i]);
+ if(!ids.length){toast(mode=='redemption'?'Wala ka pang missed questions sa filters na ito. Nice... o hindi ka pa nagsisimula 😏':'Walang tanong na tugma sa filters mo.');return}
+ if(c.order=='rand')ids=shuf(ids);
+ if(c.count!='all')ids=ids.slice(0,+c.count);
+ G={mode,pool:ids,i:0,ans:{},ord:{},rev:{},elim:{},hint:{},tmp:{},streak:0,wst:0,ok:0,bad:0,un:0,hi:0,lives:3,xp0:P.xp,newB:[],cat:{m:'idle',t:rnd(IDLE),e:''},pct:0};
+ ids.forEach(id=>{const q=BANK[id];if(q.o)G.ord[id]=q.f=='tf'?[0,1]:shuf(q.o.map((_,i)=>i))});
+ V='quiz';render(true);
+};
+ACT.quit=()=>{if(confirm('Quit this session? Hindi mase-save ang progress ng mock exam.')){G=null;V='home';render(true)}};
+ACT.pick=d=>{const id=cur();if(G.ans[id]&&G.mode!='mock')return;const oi=+d.o;if(G.mode=='mock'){G.ans[id]={resp:oi};render(false);return}submit(id,oi)};
+ACT.fbsub=()=>{const id=cur(),i=$('#fbi');if(!i||(G.ans[id]&&G.mode!='mock'))return;const v=i.value.trim();if(!v){toast('Mag-type ka muna ng sagot, beh 😅');return}if(G.mode=='mock'){G.ans[id]={resp:v};G.tmp[id]=v;render(false);toast('Saved ✔');return}submit(id,v)};
+function capFb(){const i=$('#fbi');if(i&&G){G.tmp[cur()]=i.value;if(G.mode=='mock'&&i.value.trim())G.ans[cur()]={resp:i.value.trim()}}}
+ACT.reveal=()=>{const id=cur(),q=BANK[id];capFb();const w=q.ans[0],R=G.rev[id]||(G.rev[id]=new Set()),first=w.search(/[A-Za-z0-9]/);const c=[...w].map((_,i)=>i).filter(i=>/[A-Za-z0-9]/.test(w[i])&&i!=first&&!R.has(i));if(!c.length){toast('Ubos na ang puwedeng i-reveal!');return}R.add(rnd(c));G.hint[id]=true;render(false)};
+ACT.hint=()=>{const id=cur(),q=BANK[id];const E=G.elim[id]||(G.elim[id]=[]);const c=G.ord[id].filter(o=>o!=q.a&&!E.includes(o));if(c.length<=1){toast('Hanggang dalawang choices na lang ang puwedeng iwan.');return}E.push(rnd(c));G.hint[id]=true;render(false)};
+function react(ok){
+ const lv=P.cfg.humor;
+ if(ok){G.cat=G.streak>=3?{m:'excited',t:rnd(STREAK[lv]).replace('{n}',G.streak),e:'🔥'}:{m:'happy',t:rnd(CAT_OK[lv]),e:rnd(['🎉','✨','😸','💃'])};beep(S_OK)}
+ else{G.cat=G.wst>=3?{m:'resign',t:rnd(RESIGN),e:'📄'}:{m:rnd(['judge','sad']),t:rnd(CAT_BAD[lv]),e:rnd(['🤦','💢','🙄','😾'])};beep(S_BAD)}
+}
+function submit(id,resp){
+ const q=BANK[id],ok=check(q,resp),hint=!!G.hint[id];
+ G.ans[id]={resp,ok,hint};
+ if(ok){G.ok++;G.streak++;G.wst=0;hint?G.hi++:G.un++}else{G.bad++;G.streak=0;G.wst++;if(G.mode=='boss')G.lives--}
+ record(id,ok,hint);react(ok);G.newB=G.newB.concat(chk());save();render(false);
+ const f=$('#fb');if(f)f.scrollIntoView({behavior:P.cfg.anim?'smooth':'auto',block:'nearest'});
+}
+ACT.next=()=>{capFb();const end=G.mode!='mock'&&(G.i>=G.pool.length-1||(G.mode=='boss'&&G.lives<=0));if(end){finish();return}if(G.i<G.pool.length-1){G.i++;G.cat={m:'idle',t:rnd(IDLE),e:''};render(true)}};
+ACT.prev=()=>{capFb();if(G.i>0){G.i--;render(true)}};
+ACT.jump=d=>{capFb();G.i=+d.i;render(true)};
+ACT.submit=()=>{capFb();const un=G.pool.filter(id=>!G.ans[id]).length;if(un&&!confirm(un+' unanswered pa. Isusumite na ba? Bibilangin silang mali.'))return;finish()};
+function finish(){
+ const n=G.pool.length;
+ if(G.mode=='mock'){G.ok=G.bad=G.un=G.hi=0;G.streak=0;
+  G.pool.forEach(id=>{const A=G.ans[id];if(!A){G.bad++;P.miss[id]=1;P.tot.ans++;G.streak=0;return}const ok=check(BANK[id],A.resp);A.ok=ok;A.hint=false;if(ok){G.ok++;G.un++;G.streak++}else{G.bad++;G.streak=0}record(id,ok,false)})}
+ G.pct=Math.round(G.ok/n*100);
+ if(n>=5&&G.pct>P.best)P.best=G.pct;
+ if(n>=20&&G.pct>=90)P.flag.dean=1;
+ if(G.mode=='boss'&&G.lives>0)P.flag.boss=1;
+ P.xp+=Math.round(G.pct/5);
+ G.newB=G.newB.concat(chk());save();V='res';beep(G.pct>=60?S_WIN:S_BAD);render(true);
+}
+ACT.flip=()=>{FC.f=!FC.f;render(false)};
+ACT.fcn=d=>{FC.i=(FC.i+ +d.n+FC.deck.length)%FC.deck.length;FC.f=false;render(false)};
+ACT.fcs=()=>{FC.deck=shuf(FC.deck);FC.i=0;FC.f=false;render(false)};
+ACT.reset=()=>{if(confirm('Burahin ang LAHAT ng progress (XP, badges, mastery, best score)? Walang ROLLBACK ito.')){const c=P.cfg;P=DEF();P.cfg=c;save();toast('Progress reset. Fresh start, future DBA!');render(true)}};
+/* ====== VIEWS ====== */
+function hdr(){
+ document.documentElement.dataset.theme=P.cfg.theme;document.body.classList.toggle('noanim',!P.cfg.anim);
+ $('#bsnd').textContent=P.cfg.sound?'🔊':'🔇';$('#bani').textContent=P.cfg.anim?'🎞️':'⏸️';$('#bthm').textContent=P.cfg.theme=='dark'?'🌙':'☀️';
+ $('#nav').innerHTML=[['home','🏠 Home'],['cards','🗂️ Flashcards'],['notes','📚 Notes'],['prog','🏅 Progress']].map(([v,t])=>`<button class="btn sm ${V==v?'on':'g'}" data-a="go" data-v="${v}">${t}</button>`).join('');
+}
+function render(top){
+ $('#app').innerHTML=({home:vHome,quiz:vQuiz,res:vRes,cards:vCards,notes:vNotes,prog:vProg})[V]();
+ hdr();if(top)window.scrollTo(0,0);
+ const i=$('#fbi');if(i&&G&&!(G.ans[cur()]&&G.mode!='mock'))i.focus({preventScroll:true});
+}
+function sel(key,label,opts){return `<label>${label}<select data-cfg="${key}">${opts.map(([v,t])=>`<option value="${v}" ${String(P.cfg[key])==v?'selected':''}>${t}</option>`).join('')}</select></label>`}
+function masteryBars(){return ['A','B','S'].map(t=>{const ids=K['T'+t],d=ids.filter(i=>P.done[i]).length;return `<div style="margin:8px 0"><b>${TI[t]} ${TOP[t]}</b> <span class="mut">${d}/${ids.length} mastered</span><div class="bar"><div class="fill" style="width:${d/ids.length*100}%"></div></div></div>`}).join('')}
+function vHome(){
+ const mc=Object.keys(P.miss).length;
+ return `<div class="card"><h1>SQL MO, SAGOT MO 🐱💻</h1><p class="mut">Database Finals Survival Arcade · Database Administration · BSIT, PUP</p>
+${mascot('idle','Uy, finals na! Ako si DB Mingming, DBA mo. Mag-review na tayo bago ka ma-DROP.','')}
+<div class="stats"><span>⭐ Lv ${level()} ${lvName()}</span><span>XP ${P.xp}</span><span>🏆 Best ${P.best}%</span><span>🔥 Best streak ${P.bestStreak}</span></div>
+<div class="note"><b>Heads-up:</b> Walang original lecture slides na na-attach sa pag-gawa nito, kaya <b>standard MySQL at DBA concepts</b> ang basehan (100 questions: 50 Advanced SQL Objects, 20 Database Backup, 30 Security & Concurrency). I-cross-check mo pa rin sa slides ng prof mo, lalo na sa pointers niya. Mga tanong na may <i>(Supplementary topic)</i> sa explanation ay extra na hindi garantisadong nasa lecture.${canStore?'':'<br>⚠️ Hindi available ang localStorage sa browser na ito. Mawawala ang progress pagsara ng tab.'}</div></div>
+<div class="card"><h2>⚙️ Setup</h2><div class="grid">
+${sel('topic','Topic',[['all','All topics'],['A','Advanced SQL Objects (50)'],['B','Database Backup (20)'],['S','Security & Concurrency (30)']])}
+${sel('count','Questions',[['10','10'],['20','20'],['30','30'],['50','50'],['all','All available']])}
+${sel('fmt','Format',[['all','All formats'],...Object.entries(FMT)])}
+${sel('humor','Humor level',[['gentle','😇 Gentle'],['roast','😏 Barkada Roast'],['savage','😈 Savage Academic Roast']])}
+${sel('order','Order',[['rand','Randomized'],['seq','Sequential']])}</div></div>
+<div class="card"><h2>🎮 Choose Mode</h2><div class="modes">
+<button class="mode" data-a="start" data-m="study"><b>📖 Study Mode</b>Immediate feedback, roasts, explanations, hints.</button>
+<button class="mode" data-a="start" data-m="mock"><b>📝 Mock Exam</b>No answers or hints until you submit.</button>
+<button class="mode" data-a="go" data-v="cards"><b>🗂️ Flashcards</b>Flip cards: term, definition, analogy.</button>
+<button class="mode" data-a="start" data-m="boss"><b>👹 Boss Battle</b>Scenario, output & SQL questions. 3 lives. No hints.</button>
+<button class="mode" data-a="start" data-m="redemption"><b>🔁 Redemption</b>Retry missed questions (${mc} waiting).</button>
+<button class="mode" data-a="go" data-v="notes"><b>📚 Study Notes</b>Definitions, tables, syntax, memory tricks.</button></div></div>
+<div class="card"><h2>📊 Topic Mastery</h2>${masteryBars()}<p class="mut">Mastered = nasagot nang tama kahit isang beses nang walang hint.</p></div>`;
+}
+function fbBox(id,q,A,mk){
+ const w=q.ans[0],R=G.rev[id]||(G.rev[id]=new Set()),first=w.search(/[A-Za-z0-9]/),show=!!A&&!mk;
+ return `<div class="blanks" aria-label="answer blanks">${[...w].map((ch,i)=>{if(ch==' ')return '<span class="gap"></span>';const v=show||(!mk&&(i==first||R.has(i)));return `<span class="lb ${show?(A.ok?'g':'b'):''}">${v?esc(ch):'&nbsp;'}</span>`}).join('')}</div>`;
+}
+function fbCard(q,id,A){
+ const lv=P.cfg.humor,ok=A.ok,corr=q.ans?q.ans[0]:q.o[q.a],sel=q.ans?A.resp:q.o[A.resp];
+ let h=`<div class="fbk ${ok?'g':'b'}" id="fb"><h3>${ok?'✅':'❌'} ${esc(rnd(ok?OK[lv]:BAD[lv]))}</h3>`;
+ if(!ok){h+=`<p>${q.ans?'Sagot mo':'Pinili mo'}: <b>${esc(sel)}</b>. ${!q.ans&&q.w&&q.w[A.resp]?fmt(q.w[A.resp]):'Hindi iyon ang tamang sagot.'}</p><p>Tamang sagot: <b class="gc">${esc(corr)}</b></p>`}
+ else if(A.hint)h+=`<p class="mut">May hint ka dito, kaya hindi ito counted bilang "unaided" para sa mastery.</p>`;
+ h+=`<p>🧠 ${fmt(q.e)}</p><p class="memo">😹 ${fmt(q.m)}</p>`;
+ if(!ok&&lv=='savage')h+=`<p class="mut">${esc(rnd(SAV))}</p>`;
+ if(q.v)h+=VIZ[q.v];
+ return h+`</div>`;
+}
+function vQuiz(){
+ const id=cur(),q=BANK[id],A=G.ans[id],mk=G.mode=='mock',n=G.pool.length,answered=!!A&&!mk,st=G.ok+G.bad;
+ const label={study:'📖 Study',mock:'📝 Mock Exam',boss:'👹 Boss Battle',redemption:'🔁 Redemption'}[G.mode];
+ let h=`<div class="bar"><div class="fill" style="width:${(G.i+(answered?1:0))/n*100}%"></div></div>
+<div class="stats"><span>${label}</span><span>Q ${G.i+1}/${n}</span>`+(mk?`<span>📝 Answered ${Object.keys(G.ans).length}/${n}</span>`:`<span>✅ ${G.ok}</span><span>❌ ${G.bad}</span><span>🎯 ${st?Math.round(G.ok/st*100):0}%</span><span>🔥 ${G.streak}</span><span>⭐ +${P.xp-G.xp0} XP</span>`)+(G.mode=='boss'?`<span>${'❤️'.repeat(Math.max(G.lives,0))||'💀'}</span>`:'')+`<button class="btn g sm" data-a="quit">✖ Quit</button></div>`;
+ if(G.mode=='boss')h+=`<div class="stats">👹 Boss HP <div class="bar red" style="flex:1"><div class="fill" style="width:${100-G.ok/n*100}%"></div></div></div>`;
+ if(!mk)h+=mascot(G.cat.m,G.cat.t,G.cat.e);
+ h+=`<div class="card"><span class="chip">${TI[q.t]} ${TOP[q.t]}</span><span class="chip">${FMT[q.f]}</span><span class="chip">${DIF[q.d]}</span>
+<div class="qt">${fmt(q.q)}</div>${q.c?`<pre class="code">${esc(q.c)}</pre>`:''}`;
+ if(q.ans){
+  h+=fbBox(id,q,A,mk);
+  const val=(A&&mk)?A.resp:(G.tmp[id]||'');
+  h+=`<input type="text" id="fbi" autocomplete="off" autocapitalize="characters" placeholder="I-type ang sagot mo..." value="${esc(val)}" ${answered?'disabled':''}>`;
+  const nrev=(G.rev[id]?G.rev[id].size:0);
+  h+=`<div class="row">${answered?'':`<button class="btn" data-a="fbsub">${mk?'💾 Save answer':'✔ Submit'}</button>`}${(!mk&&G.mode!='boss'&&!answered)?`<button class="btn g" data-a="reveal">💡 Reveal Another Letter</button>`:''}${(!mk&&G.mode!='boss')?`<span class="mut">Extra letters revealed: ${nrev}</span>`:''}${mk&&A?'<span class="mut">✔ Saved</span>':''}</div>`;
+ }else{
+  const E=G.elim[id]||[];
+  h+=G.ord[id].map((oi,j)=>{let c='opt',dis='';
+   if(mk){if(A&&A.resp===oi)c+=' sel'}
+   else if(A){dis='disabled';c+=oi===q.a?' good':A.resp===oi?' badc':' dim'}
+   else if(E.includes(oi)){c+=' elim';dis='disabled'}
+   return `<button class="${c}" data-a="pick" data-o="${oi}" ${dis}><span class="ol">${'ABCD'[j]}</span><span class="${q.oc?'oc':''}">${q.oc?esc(q.o[oi]):fmt(q.o[oi])}</span></button>`}).join('');
+  if(!mk&&!answered&&G.mode!='boss'&&q.f!='tf')h+=`<div class="row"><button class="btn g" data-a="hint">💡 Hint: eliminate a wrong choice</button><span class="mut">Hints used: ${E.length}</span></div>`;
+ }
+ if(answered)h+=fbCard(q,id,A);
+ h+=`<div class="row">`;
+ if(mk){h+=`<button class="btn g" data-a="prev" ${G.i==0?'disabled':''}>⬅ Prev</button><button class="btn g" data-a="next" ${G.i==n-1?'disabled':''}>Next ➡</button><button class="btn" data-a="submit">🏁 Submit Exam</button>`}
+ else if(answered){const end=G.i>=n-1||(G.mode=='boss'&&G.lives<=0);h+=`<button class="btn" data-a="next">${end?(G.mode=='boss'&&G.lives<=0?'💀 See Results':'🏁 See Results'):'Next ➜'}</button>`}
+ h+=`</div></div>`;
+ if(mk)h+=`<div class="card"><b>Jump to question</b><div class="jump">${G.pool.map((p,i)=>`<button class="${G.ans[p]?'a':''} ${i==G.i?'c':''}" data-a="jump" data-i="${i}">${i+1}</button>`).join('')}</div></div>`;
+ return h;
+}
+function evalTxt(p){return p>=90?['Dean\'s Lister ng Database 🎓','Grabe, SELECT * FROM Success ang peg mo. Pero backup mo pa rin ang notes mo, beh.','excited']:p>=75?['Pasadong-pasado, Future DBA 😼','Solid. May konting butas pa, pero hindi na ito remedial-level. Review ng missed items at boom.','happy']:p>=60?['Pasang-awa Pero May Pag-asa 😅','Parang uncommitted transaction: nandiyan na, pero mawawala kapag hindi mo pa na-COMMIT sa utak. Review ulit!','judge']:p>=40?['Kailangan ng Redemption Arc 🙃','Nag-aral ka siguro habang may TikTok. Gamitin ang Redemption Mode, beh.','sad']:['Nag-RESIGN na si DB Mingming 📄','Di bale, may ROLLBACK pa ang buhay. Balik sa Study Mode at isa-isahin natin.','resign']}
+function vRes(){
+ const n=G.pool.length,[title,msg,mood]=evalTxt(G.pct),missed=G.pool.filter(id=>!G.ans[id]||!G.ans[id].ok);
+ let h=`<div class="card" style="text-align:center"><h1>🏁 Resulta</h1>${mascot(mood,msg,G.pct>=75?'🎉':'📄')}<div class="big">${G.pct}%</div><h2>${title}</h2>
+<div class="stats" style="justify-content:center"><span>✅ ${G.ok}</span><span>❌ ${G.bad}</span><span>🧠 Unaided correct: ${G.un}</span><span>💡 With hints: ${G.hi}</span><span>⭐ +${P.xp-G.xp0} XP</span><span>🏆 Best ${P.best}%</span></div>
+${G.mode=='boss'?`<p><b>${G.lives>0?'👹 Natalo mo ang Boss!':'💀 Tinalo ka ng Boss. Redemption na!'}</b></p>`:''}
+${G.newB.length?`<p>🏅 New badges: ${G.newB.map(b=>`<b>${esc(b[1])}</b>`).join(', ')}</p>`:''}
+<div class="row" style="justify-content:center"><button class="btn" data-a="go" data-v="home">🏠 Home</button>${missed.length?`<button class="btn g" data-a="start" data-m="redemption">🔁 Redemption Mode</button>`:''}</div></div>`;
+ if(missed.length){h+=`<div class="card"><h2>❌ Review ng Missed Answers (${missed.length})</h2>`;
+  missed.forEach(id=>{const q=BANK[id],A=G.ans[id],corr=q.ans?q.ans[0]:q.o[q.a],sel=A?(q.ans?A.resp:q.o[A.resp]):null;
+   h+=`<div class="fbk b" style="margin:10px 0"><span class="chip">${TI[q.t]} ${TOP[q.t]}</span><div class="qt">${fmt(q.q)}</div>${q.c?`<pre class="code">${esc(q.c)}</pre>`:''}<p>Sagot mo: <b>${sel===null?'(walang sagot)':esc(sel)}</b></p><p>Tama: <b class="gc">${esc(corr)}</b></p><p>🧠 ${fmt(q.e)}</p><p class="memo">😹 ${fmt(q.m)}</p></div>`});
+  h+=`</div>`}else h+=`<div class="card">Perfect! Walang missed answers. Mag-Boss Battle ka naman. 😼</div>`;
+ return h;
+}
+function vCards(){
+ if(!FC.deck.length)FC.deck=CARDS.filter(c=>FC.t=='all'||c[0]==FC.t);
+ const c=FC.deck[FC.i];
+ return `<div class="card"><h2>🗂️ Flashcards</h2><label>Topic<select data-fc="1">${[['all','All topics'],['A','Advanced SQL Objects'],['B','Database Backup'],['S','Security & Concurrency']].map(([v,t])=>`<option value="${v}" ${FC.t==v?'selected':''}>${t}</option>`).join('')}</select></label>
+<p class="mut">Card ${FC.i+1} / ${FC.deck.length} · I-click ang card para i-flip.</p>
+<div class="fcard" data-a="flip" tabindex="0">${FC.f?`<div><span class="chip">Definition</span><p style="font-size:1.05rem">${esc(c[2])}</p><p class="memo">😹 ${esc(c[3])}</p></div>`:`<div><span class="chip">${TI[c[0]]} ${TOP[c[0]]}</span><h2>${esc(c[1])}</h2><p class="mut">Tap to flip</p></div>`}</div>
+<div class="row"><button class="btn g" data-a="fcn" data-n="-1">⬅ Prev</button><button class="btn" data-a="flip">🔄 Flip</button><button class="btn g" data-a="fcn" data-n="1">Next ➡</button><button class="btn g" data-a="fcs">🔀 Shuffle</button></div></div>`;
+}
+const NOTES=`
+<div class="note"><b>Paalala:</b> Standard MySQL at DBA concepts ito, hindi direktang kopya ng slides. Mga items na may "(supp.)" ay supplementary. Ihambing sa lecture mo.</div>
+<details open class="card"><summary>🧩 Advanced SQL Objects</summary>
+<p><b>Subquery</b>: query sa loob ng query. Types: <i>scalar</i> (isang value), <i>column/list</i> (IN, ANY, ALL), <i>correlated</i> (gumagamit ng outer column), <i>derived table</i> (nasa FROM, <b>kailangan ng alias</b>), <i>EXISTS</i> (existence check).</p>
+<pre class="code">SELECT name FROM students WHERE gpa &lt; (SELECT AVG(gpa) FROM students);
+SELECT name FROM students s
+WHERE EXISTS (SELECT 1 FROM enrolled e WHERE e.student_id = s.student_id);
+SELECT * FROM (SELECT student_id, AVG(grade) AS g FROM grades GROUP BY student_id) AS t;</pre>
+<p>⚠️ <code>NOT IN</code> + NULL sa subquery = walang lumalabas. Gamitin ang <code>NOT EXISTS</code>.</p>
+<p><b>View</b>: virtual table mula sa stored SELECT. Pang-security at simplification.</p>
+<pre class="code">CREATE OR REPLACE VIEW v_honors AS
+  SELECT name, gpa FROM students WHERE gpa &lt;= 1.75
+  WITH CHECK OPTION;
+SHOW CREATE VIEW v_honors;   DROP VIEW IF EXISTS v_honors;</pre>
+<p><b>Stored procedure / function / trigger / event</b></p>
+<pre class="code">DELIMITER //
+CREATE PROCEDURE enroll(IN p_stu INT, IN p_sec INT, OUT p_status VARCHAR(20))
+BEGIN
+  INSERT INTO enrollment(student_id, section_id) VALUES (p_stu, p_sec);
+  UPDATE sections SET slots = slots - 1 WHERE section_id = p_sec;
+  SET p_status = 'ENROLLED';
+END //
+DELIMITER ;
+CALL enroll(101, 7, @s);  SELECT @s;
+
+CREATE FUNCTION calc_tax(amount DECIMAL(10,2)) RETURNS DECIMAL(10,2) DETERMINISTIC
+  RETURN amount * 0.12;
+SELECT calc_tax(1000);   -- 120.00
+
+CREATE TRIGGER trg_grade_log AFTER UPDATE ON grades FOR EACH ROW
+  INSERT INTO grade_log(student_id, old_g, new_g, at) VALUES (OLD.student_id, OLD.grade, NEW.grade, NOW());
+SHOW TRIGGERS;  DROP TRIGGER IF EXISTS trg_grade_log;</pre>
+<div class="tw"><table><tr><th>Object</th><th>Invoked by</th><th>Returns</th><th>Parameters</th><th>Best for</th></tr>
+<tr><td>View</td><td>SELECT</td><td>Rows</td><td>No</td><td>Security, simplified queries</td></tr>
+<tr><td>Stored Procedure</td><td>CALL</td><td>Result sets / OUT</td><td>IN, OUT, INOUT</td><td>Multi-step tasks</td></tr>
+<tr><td>Stored Function</td><td>Inside expressions</td><td>One value (RETURN)</td><td>IN only</td><td>Reusable computations</td></tr>
+<tr><td>Trigger</td><td>Automatic on INSERT/UPDATE/DELETE</td><td>Nothing</td><td>No (uses NEW/OLD)</td><td>Auditing, validation</td></tr>
+<tr><td>Event</td><td>Schedule</td><td>Nothing</td><td>No</td><td>Cron-like jobs (supp.)</td></tr></table></div>
+<p class="memo">😹 Trigger = kusa. Procedure = i-CALL. Function = i-SELECT. View = bintana. Event = alarm clock.</p>
+<p><b>BEFORE vs AFTER</b>: BEFORE puwedeng baguhin ang NEW. AFTER hindi. OLD wala sa INSERT; NEW wala sa DELETE. Index (supp.): <code>CREATE INDEX idx ON students (last_name);</code></p></details>
+<details class="card"><summary>💾 Database Backup</summary>
+<div class="tw"><table><tr><th>Type</th><th>Copies</th><th>Restore needs</th></tr>
+<tr><td>Full</td><td>Everything</td><td>Full backup only</td></tr>
+<tr><td>Incremental</td><td>Changes since last backup (any type)</td><td>Full + ALL incrementals in order</td></tr>
+<tr><td>Differential</td><td>Changes since last FULL</td><td>Full + latest differential</td></tr></table></div>
+<p><b>Logical</b> (SQL statements, mysqldump) vs <b>Physical</b> (raw files). <b>Hot</b> (running), <b>Warm</b> (limited), <b>Cold</b> (shut down).</p>
+<pre class="code">mysqldump -u root -p sis &gt; sis_backup.sql          -- backup
+mysql -u root -p sis &lt; sis_backup.sql              -- restore
+mysqldump -u root -p --all-databases &gt; all.sql     -- every database
+mysqldump -u root -p --single-transaction sis &gt; sis.sql   -- InnoDB snapshot (supp.)
+mysqldump -u root -p --no-data sis &gt; structure.sql        -- structure only (supp.)</pre>
+<p><b>Point-in-time recovery (supp.)</b>: restore full backup, then replay the binary log up to just before the mistake. <b>3-2-1 rule (supp.)</b>: 3 copies, 2 media, 1 offsite. <b>RPO</b> = acceptable data loss; <b>RTO</b> = acceptable downtime. Always <b>test your restore</b>.</p>
+<p class="memo">😹 Walang backup? Ang tapang mo naman. Pati thesis mo ba nakaasa lang sa awa ng universe?</p></details>
+<details class="card"><summary>🛡️ Database Security &amp; Concurrency</summary>
+<p><b>CIA</b>: Confidentiality, Integrity, Availability. <b>Authentication</b> = sino ka. <b>Authorization</b> = ano ang puwede mo. <b>Least privilege</b> = ibigay lang ang kailangan.</p>
+<pre class="code">CREATE USER 'ana'@'localhost' IDENTIFIED BY 'StrongP@ss1';
+GRANT SELECT ON sis.students TO 'ana'@'localhost';
+REVOKE INSERT ON sis.grades FROM 'ana'@'localhost';
+SHOW GRANTS FOR 'ana'@'localhost';</pre>
+<p><b>SQL injection</b>: input na nagiging SQL. Depensa: prepared statements, least privilege, salted password hashes, TLS (supp.).</p>
+<p><b>ACID</b></p>
+<div class="tw"><table><tr><th>Property</th><th>Meaning</th><th>Memory trick</th></tr>
+<tr><td>Atomicity</td><td>All or nothing</td><td>Hindi situationship na half-committed</td></tr>
+<tr><td>Consistency</td><td>Valid state to valid state</td><td>May rules ang database</td></tr>
+<tr><td>Isolation</td><td>Transactions don't interfere</td><td>Exam room, kanya-kanyang upuan</td></tr>
+<tr><td>Durability</td><td>Committed = permanent</td><td>Kahit brownout</td></tr></table></div>
+<pre class="code">START TRANSACTION;
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+SAVEPOINT sp1;
+ROLLBACK TO sp1;   -- or ROLLBACK;
+COMMIT;</pre>
+<div class="tw"><table><tr><th>Isolation level</th><th>Dirty read</th><th>Non-repeatable</th><th>Phantom</th></tr>
+<tr><td>READ UNCOMMITTED</td><td>Possible</td><td>Possible</td><td>Possible</td></tr>
+<tr><td>READ COMMITTED</td><td>No</td><td>Possible</td><td>Possible</td></tr>
+<tr><td>REPEATABLE READ (InnoDB default)</td><td>No</td><td>No</td><td>Possible in standard SQL (InnoDB largely prevents it)</td></tr>
+<tr><td>SERIALIZABLE</td><td>No</td><td>No</td><td>No</td></tr></table></div>
+<p><b>Dirty read</b> = nabasa ang uncommitted. <b>Non-repeatable</b> = parehong row, ibang value. <b>Phantom</b> = bagong rows. <b>Deadlock</b> = circular wait; InnoDB rolls back isang victim. Shared lock = sabay magbasa; Exclusive = isa lang magsulat. <code>SELECT ... FOR UPDATE</code> locks rows. Autocommit ON = committed na bawat statement.</p>
+<p class="memo">😹 Dirty read: Marites ka rin pala, pati uncommitted data pinapakialaman mo. Deadlock: dalawang taong mataas ang pride.</p></details>
+<div class="card"><h2>🎬 Visual Mnemonics</h2>${Object.values(VIZ).join('')}</div>`;
+function vNotes(){return `<h1>📚 Study Notes</h1>${NOTES}`}
+function vProg(){
+ const T=P.tot,acc=T.ans?Math.round(T.ok/T.ans*100):0;
+ return `<div class="card"><h1>🏅 Progress</h1><div class="stats"><span>⭐ Lv ${level()} ${lvName()}</span><span>XP ${P.xp}</span><span>🏆 Best ${P.best}%</span><span>🔥 Best streak ${P.bestStreak}</span></div>
+<div class="stats"><span>Answered ${T.ans}</span><span>Correct ${T.ok} (${acc}%)</span><span>🧠 Unaided ${T.un}</span><span>💡 With hints ${T.hi}</span></div></div>
+<div class="card"><h2>📊 Topic Mastery</h2>${masteryBars()}</div>
+<div class="card"><h2>🏅 Achievements</h2><div class="badges">${BADGES.map(b=>`<div class="bdg ${P.badges[b[0]]?'':'lock'}"><b>${P.badges[b[0]]?'🏅':'🔒'} ${esc(b[1])}</b><div class="mut">${esc(b[2])}</div></div>`).join('')}</div></div>
+<div class="card"><button class="btn g" data-a="reset">🗑️ Reset progress</button> <span class="mut">${canStore?'Naka-save sa browser mo (localStorage).':'Hindi available ang localStorage: temporary lang ang progress.'}</span></div>`;
+}
+/* ====== INIT ====== */
+hdr();render(true);
+</script>
+</body>
+</html>
