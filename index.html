@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL MO, SAGOT MO! | Database Administration Finals Survival Arcade</title>
+<style>
+:root{--bg:#0f1022;--bg2:#181a38;--card:#1f2246;--ink:#f0f1ff;--mut:#aab0da;--pri:#8f72ff;--pri2:#55d6ff;--ok:#34e8a2;--bad:#ff6684;--warn:#ffd45e;--line:#343a73;--code:#0a0b19;--sh:0 8px 22px #0006}
+[data-theme=light]{--bg:#f4f5ff;--bg2:#e9ebff;--card:#fff;--ink:#1b2048;--mut:#5b6393;--pri:#6a4cf0;--pri2:#0b86c4;--ok:#0a8a5a;--bad:#cf2f4b;--warn:#8a6200;--line:#d3d8f6;--code:#eef0ff;--sh:0 6px 16px #2b2f7022}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 500px at 10% -10%,var(--bg2),var(--bg));color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.5px;margin:.2em 0}
+code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace}
+code{background:var(--code);padding:.05em .4em;border-radius:6px;font-size:.92em;border:1px solid var(--line)}
+.app{max-width:960px;margin:0 auto;padding:12px 14px 60px}
+.hdr{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 0}
+.logo{font:700 15px ui-monospace,Consolas,monospace;color:var(--pri2);cursor:pointer;letter-spacing:1px}
+.tools{display:flex;gap:6px}
+.btn{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent;box-shadow:0 3px 0 #0005}
+.btn.sm{padding:6px 10px;font-size:14px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:clamp(26px,6vw,42px);margin:0;background:linear-gradient(90deg,var(--pri),var(--pri2),var(--ok));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--mut);margin:.2em 0}.tagline{font-style:italic;color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg2);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+select{background:var(--bg2);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mode{text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 4px 0 var(--line)}
+.mode:hover{border-color:var(--pri)}.mode b{display:block;font-size:17px}.mode span{color:var(--mut);font-size:13px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:700}
+.pill{background:var(--bg2);border:2px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+.prog{height:12px;background:var(--bg2);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+.progf{height:100%;background:linear-gradient(90deg,var(--pri),var(--ok));transition:width .4s}
+.mrow{display:flex;gap:10px;align-items:center}
+.bub{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;flex:1;font-weight:600}
+.bub:before{content:"";position:absolute;left:-10px;top:22px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.mw{position:relative;width:96px;height:96px;flex:none}.mw.big{width:130px;height:130px}
+.cat{width:100%;height:100%;overflow:visible}
+.cat .e-h,.cat .e-s,.cat .e-x,.cat .sg,.cat .ph,.cat .paw,.cat .m-s,.cat .m-d{display:none}
+.mood-happy .e-n,.mood-party .e-n{display:none}.mood-happy .e-h,.mood-party .e-h{display:inline}
+.mood-sad .e-n{display:none}.mood-sad .e-x,.mood-sad .paw,.mood-sad .m-d{display:inline}.mood-sad .m-n{display:none}
+.mood-shock .e-n{display:none}.mood-shock .e-s,.mood-shock .m-s{display:inline}.mood-shock .m-n{display:none}
+.mood-cool .sg{display:inline}.mood-party .ph{display:inline}
+.mood-happy .cat,.mood-party .cat{animation:dance .6s ease-in-out infinite}
+.mood-shock .cat{animation:shake .25s linear infinite}.mood-sad .cat{animation:slump 1.6s ease-in-out infinite}.mood-idle .cat,.mood-cool .cat{animation:bob 2.4s ease-in-out infinite}
+.cf span{position:absolute;top:-6px;font-size:18px;animation:fall 1.6s linear infinite}
+.cf span:nth-child(1){left:0}.cf span:nth-child(2){left:22%;animation-delay:.3s}.cf span:nth-child(3){left:48%;animation-delay:.6s}.cf span:nth-child(4){left:70%;animation-delay:.2s}.cf span:nth-child(5){left:90%;animation-delay:.9s}
+@keyframes dance{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes slump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(4px) rotate(-3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes fall{0%{transform:translateY(-6px);opacity:1}100%{transform:translateY(110px);opacity:0}}
+.qcard{margin-top:8px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font-weight:700}
+.qt{font-size:18px;font-weight:700;margin:6px 0 10px}
+.code{background:var(--code);border:2px solid var(--line);border-radius:12px;padding:12px;overflow:auto;font-size:13.5px;line-height:1.5;margin:8px 0;white-space:pre}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--bg2);color:var(--ink);padding:11px 12px;border-radius:14px;font:inherit;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.opt b{background:var(--pri);color:#fff;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px;flex:none}
+.opt:hover:not([disabled]){border-color:var(--pri2)}.opt.sel{border-color:var(--pri2);background:var(--card);box-shadow:0 0 0 2px var(--pri2) inset}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card));animation:shake .3s 1}
+.opt.dim{opacity:.6}
+.hp{font:700 22px ui-monospace,Consolas,monospace;letter-spacing:3px;color:var(--warn);margin:8px 0;word-break:break-word}.hp .wg{display:inline-block;width:22px}
+input[type=text]{width:100%;background:var(--bg2);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:11px;font:inherit;font-size:17px}
+input[type=text]:focus{outline:none;border-color:var(--pri2)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.msg{color:var(--warn);font-weight:600;margin:6px 0}.clue{background:var(--bg2);border-left:4px solid var(--pri2);padding:8px 12px;border-radius:8px;margin:8px 0}
+.fb{border-radius:16px;padding:14px;margin-top:12px;border:2px solid var(--line)}.fb.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.vd{font-weight:800;font-size:17px}.roast{background:var(--bg2);border-radius:10px;padding:8px 12px;font-weight:600}
+.ans{color:var(--ok);font-weight:800}.trick{background:var(--bg2);border-radius:10px;padding:8px 12px}.ref{color:var(--mut);font-size:13px;margin:6px 0 0}
+.viz{background:var(--bg2);border:2px dashed var(--line);border-radius:14px;padding:10px;margin:10px 0;text-align:center}
+.fl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.fi{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;animation:fin .6s both,pul 2.6s 1s infinite}
+@keyframes fin{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes pul{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.vc{margin:8px 0 0;color:var(--mut);font-size:13.5px}
+.nb{border:2px solid var(--pri);border-radius:12px;padding:10px;display:inline-block}.nb2{border:2px solid var(--ok);border-radius:10px;padding:8px;margin-top:6px;animation:pul 1.8s infinite}
+.tl{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:13px}.tl i{width:34px;height:4px;background:var(--line)}.tl .gap{color:var(--bad);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.dot{width:34px;height:34px;border-radius:9px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font:inherit;font-size:13px}.dot.an{background:var(--pri);color:#fff;border-color:var(--pri)}.dot.cur{outline:3px solid var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bar>span{width:150px;font-size:14px}.bar>div{flex:1;height:14px;background:var(--bg2);border-radius:99px;border:2px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--ok))}.bar em{width:48px;text-align:right;font-style:normal;font-size:13px}
+.big-score{font:800 44px ui-monospace,Consolas,monospace;color:var(--ok)}
+.badge{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:6px 0;background:var(--bg2)}.badge.off{opacity:.45;filter:grayscale(1)}.badge .ic{font-size:26px}
+.fcard{perspective:900px;cursor:pointer;min-height:230px}.fin2{position:relative;min-height:230px;transition:transform .5s;transform-style:preserve-3d}.fcard.flip .fin2{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--pri);border-radius:18px;background:var(--card);padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}.face.bk{transform:rotateY(180deg);border-color:var(--ok)}
+.na .fin2{transition:none}
+.nt{border-left:4px solid var(--pri2);background:var(--bg2);border-radius:10px;padding:8px 12px;margin:8px 0}.nt h4{margin:0 0 4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,40px);background:var(--card);border:2px solid var(--pri);padding:10px 16px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:92vw;text-align:center;font-weight:600}.toast.s{opacity:1;transform:translate(-50%,0)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+.cov span{display:inline-block;margin:3px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);font-size:12px;background:var(--bg2)}
+.na *,.na *:before{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+@media(max-width:520px){.mw{width:74px;height:74px}.bar>span{width:100px}.qt{font-size:17px}.hp{font-size:18px;letter-spacing:2px}.mrow .bub:before{display:none}}
+</style>
+</head>
+<body>
+<div class="app"><div class="hdr" id="hdr"></div><main id="main"></main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* ===== QUESTION BANK (exactly 100) =====
+ t topic: A Advanced SQL Objects(50) I Importing/Exporting(15) B Backup(10) S Security & Concurrency(25)
+ s slide ref · f format · d difficulty 1-3 · v visual key · ans = typed answer(s) · h clue · e explanation · m memory trick
+ r roast (wrong) · w roast per wrong option index · k concept-specific cheer (correct) */
+const BANK=[
+/* ---------------- A: ADVANCED SQL OBJECTS (50) ---------------- */
+{t:'A',s:'4',f:'mc',d:1,v:'sub',q:`What is a subquery in SQL?`,o:[`A query nested inside another SQL query`,`A virtual table based on a SELECT query`,`A special stored procedure that runs automatically on INSERT, UPDATE or DELETE`,`A reusable unit of SQL statements and business logic stored in the database`],a:0,
+e:`Ang {{subquery}} ay query na nakalagay sa loob ng ibang SQL query. Ginagamit ng outer query ang result ng inner query para sa complex filtering, aggregation, at data manipulation.`,
+m:`Subquery = GC sa loob ng GC. Mas maliit na usapan, pero apektado pa rin ang main chat.`,
+r:`Virtual table, trigger, procedure... lahat ng SQL object nabanggit mo maliban sa tamang sagot. Nag-attend ka ba o nag-attendance lang?`,
+w:{1:`Virtual table = VIEW. Magkaibang tao sila, beh. Huwag silang isiksik sa iisang group photo.`,2:`Yung kusang kumikilos kapag may event ay TRIGGER, hindi subquery.`,3:`Reusable unit na nasa database = STORED PROCEDURE. Si subquery, nakasingit lang sa loob ng query.`},
+k:`Nested ang sagot mo, pero hindi nested ang pagkakamali. Ayos!`},
+{t:'A',s:'4',f:'fb',d:1,v:'sub',q:`A subquery lets you apply aggregate functions like SUM, COUNT or ____ dynamically.`,ans:[`AVG`,`AVERAGE`],h:`Ito ang function para sa "mean" ng grades mo. Tatlong letra lang.`,
+e:`Sa slide 4, ang gamit ng subquery: apply aggregate functions gaya ng SUM, COUNT o AVG nang dynamic, mag-update gamit ang values mula sa ibang tables, at mag-delete base sa condition na galing sa ibang query.`,
+m:`SUM = total allowance. COUNT = ilang utang. AVG = average na grade mong "pasado na, huwag nang umasa".`,
+r:`Hindi mo man lang nabilang ang aggregate functions. Eh COUNT nga lang ng utang mo kaya mong gawin.`},
+{t:'A',s:'4',f:'tf',d:2,v:'sub',q:`True or False: According to the lecture, a subquery can be used to delete rows based on conditions returned by another query.`,o:[`True`,`False`],a:0,
+e:`TRUE. Nakalista sa slide 4: "Delete rows based on conditions returned by another query." Kaya may subquery sa loob ng DELETE.`,
+m:`Parang Marites na nagde-decide kung sino ang tatanggalin sa GC base sa report ng iba.`,
+r:`False daw? Eh may buong slide (slide 13) na DELETE with subquery. Nawala ka sa group chat ng lecture.`},
+{t:'A',s:'12',f:'out',d:2,v:'sub',q:`What does this query display? (Section 'A' contains Sophia, who lives in London, and Emma, who lives in Sydney.)`,c:`SELECT NAME, LOCATION, PHONE_NUMBER
+FROM Student_Info
+WHERE ROLL_NO IN (
+   SELECT ROLL_NO
+   FROM Student_Section
+   WHERE SECTION = 'A'
+);`,o:[`Sophia (London) and Emma (Sydney) with their phone numbers`,`Only the ROLL_NO values from Student_Section`,`Every student in Student_Info`,`Daniel (Toronto) only`],a:0,
+e:`Inner query: hanapin ang ROLL_NO ng Section 'A'. Outer query: ipakita ang NAME, LOCATION, PHONE_NUMBER ng mga ROLL_NO na iyon. Output sa slide: Sophia at Emma.`,
+m:`Inner = attendance sheet ng Section A. Outer = chismis details ng mga nasa sheet.`,
+r:`Hindi ka naman enrolled sa Section A, bakit ka sumasagot na parang kasama ka sa listahan?`,
+w:{1:`Hindi ROLL_NO lang ang SELECT ng OUTER query. Binasa mo ba yung unang linya?`,2:`Lahat ng student? Eh may WHERE nga. Feeling mo walang filter ang buhay?`}},
+{t:'A',s:'12',f:'fb',d:1,v:'sub',q:`Complete the subquery condition: WHERE ROLL_NO ____ (SELECT ROLL_NO FROM Student_Section WHERE SECTION = 'A')`,ans:[`IN`],h:`Dalawang letra. Parang "nasa loob ng list".`,
+e:`Ginamit ang {{IN}} para i-check kung ang ROLL_NO ay kasama sa list na ibinalik ng subquery.`,
+m:`IN = "Kasama ba ako sa list?" Parang sa uniform exemption list.`,
+r:`Dalawang letra lang ang kailangan. Nagkamali ka pa rin. Pang-record na yan.`},
+{t:'A',s:'12',f:'tf',d:2,v:'sub',q:`True or False: In Example 1, the outer query reads from Student_Info while the inner query reads from Student_Section.`,o:[`True`,`False`],a:0,
+e:`TRUE. Outer: Student_Info (NAME, LOCATION, PHONE_NUMBER). Inner: Student_Section (ROLL_NO kung SECTION = 'A').`,
+m:`Outer = profile ng student. Inner = listahan ng section. Magkaibang tables, parehong ROLL_NO ang link.`,
+r:`Dalawang table ang gumagana rito. Parang group project na akala mo isa lang ang gumagawa.`},
+{t:'A',s:'13',f:'code',d:2,v:'sub',q:`Which rows does this DELETE remove from Student_Info?`,c:`DELETE FROM Student_Info
+WHERE ROLL_NO IN (
+   SELECT ROLL_NO FROM (
+      SELECT ROLL_NO FROM Student_Info
+      WHERE ROLL_NO <= 101 OR ROLL_NO = 201
+   ) AS temp
+);`,o:[`Rows where ROLL_NO is 101 or lower, or exactly 201`,`Rows where ROLL_NO is greater than 101`,`Every row in Student_Info`,`Only the row where ROLL_NO = 201`],a:0,
+e:`Ang subquery ang naghahanap ng ROLL_NO na <= 101 O = 201. Ang mga iyon ang buburahin ng DELETE.`,
+m:`Parang purge ng GC: lahat ng <= 101 at si 201 lang ang kicked out.`,
+r:`Lahat ng row binura mo? Walang WHERE sa utak mo, pero meron sa query.`,
+w:{1:`Baligtad ang < at > mo. Ang <= 101 ang mabubura, hindi ang mas mataas.`,3:`Si 201 lang? Nakalimutan mo ang OR. Hindi lang siya ang may atraso.`}},
+{t:'A',s:'13',f:'out',d:2,v:'sub',q:`After the DELETE in Example 2 runs, which ROLL_NO values remain in the output on the slide?`,o:[`102, 103, 104, 105`,`101 and 201`,`101, 102, 103`,`None; the table is empty`],a:0,
+e:`Ang natira sa output: 102 Sophia, 103 Daniel, 104 Emma, 105 Oliver. Natanggal ang mga record na tugma sa condition.`,
+m:`Natira ang mga hindi naka-blacklist. Survivors ng purge.`,
+r:`Binura mo pati ang natira. Parang nag-delete ng buong thesis folder dahil "may typo sa page 3".`},
+{t:'A',s:'13',f:'fb',d:2,v:'sub',q:`In Example 2, the innermost SELECT is wrapped in parentheses and given the alias ____.`,ans:[`TEMP`],h:`Apat na letra. Parang "pansamantala" sa English.`,
+e:`Ang alias ay {{temp}}: ({{SELECT ROLL_NO FROM Student_Info WHERE ...}}) AS temp.`,
+m:`TEMP = temporary. Parang "temporary tayo" sa situationship. Walang commitment, pero may alias.`,
+r:`Temporary na nga lang ang pangalan, nakalimutan mo pa. Parang naging temporary ang pag-aaral mo.`},
+{t:'A',s:'14',f:'code',d:2,v:'sub',q:`What does this UPDATE do?`,c:`UPDATE Student_Info
+SET NAME = 'Geeks'
+WHERE LOCATION IN (
+   SELECT LOCATION
+   FROM Student_Info
+   WHERE LOCATION IN ('London', 'Berlin')
+);`,o:[`Changes NAME to 'Geeks' for students located in London or Berlin`,`Changes every student's NAME to 'Geeks'`,`Deletes students located in London or Berlin`,`Creates a new table named Geeks`],a:0,
+e:`Ang subquery ang nagbibigay ng LOCATION na London/Berlin. Ang UPDATE ay ginagawang 'Geeks' ang NAME ng mga student na iyon.`,
+m:`Parang mass rename sa GC: lahat ng taga-London at Berlin, "Geeks" na ang nickname.`,
+r:`Lahat ng student ginawa mong 'Geeks'? Walang pili, walang filter. Ganyan ka rin ba sa pag-reply sa chat?`,
+w:{2:`DELETE ang gumagawa ng burahan. Ang UPDATE ay nagpapalit lang ng value, beh.`}},
+{t:'A',s:'14',f:'out',d:3,v:'sub',q:`Rows before UPDATE: 102 Sophia (London), 103 Daniel (Toronto), 104 Emma (Sydney), 105 Oliver (Berlin). What are the NAME values after Example 3, in roll-number order?`,o:[`Geeks, Daniel, Emma, Geeks`,`Geeks, Geeks, Geeks, Geeks`,`Sophia, Daniel, Emma, Oliver`,`Daniel and Emma only`],a:0,
+e:`Ang London (102) at Berlin (105) lang ang tumama. Kaya Geeks, Daniel, Emma, Geeks ang output sa slide.`,
+m:`Dalawang tao lang ang na-rename: yung taga-London at Berlin. Ang iba, same pa rin.`,
+r:`Binasa mo ba yung WHERE? O decorative lang yun sa query?`},
+{t:'A',s:'15',f:'mc',d:2,v:'sub',q:`In Example 4, where is the subquery placed, and how is it used?`,o:[`In the FROM clause, acting as a temporary table`,`In the WHERE clause, returning a list for IN`,`In the SET clause, assigning a new value`,`After the semicolon, as a comment`],a:0,
+e:`Nasa {{FROM}} clause ang subquery at binigyan ng alias {{subquery_table}}, kaya parang temporary table ang tingin ng outer query.`,
+m:`FROM subquery = pansamantalang table na may nickname. Parang disposable cup na may pangalan mo.`,
+r:`WHERE agad ang sagot mo? Hindi lahat ng subquery nakatira sa WHERE, may boarding house rin sa FROM.`,
+w:{1:`Iyon ay Example 1. Sa Example 4, FROM ang tirahan.`}},
+{t:'A',s:'15',f:'out',d:2,v:'sub',q:`Example 4 selects NAME and PHONE_NUMBER from students where LOCATION LIKE 'T%'. Given the earlier rows (Sophia-London, Daniel-Toronto, Emma-Sydney, Oliver-Berlin), what is the output?`,o:[`Daniel with phone number 7654321098`,`Sophia with phone number 8765432109`,`Emma with phone number 6543210987`,`Oliver with phone number 5432109876`],a:0,
+e:`Ang 'T%' ay LOCATION na nagsisimula sa T: Toronto. Si Daniel ang taga-Toronto, kaya Daniel / 7654321098 ang output.`,
+m:`T% = "Tanong: sino taga-T?" Toronto lang ang sumagot.`,
+r:`Hindi mo hinanap ang letrang T. Magaling ka lang sa letrang "F" ng grades mo.`},
+{t:'A',s:'18',f:'mc',d:1,v:'proc',q:`Which best describes a stored procedure?`,o:[`A group of SQL statements and business logic in one reusable unit that runs inside the database`,`A virtual table based on a SELECT query`,`A query nested inside another query`,`A trigger that runs only when a user logs in`],a:0,
+e:`Ayon sa slide 18, ang stored procedure ay nag-ground ng SQL statements at business logic sa iisang reusable unit na tumatakbo sa loob ng database.`,
+m:`Stored Procedure = recipe card. Isulat mo isang beses, gamitin nang paulit-ulit.`,
+r:`View ang sagot mo? Hindi, beh. Walang "virtual" dito; may laman siyang mga hakbang na aktwal na tumatakbo.`,
+w:{1:`Virtual table ang VIEW. Ang procedure ay set of steps.`,3:`Logon trigger iyan. Magkaiba sila ng schedule at ng ugali.`}},
+{t:'A',s:'18',f:'fb',d:2,v:'proc',q:`Stored procedures help reduce repeated ____ in applications.`,ans:[`CODE`],h:`Ito ang ginagawa mo sa JavaScript. Apat na letra.`,
+e:`Isa sa gamit ng stored procedure: "Reducing repeated code in applications." Isang beses isusulat, paulit-ulit gagamitin.`,
+m:`DRY: Don't Repeat Yourself. Parang di mo paulit-ulit sinasabi ang "pasensya na po" sa groupmates.`,
+r:`Repeated na ang pagkakamali mo, parang code na hindi pa nare-refactor.`},
+{t:'A',s:'18',f:'sc',d:2,v:'proc',q:`Three apps in the PUP enrollment system repeat the same five SQL statements to enroll a student. Which database object lets the team write the logic once and enforce consistent business rules across all apps?`,o:[`Stored procedure`,`View`,`Subquery`,`Logon trigger`],a:0,
+e:`Ang stored procedure ay nag-g-group ng SQL statements sa isang unit, binabawasan ang repeated code, at nagiging consistent ang business rules sa lahat ng system.`,
+m:`Isang "Enroll Student" button na gagamitin ng lahat ng app. Hindi na kailangang mag-queue sa eMabini ng limang beses.`,
+r:`Subquery ang pinili mo? Hindi niya kayang i-save ang buong proseso. Akala mo ba tutulong siya mag-enroll?`,
+w:{1:`VIEW ay display lang ng data, hindi ng proseso.`,3:`Logon trigger ay para sa login events, hindi sa enrollment logic.`}},
+{t:'A',s:'19',f:'code',d:1,v:'proc',q:`Which statement begins the stored procedure syntax shown in the lecture?`,c:`____ procedure_name
+(parameter1 data_type, parameter2 data_type, ...)
+AS
+BEGIN
+   -- SQL statements to be executed
+END`,o:[`CREATE PROCEDURE`,`CREATE VIEW`,`CREATE TRIGGER`,`MAKE PROCEDURE`],a:0,
+e:`Ang syntax ng lecture: CREATE PROCEDURE procedure_name (parameters) AS BEGIN ... END.`,
+m:`CREATE PROCEDURE = "Gumawa ka ng recipe card." Kapag VIEW o TRIGGER, ibang menu iyon.`,
+r:`MAKE PROCEDURE? Hindi ito Minecraft. Walang MAKE sa SQL.`,
+w:{1:`CREATE VIEW ay para sa virtual table. Iba na ang pagkain mo.`,2:`CREATE TRIGGER ay para sa automatic event. Hindi ito procedure.`}},
+{t:'A',s:'19',f:'mc',d:2,v:'proc',q:`In the stored procedure syntax, what is the role of BEGIN...END?`,o:[`Contains the SQL code that the procedure runs`,`Passes values into the procedure`,`Creates a new stored procedure`,`Names the table the procedure reads`],a:0,
+e:`Ang {{BEGIN...END}} ang naglalaman ng SQL code ng procedure. Ang {{@parameters}} ang para magpasa ng values, at ang {{CREATE PROCEDURE}} ang gumagawa.`,
+m:`BEGIN...END = kahon ng lahat ng steps. Parang bracket ng sagot mo sa essay: nasa loob ang laman.`,
+r:`Pinili mo ang "passes values". Hindi siya ang ginagawa ng BEGIN...END. @parameters iyon.`,
+w:{1:`Iyon ang @parameters. Si BEGIN...END ay kahon lang ng code.`,2:`CREATE PROCEDURE ang gumagawa. Si BEGIN...END ay laman lang.`}},
+{t:'A',s:'20',f:'mc',d:1,v:'proc',q:`Which type of stored procedure is predefined by SQL Server for administrative tasks such as database management, troubleshooting, or system configuration?`,o:[`System Stored Procedures`,`User-Defined Stored Procedures`,`Extended Stored Procedures`,`CLR Stored Procedures`],a:0,
+e:`Ang System Stored Procedures ay predefined na ng SQL Server para sa admin tasks. Mga halimbawa: {{sp_help}} at {{sp_rename}}.`,
+m:`System = galing na sa SQL Server, parang "pre-installed apps" ng phone.`,
+r:`User-Defined ang pinili mo? Hindi ikaw ang gumawa niyan, beh. Pre-installed na yan.`,
+w:{1:`UDP = gawa ng user. Ang tanong ay "predefined."`}},
+{t:'A',s:'20',f:'mc',d:2,v:'proc',q:`Which pair are examples of system stored procedures in the lecture?`,o:[`sp_help and sp_rename`,`sp_create and sp_delete`,`sp_view and sp_trigger`,`sp_backup and sp_restore`],a:0,
+e:`Mga halimbawa sa slide 20: {{sp_help}} (viewing database object information) at {{sp_rename}} (renaming database objects).`,
+m:`sp_help = "Help, ano ba tong table?" sp_rename = "Rename mo na siya, beh."`,
+r:`Gawa-gawa ang mga pinili mo. Parang excuse na "na-corrupt ang file ko".`},
+{t:'A',s:'20',f:'fb',d:2,v:'proc',q:`Type the missing word: sp_____ is the system stored procedure for viewing database object information.`,ans:[`HELP`,`SP_HELP`],h:`Ito ang isinisigaw mo pag deadline na bukas. Apat na letra.`,
+e:`{{sp_help}} ay para tingnan ang information ng database object. {{sp_rename}} naman ay para i-rename.`,
+m:`sp_help: "Help! Anong laman ng object na ito?"`,
+r:`Help nga ang kailangan mo. Hindi mo man lang nahulaan ang HELP.`},
+{t:'A',s:'21',f:'mc',d:1,v:'proc',q:`Which stored procedure type is created by users to perform specific business operations, such as calculating total sales or processing customer orders?`,o:[`User-Defined Stored Procedures (UDPs)`,`System Stored Procedures`,`Extended Stored Procedures`,`CLR Stored Procedures`],a:0,
+e:`Ang User-Defined Stored Procedures (UDPs) ay ginawa ng user para sa specific business operations: total sales, customer orders, at iba pa.`,
+m:`UDP = You-Defined Procedure. Ikaw ang gumawa, ikaw ang may responsibility.`,
+r:`System Stored? Hindi, beh. Ang SQL Server ay hindi alam ang negosyo mo sa Shopee.`,
+w:{1:`System = gawa ng SQL Server para sa admin. Hindi para sa tindahan mo.`}},
+{t:'A',s:'21',f:'acr',d:1,v:'proc',q:`What does UDP stand for in the lecture's list of stored procedure types?`,o:[`User-Defined Stored Procedure`,`Universal Data Protocol`,`Unified Database Process`,`User Database Permission`],a:0,
+e:`UDPs = User-Defined Stored Procedures. Ito ang procedure na ginagawa ng user para sa sariling business logic.`,
+m:`U-D-P = "Ikaw Din, Pogi/Pretty" ang gumawa.`,
+r:`Universal Data Protocol? Nag-network class ka ba sa maling room?`,
+w:{3:`Permission ay RBAC at authorization, hindi UDP.`}},
+{t:'A',s:'22',f:'mc',d:2,v:'proc',q:`Which stored procedure type allows SQL Server to execute external programs written in languages such as C or C++?`,o:[`Extended Stored Procedures`,`System Stored Procedures`,`User-Defined Stored Procedures`,`CLR Stored Procedures`],a:0,
+e:`Extended Stored Procedures: nagpapatakbo ng external programs (C o C++) sa SQL Server. Halimbawa: pagkonekta sa external tools at pagtakbo ng operating system functions.`,
+m:`Extended = "Extended hand" papunta sa labas ng SQL Server. Kumakamay sa C/C++.`,
+r:`CLR ang sinagot mo? Taga-.NET iyon, hindi taga-C/C++. Magkaibang barangay.`,
+w:{3:`CLR ay .NET languages gaya ng C#. Hindi C/C++.`}},
+{t:'A',s:'22',f:'cmp',d:2,v:'proc',q:`Which set lists the examples given for Extended Stored Procedures?`,o:[`Connecting SQL Server to external tools; running operating system functions`,`Calculating total sales; processing customer orders`,`Complex string processing; calling external web services`,`sp_help; sp_rename`],a:0,
+e:`Extended: external tools at OS functions. UDP: total sales at customer orders. CLR: string processing at external web services. System: sp_help at sp_rename.`,
+m:`Extended = labas ng SQL Server (tools, OS). CLR = .NET na tumatakbo sa loob.`,
+r:`Naghalo-halo ang mga uri. Parang group project na sabay-sabay ang assignment.`,
+w:{1:`Iyon ang UDP examples.`,2:`Iyon ang CLR examples.`,3:`Iyon ang System examples.`}},
+{t:'A',s:'23',f:'mc',d:1,v:'proc',q:`CLR Stored Procedures are written in which kind of languages?`,o:[`.NET languages such as C#`,`Only C or C++`,`Only plain SQL`,`Python and Ruby`],a:0,
+e:`CLR Stored Procedures ay isinusulat sa .NET languages gaya ng C# at tumatakbo sa loob ng SQL Server. Halimbawa: complex string processing at pagtawag sa external web services.`,
+m:`CLR = C# Language Runtime vibe. C# ang hudyat.`,
+r:`C o C++ ang sagot mo? Iyon ay Extended. Mali ka ng kapitbahay.`,
+w:{1:`C/C++ ay Extended Stored Procedures.`}},
+{t:'A',s:'23',f:'cmp',d:3,v:'proc',q:`Which pair correctly matches the procedure type to its description?`,o:[`Extended = runs external programs in C/C++; CLR = .NET languages like C# executed inside SQL Server`,`Extended = .NET languages like C#; CLR = external programs in C/C++`,`System = written by users; User-Defined = predefined by SQL Server`,`CLR = predefined for administrative tasks; System = written in C#`],a:0,
+e:`Extended: external programs (C/C++). CLR: .NET (C#) na tumatakbo sa loob ng SQL Server. System: predefined. UDP: user-made.`,
+m:`E = External. CLR = C# Lives Right inside SQL Server.`,
+r:`Baligtad ang mga sagot mo, parang jeep na kaliwa ang bayad pero kanan ang baba.`,
+w:{1:`Baligtad. Extended = C/C++, CLR = .NET.`,2:`Baligtad. System ang predefined; UDP ang gawa ng user.`}},
+{t:'A',s:'28',f:'sc',d:2,v:'proc',q:`Which real-world use case automatically inserts new orders, updates stock, and generates invoices?`,o:[`Order Processing System`,`Employee Management System`,`Data Validation`,`Audit Logs`],a:0,
+e:`Order Processing System: Automatic na nag-i-insert ng new orders, nag-a-update ng stock, at gumagawa ng invoice.`,
+m:`Parang Shopee checkout: Order placed, stock bawas, invoice lumabas. Hindi ka na nagtatanong kung saan ang parcel.`,
+r:`Employee Management ang sagot mo? Eh wala namang payslip dito, puro order at stock.`,
+w:{1:`Employee Management ay salaries, taxes, payslips.`}},
+{t:'A',s:'28',f:'sc',d:2,v:'proc',q:`A stored procedure checks whether an email ID already exists before inserting a new record. Which real-world use case is this?`,o:[`Data Validation`,`Audit Logs`,`Employee Management System`,`Order Processing System`],a:0,
+e:`Data Validation: ichi-check ng procedure ang data, gaya ng existing email IDs, bago mag-insert ng new records.`,
+m:`Parang guard na nagtatanong "May account ka na ba?" bago ka papasukin ulit.`,
+r:`Audit Logs ang pinili mo? Tinatrack iyon ng changes, hindi nagche-check bago mag-insert.`,
+w:{1:`Audit Logs ay tracking ng changes sa sensitive data.`}},
+{t:'A',s:'28',f:'fb',d:2,v:'proc',q:`Employee Management System use case: calculates salaries, deducts taxes and creates monthly ____.`,ans:[`PAYSLIPS`,`PAYSLIP`],h:`Ito ang hinihintay ng empleyado tuwing kinsenas. Pitong letra.`,
+e:`Ayon sa slide 28: calculates salaries, deducts taxes, at gumagawa ng monthly payslips.`,
+m:`Payslip = proof na tinaga ng tax ang sahod mo. Hindi lang allowance ang nawawala.`,
+r:`Payslip lang, hindi mo pa nakuha. Baka kaya petsa de peligro palagi.`},
+{t:'A',s:'31',f:'mc',d:1,v:'view',q:`What does the SQL CREATE VIEW statement create?`,o:[`A virtual table based on a SELECT query`,`A physical copy of a table`,`A stored procedure with BEGIN...END`,`A backup file`],a:0,
+e:`Ang CREATE VIEW ay gumagawa ng virtual table base sa SELECT query. Hindi ito nag-i-store ng sariling data; ipinapakita lang niya ang data mula sa tables kapag ina-access.`,
+m:`View = bintana. Nakikita mo ang loob, pero hindi sa bintana nakatira ang mga tao.`,
+r:`Physical copy ang sagot mo? Hindi, beh. Ang view ay bintana, hindi photocopy.`,
+w:{1:`Photocopy ang tinutukoy mo. Ang VIEW ay live na tanaw sa tables.`}},
+{t:'A',s:'31',f:'tf',d:2,v:'view',q:`True or False: A view stores its own copy of the data.`,o:[`True`,`False`],a:1,
+e:`FALSE. Ayon sa slide 31, hindi nag-i-store ng data ang view; ipinapakita niya ang data mula sa tables kapag ina-access.`,
+m:`View = salamin. Walang sariling mukha; sumasalamin lang sa tunay.`,
+r:`True daw? Ang view ay hindi garahe ng data. Bintana lang siya, hindi bodega.`},
+{t:'A',s:'31',f:'code',d:2,v:'view',q:`In CREATE VIEW view_name AS SELECT column1, column2 FROM table_name WHERE condition; which part is optional?`,o:[`WHERE condition`,`AS`,`FROM table_name`,`CREATE VIEW view_name`],a:0,
+e:`Optional ang {{WHERE condition}}; ginagamit lang iyon para i-filter ang data na ipinapakita ng view.`,
+m:`WHERE = optional na filter. Parang "ingat" sa dulo ng text: pwedeng wala.`,
+r:`FROM ang optional? Walang table ang titingnan mo? Wow, parang mag-eexam nang walang reviewer.`,
+w:{1:`Kailangan ang AS; ito ang nag-uugnay sa query ng view.`,2:`Kailangan ang FROM kung gusto mong may mapagkukunan ng data.`}},
+{t:'A',s:'32',f:'mc',d:2,v:'view',q:`According to the lecture, views simplify complex queries and help ____.`,o:[`control access to data`,`encrypt backups automatically`,`increase the CPU clock speed`,`store rows permanently`],a:0,
+e:`Slide 32: Ang view ay nagpapasimple ng complex queries at nakakatulong sa pag-control ng access sa data, dahil iyon lang ang ipinapakita mo.`,
+m:`View = bintana na may kurtina. Ikaw ang pumili kung ano ang makikita.`,
+r:`Encrypt backups? Wala sa slide iyan. Nag-imbento ka na naman ng feature.`},
+{t:'A',s:'33',f:'out',d:2,v:'view',q:`products: 1 Laptop 800, 2 Smartphone 600, 3 Tablet 120, 4 Headphone 80, 5 Monitor 200. Which product_id values appear when you query expensive_products?`,c:`CREATE VIEW expensive_products AS
+SELECT product_id, product_name, price
+FROM products
+WHERE price > 100;`,o:[`1, 2, 3, 5`,`1, 2, 5`,`4 only`,`1, 2, 3, 4, 5`],a:0,
+e:`price > 100 ang filter: Laptop 800, Smartphone 600, Tablet 120, Monitor 200. Hindi kasali ang Headphone (80).`,
+m:`> 100 = mahal. Headphone ay sale item, kaya wala sa listahan.`,
+r:`Isama mo na lang pati ang ₱80? Sale lang yan, hindi expensive. Dapat alam mo ang presyo, hindi puro "pa-view lang".`,
+w:{1:`Tinanggal mo ang Tablet (120). Mas malaki ang 120 sa 100.`,3:`Lahat? Walang WHERE sa utak mo.`}},
+{t:'A',s:'33',f:'out',d:3,v:'view',q:`Which product is excluded from the expensive_products view, and why?`,o:[`Headphone, because 80 is not greater than 100`,`Tablet, because 120 is too low`,`Monitor, because 200 is too high`,`Laptop, because 800 is too high`],a:0,
+e:`Headphone (80) ang hindi pasok sa WHERE price > 100. Ang Tablet (120) ay pasok pa.`,
+m:`80 < 100, kaya wala sa listahan. Hindi lahat ng bagay na mura ay pasok sa expensive club.`,
+r:`Mali ang basa mo ng inequality. Parang nagbasa ng 8 > 100 at naniwala.`},
+{t:'A',s:'38',f:'mc',d:1,v:'trg',q:`What is a trigger in SQL?`,o:[`A special stored procedure that runs automatically when an INSERT, UPDATE or DELETE operation occurs on a table`,`A stored procedure that must always be run manually`,`A virtual table based on a SELECT query`,`A query nested inside another query`],a:0,
+e:`Ayon sa slide 38, ang trigger ay special stored procedure na kusang tumatakbo kapag may INSERT, UPDATE o DELETE sa table. Tumutulong ito mag-automate at panatilihin ang consistency ng data.`,
+m:`Trigger = domino. May tumama, sunod-sunod na ang takbo.`,
+r:`Manual ang pinili mo? Eh yun ang kabaligtaran. Trigger ay kusang kumikilos, hindi kailangan ng follow-up.`,
+w:{1:`Manual ang normal na stored procedure. Ang trigger ay automatic.`}},
+{t:'A',s:'38',f:'cmp',d:2,v:'trg',q:`What is the key difference between a trigger and a regular stored procedure?`,o:[`A trigger runs automatically when an event occurs; a regular stored procedure runs when it is executed or called`,`A trigger must be called manually; a regular stored procedure fires automatically`,`A trigger stores data; a stored procedure only reads data`,`There is no difference at all`],a:0,
+e:`Si Trigger: kusang kumikilos kapag may event (INSERT/UPDATE/DELETE). Si Stored Procedure: kailangan ng execute o call.`,
+m:`Trigger = groupmate na kusang kumikilos pag may notif. Procedure = groupmate na gagalaw lang kapag tina-tag.`,
+r:`Baligtad ang sagot mo. Parang sinabing ang alarm clock ay kusang nagigising kapag tinawag mo siya.`,
+w:{1:`Baligtad, beh.`,3:`Mayroong difference. Event-driven ang trigger.`}},
+{t:'A',s:'38',f:'sc',d:2,v:'trg',q:`Every time a row is inserted into the Orders table, a log row must be added automatically without anyone running a command. Which object fits best?`,o:[`Trigger`,`View`,`Subquery`,`System stored procedure`],a:0,
+e:`Trigger ang akma: kusang tumatakbo kapag may INSERT/UPDATE/DELETE. Isa sa gamit ng DML trigger: log changes sa table.`,
+m:`Trigger = security camera na kusang nagre-record kapag may pumasok.`,
+r:`View? Camera ba ang View? Nagpapakita lang iyon, hindi nagre-record.`,
+w:{1:`View ay display lang, hindi action.`}},
+{t:'A',s:'44',f:'mc',d:1,v:'trg',q:`Which are the three types of SQL Server triggers shown in the lecture?`,o:[`DDL, DML, and Logon triggers`,`BEFORE, AFTER, and Logon triggers`,`System, User-Defined, and CLR triggers`,`Row, Column, and Table triggers`],a:0,
+e:`Slide 44: Types of SQL Server Triggers: DDL (Data Definition Language), DML (Data Manipulation Language), at Logon (Login Event) Triggers. Ang BEFORE/AFTER ay timing (slide 54).`,
+m:`3 na pinto: DDL (structure), DML (data), Logon (login).`,
+r:`BEFORE/AFTER ay timing, hindi uri. Parang sinagot mong "Umaga, Hapon, Gabi" sa tanong na "Ilan ang barangay?"`,
+w:{1:`BEFORE at AFTER ay kung KAILAN tumatakbo, hindi anong uri ng event.`,2:`Iyon ay stored procedure types, hindi trigger types.`}},
+{t:'A',s:'45',f:'acr',d:1,v:'trg',q:`Spell out DDL, as used in "DDL triggers".`,ans:[`Data Definition Language`],h:`Dalawang D, isang L. Ito ang wika ng pag-aayos ng structure.`,
+e:`DDL = Data Definition Language. Tumatakbo ang DDL triggers kapag ginamit ang CREATE, ALTER o DROP para subaybayan o pigilan ang pagbabago sa structure ng database.`,
+m:`DDL = "Dinisenyo, Di Lilipat." Structure ang hawak: CREATE, ALTER, DROP.`,
+r:`Data Deletion Language ba? Hindi, beh. Definition ang D, hindi Deletion.`},
+{t:'A',s:'46',f:'code',d:2,v:'trg',q:`Which events does this trigger respond to?`,c:`CREATE TRIGGER prevent_table_creation
+ON DATABASE
+FOR CREATE_TABLE, ALTER_TABLE, DROP_TABLE
+AS
+BEGIN
+   PRINT 'you can not create, drop and alter table in this database';
+   ROLLBACK;
+END;`,o:[`CREATE_TABLE, ALTER_TABLE, DROP_TABLE`,`INSERT, UPDATE, DELETE`,`LOGON only`,`SELECT only`],a:0,
+e:`DDL trigger ito: ON DATABASE FOR CREATE_TABLE, ALTER_TABLE, DROP_TABLE. Pinipigilan nito ang pagbabago ng structure ng table.`,
+m:`ON DATABASE + CREATE/ALTER/DROP = bantay sa gusali, hindi sa laman.`,
+r:`INSERT/UPDATE/DELETE? Pang-laman iyon. Ito ay pang-structure. Hindi mo makita ang pagkakaiba?`,
+w:{1:`Iyon ay DML. Dito, structure ang binabantayan.`}},
+{t:'A',s:'46',f:'out',d:3,v:'trg',q:`Someone tries to DROP a table in the database protected by prevent_table_creation. What happens?`,o:[`The message is printed and the transaction is rolled back, so the batch is aborted`,`The table is dropped, then the message prints`,`The user is logged out`,`The table is renamed instead`],a:0,
+e:`PRINT ang message, tapos ROLLBACK. Sa output: "The transaction ended in the trigger. The batch has been aborted."`,
+m:`PRINT = sigaw ng guard, ROLLBACK = ibinalik ang lahat. "Bawal po dito."`,
+r:`Nadrop pa rin sa sagot mo? Hindi, beh. Ang trigger ang bumabawi.`,
+w:{1:`Hindi. Nagro-rollback ang trigger kaya hindi natutuloy ang DROP.`}},
+{t:'A',s:'47',f:'mc',d:2,v:'trg',q:`DML triggers fire when data is manipulated. Which scenarios does the lecture list as perfect for them?`,o:[`Validating data before insert, logging changes to a table, cascading updates across related tables`,`Tracking logins and limiting sessions`,`Stopping CREATE, ALTER and DROP commands`,`Running external C programs`],a:0,
+e:`Slide 47: DML triggers ay perfect para sa data validation bago mag-insert, pag-log ng changes, at pag-cascade ng updates sa related tables.`,
+m:`DML = Data Mapapalitan. Bantay sa laman ng table.`,
+r:`Login tracking ang sinagot mo? Logon trigger iyon. Magkaiba sila ng pinto.`,
+w:{1:`Logon trigger iyon.`,2:`DDL trigger ang humahadlang sa CREATE/ALTER/DROP.`}},
+{t:'A',s:'48',f:'code',d:2,v:'trg',q:`In the prevent_update example (ON students FOR UPDATE, INSERT, DELETE), which command raises the error that blocks the change?`,c:`CREATE TRIGGER prevent_update
+ON students
+FOR UPDATE, INSERT, DELETE
+AS
+BEGIN
+   RAISERROR ('You can not insert, update and delete rows in this table.', 16, 1);
+END;`,o:[`RAISERROR`,`PRINT`,`GRANT`,`EXEC`],a:0,
+e:`Ang {{RAISERROR}} ang nagpapataas ng error. Sa note ng slide: puwedeng idagdag ang ROLLBACK TRANSACTION para sa safety, pero kadalasan ang RAISERROR mismo ay pumipigil na sa DML.`,
+m:`RAISERROR = "Raise ang kilay!" Bawal po!`,
+r:`PRINT? Iyon ay sa slide 46 lang. Nalito ka na sa mga halimbawa.`,
+w:{1:`PRINT ang ginamit sa DDL example (slide 46), hindi sa slide 48.`}},
+{t:'A',s:'48',f:'sc',d:3,v:'trg',q:`The prevent_update trigger is ON students FOR UPDATE, INSERT, DELETE. A teacher runs DELETE FROM students. What type of trigger is this and what happens?`,o:[`A DML trigger; the error message is raised and the delete is blocked`,`A DDL trigger; the students table is dropped`,`A Logon trigger; the teacher's login is blocked`,`A DML trigger; the delete succeeds silently`],a:0,
+e:`DML trigger ang prevent_update dahil INSERT/UPDATE/DELETE ang events. Ang RAISERROR ay nagpapakita ng error at karaniwang pumipigil sa DML.`,
+m:`Bawal i-edit ang grades ng estudyante. DELETE ay "hindi pwede."`,
+r:`DDL ang sagot mo? CREATE/ALTER/DROP iyon, hindi DELETE. May pagkakaiba ang structure at laman.`,
+w:{1:`DDL ay structure. DELETE ay data.`,3:`Hindi silently succeed. Nag-error siya.`}},
+{t:'A',s:'49',f:'sc',d:2,v:'trg',q:`An administrator wants to track every login, control access and limit sessions. Which trigger type fits, and where are its messages stored?`,o:[`Logon trigger; messages go to the SQL Server error log`,`DDL trigger; messages go to the students table`,`DML trigger; messages go to the Orders table`,`Logon trigger; messages go to a backup file`],a:0,
+e:`Logon triggers tumatakbo kapag nag-login ang user. Ginagamit para i-track ang logins, i-control ang access at limitahan ang sessions. Ang messages ay naka-store sa SQL Server error log.`,
+m:`Logon = guard sa gate. Ang logbook niya ay SQL Server error log.`,
+r:`DML ang sagot mo? Hindi nagla-login ang table, beh.`,
+w:{1:`DDL ay structure changes.`,2:`DML ay table data changes.`}},
+{t:'A',s:'54',f:'mc',d:1,v:'before',q:`Which trigger timing runs BEFORE the action (INSERT, UPDATE, DELETE) and is used for validation or changing values?`,o:[`BEFORE trigger`,`AFTER trigger`,`Logon trigger`,`DDL trigger`],a:0,
+e:`BEFORE triggers tumatakbo bago ang action at gamit sa validation o pag-change ng values.`,
+m:`BEFORE = checkpoint bago pumasok sa classroom: ID check, ayusin ang uniform.`,
+r:`AFTER ang pinili mo? Late ka na sa checkpoint. Tapos na ang pagpasok.`,
+w:{1:`AFTER ay para sa logging o pag-update ng ibang tables.`}},
+{t:'A',s:'54',f:'mc',d:2,v:'after',q:`AFTER triggers run after the action. What are they used for?`,o:[`Logging or updating other tables`,`Validating raw input before it is saved`,`Blocking users from logging in`,`Creating new databases`],a:0,
+e:`AFTER triggers ay para sa logging o pag-update ng ibang tables matapos ang action.`,
+m:`AFTER = paglabas ng klase, may attendance log na.`,
+r:`Validation bago mag-save ang sagot mo. Iyon ay BEFORE. Naglalagay ka ng seatbelt pagkatapos ng banggaan.`,
+w:{1:`Validation ay BEFORE trigger.`}},
+{t:'A',s:'54',f:'cmp',d:3,v:'before',q:`Which pairing of trigger timing and purpose is correct?`,o:[`BEFORE: validate or change values; AFTER: log or update other tables`,`BEFORE: log changes; AFTER: validate values`,`BEFORE: DDL only; AFTER: DML only`,`BEFORE and AFTER: both only control logins`],a:0,
+e:`BEFORE: validation o pagbabago ng values bago ang action. AFTER: logging o pag-update ng ibang tables pagkatapos.`,
+m:`BEFORE = tingin bago tumawid. AFTER = ulat pagkatapos.`,
+r:`Baligtad ang timing mo. Parang magpapa-attendance bago pumasok sa school pero physical class pala.`,
+w:{1:`Baligtad.`,2:`Hindi. Timing ang BEFORE/AFTER, hindi type ng event.`}},
+
+/* ---------------- I: IMPORTING AND EXPORTING DATA (15) ---------------- */
+{t:'I',s:'9',f:'mc',d:1,v:'imp',q:`Besides database wizards, which SQL statement does the lecture name for importing/exporting CSV or text files?`,o:[`LOAD DATA INFILE`,`LOAD TABLE OUTFILE`,`COPY VIEW FILE`,`IMPORT FILE INTO`],a:0,
+e:`Sa slide 9: CSV/Text files ay iko-import/export gamit ang database wizards o {{LOAD DATA INFILE}} SQL statements.`,
+m:`LOAD DATA INFILE = "load" ang file papasok sa database. IN = papasok.`,
+r:`Gawa-gawang commands ang sagot mo. Hindi ito fanfic ng SQL.`},
+{t:'I',s:'9',f:'fb',d:2,v:'imp',q:`The lecture says Excel files can be converted to ____ for simpler import/export processes.`,ans:[`CSV`],h:`Tatlong letra. Comma-Separated Values.`,
+e:`Slide 9: I-convert ang Excel files sa CSV para mas simple ang import/export.`,
+m:`CSV = Comma-Separated Values. Parang listahan ng utang: may kuwit sa pagitan.`,
+r:`CSV lang. Tatlong letra. Kahit "Excel" nasa isip mo.`},
+{t:'I',s:'9',f:'tf',d:2,v:'imp',q:`True or False: Excel files cannot be imported into a database unless every row is retyped manually.`,o:[`True`,`False`],a:1,
+e:`FALSE. Pwede ang database wizards, specific drivers, o i-convert sa CSV (slide 9).`,
+m:`Hindi mo kailangan mag-type ulit. May wizard at driver na.`,
+r:`True? Mag-retype ng 5,000 rows? Gusto mo bang mapuyat para sa wala?`},
+{t:'I',s:'9',f:'mc',d:2,v:'imp',q:`Besides wizards and LOAD DATA INFILE, how can CSV/Text files be handled according to the lecture?`,o:[`Using programming languages to read/write the files and interact with databases`,`Only by using triggers`,`Only by replication`,`Only by creating a view`],a:0,
+e:`Slide 9: Pwedeng gumamit ng programming languages para mag-read/write ng CSV/Text files at makipag-interact sa databases.`,
+m:`Code ang tulay ng file at database. Parang ikaw, tulay sa group chat at professor.`,
+r:`Replication? Hindi siya file importer. Replication ang kopya ng server, hindi tagabasa ng CSV.`},
+{t:'I',s:'10-11',f:'mc',d:1,v:'imp',q:`Which three items are listed as considerations when importing and exporting data?`,o:[`Data Format and Schema Mapping; Performance Optimization; Error Handling and Logging`,`Data Validation; Backup; Security`,`Authentication; Authorization; Encryption`,`Locks; Timestamps; MVCC`],a:0,
+e:`Slide 10 (section title) at slide 11 (Considerations): 1) Data Format and Schema Mapping, 2) Performance Optimization, 3) Error Handling and Logging. Ang Validation/Backup/Security ay Best Practices (slide 12).`,
+m:`Considerations = FPE: Format, Performance, Errors.`,
+r:`Best Practices ang binigay mo, hindi Considerations. Magkapitbahay sila pero magkaibang bahay.`,
+w:{1:`Iyon ang Best Practices (slide 12).`}},
+{t:'I',s:'11',f:'sc',d:2,v:'imp',q:`The source file stores dates as text, but the target column is DATE type. Which consideration is at stake?`,o:[`Data Format and Schema Mapping`,`Performance Optimization`,`Error Handling and Logging`,`Backup`],a:0,
+e:`Ensure data format compatibility between source and target, at i-map nang tama ang schema habang naglilipat.`,
+m:`Parang pag-transfer ng form mula sa lumang SIS sa bago: dapat tugma ang fields.`,
+r:`Hindi tugma ang format, hindi ang performance. Ang bagal ng sagot mo, oo.`},
+{t:'I',s:'11',f:'mc',d:2,v:'imp',q:`"Use bulk operations where possible" belongs to which consideration?`,o:[`Performance Optimization`,`Data Format and Schema Mapping`,`Error Handling and Logging`,`Security`],a:0,
+e:`Performance Optimization: i-optimize ang queries o process para sa malalaking datasets at gumamit ng bulk operations.`,
+m:`Bulk = isang bagsakan. Hindi mo isa-isang binabayaran ang bawat piraso sa Shopee.`,
+r:`Security? Hindi siya tungkol sa pagsasara ng pinto. Tungkol ito sa bilis.`},
+{t:'I',s:'11',f:'fb',d:2,v:'imp',q:`Error Handling and Logging: log data movement activities for monitoring and ____.`,ans:[`AUDITING`],h:`Walong letra. Parang inspeksyon ng record.`,
+e:`Log data movement activities para sa monitoring at auditing, kasama ang mechanisms na magha-handle ng errors.`,
+m:`Log = resibo. Auditing = pagbalik sa resibo kapag nagkaproblema.`,
+r:`Auditing. Hindi mo man lang naisip. Wala kang resibo, wala kang proof.`},
+{t:'I',s:'11',f:'sc',d:3,v:'imp',q:`During an import of 10,000 rows, row 4,512 fails and nobody can tell why or what was skipped. Which consideration was neglected?`,o:[`Error Handling and Logging`,`Performance Optimization`,`Data Format and Schema Mapping`,`Backup`],a:0,
+e:`Walang error handling at logs, kaya hindi malaman kung bakit nag-fail at ano ang nilaktawan. Dapat may mechanism para sa errors at log ng activity.`,
+m:`Parang nag-fail ang enrollment pero walang error message. "Nag-error po." Anong error? "Basta error."`,
+r:`Wala kang log, kaya walang ebidensya. Parang ex mong "wala kang proof na may relasyon tayo."`,
+w:{1:`Hindi ito tungkol sa bilis. Ang tanong ay bakit hindi malaman ang error.`}},
+{t:'I',s:'12',f:'mc',d:1,v:'imp',q:`Which three items are listed as best practices when importing and exporting data?`,o:[`Data Validation; Backup; Security`,`Data Format and Schema Mapping; Performance Optimization; Error Handling and Logging`,`Extract; Transform; Load`,`CSV; JSON; XML`],a:0,
+e:`Slide 12 (Best Practices): 1) Data Validation, 2) Backup, 3) Security.`,
+m:`Best Practices = VBS: Validate, Backup, Secure.`,
+r:`Considerations ang sinagot mo. Mali ng slide. Slide 11 yun, slide 12 ang hinihingi.`,
+w:{1:`Iyon ang Considerations (slide 11).`,2:`Iyon ang ETL, hindi best practices.`}},
+{t:'I',s:'12',f:'fb',d:1,v:'imp',q:`Always ____ the data before and after import/export to ensure data integrity and consistency.`,ans:[`VALIDATE`],h:`Walong letra. Check kung tama.`,
+e:`Best practice #1: Data Validation. Always validate the data before and after import/export.`,
+m:`Hindi porket successful ang import, tama na lahat. Yung ex mo nga nakapasok sa buhay mo, mali pa rin.`,
+r:`Hindi mo vinalidate ang sagot mo, parang import na walang check. Pasok pero mali.`},
+{t:'I',s:'12',f:'sc',d:2,v:'bak',q:`Before running a huge import into the production database, what does the lecture say you should do?`,o:[`Regularly back up your databases before performing import/export operations`,`Disable all access controls to speed things up`,`Delete the old data first`,`Rename every table`],a:0,
+e:`Best practice #2: Backup. Regular na mag-back up bago mag-import/export para maiwasan ang data loss kung may error.`,
+m:`Backup muna, bago mag-click ng "Import". Parang save bago mag-edit ng thesis.`,
+r:`Mag-delete ng old data? Hindi mo ba na-save ang thesis bago mag-format ng PC?`,
+w:{1:`Disable access controls? Hindi iyon best practice. Security ang kalaban niyan.`}},
+{t:'I',s:'12',f:'mc',d:2,v:'enc',q:`Sensitive data being transferred should be ____, with proper access controls in place to prevent unauthorized access.`,o:[`encrypted`,`compressed`,`indexed`,`archived`],a:0,
+e:`Best practice #3: Security. Ensure that sensitive data is encrypted during transfer and that proper access controls are in place.`,
+m:`Encrypt = lock ang GCash PIN bago ipadala. Hindi mo ipapa-text nang plain.`,
+r:`Compressed? Para lang lumiit ang problema mo? Hindi encryption ang compression, beh.`,
+w:{1:`Compression ay pang-liit ng file, hindi pang-security.`}},
+{t:'I',s:'12',f:'sc',d:3,v:'imp',q:`An import finishes with no error message, so the team assumes the data is correct and moves on. Which best practice was skipped?`,o:[`Data Validation`,`Backup`,`Security`,`Performance Optimization`],a:0,
+e:`Hindi dapat ipagpalagay na tama ang data dahil walang error. Dapat mag-validate before at after import/export.`,
+m:`Hindi porket successful ang import, tama na lahat. Parang "seen" sa chat: hindi proof na naintindihan niya.`,
+r:`Naniwala ka sa "Import successful"? Success rin ang ex mong pumasok sa buhay mo, pero mali pa rin.`},
+{t:'I',s:'12',f:'tf',d:2,v:'bak',q:`True or False: Backing up the database is only needed after an import/export finishes, to confirm everything went well.`,o:[`True`,`False`],a:1,
+e:`FALSE. Dapat mag-backup BAGO ang import/export para may babalikan kung magkamali.`,
+m:`Backup bago aksyon. Hindi pagkatapos ng sunog.`,
+r:`True daw? Pagkatapos ng sakuna ka magba-backup? Parang ayusin ang payong habang umuulan.`},
+
+/* ---------------- B: DATABASE BACKUP (10) ---------------- */
+{t:'B',s:'3',f:'mc',d:1,v:'bak',q:`Which approach is described as "a separate copy used to recover data after loss or damage"?`,o:[`Backup`,`Replication`,`Archive`,`Subquery`],a:0,
+e:`Slide 3: Backup = separate copy na ginagamit para mabawi ang data pagkatapos ng loss o damage.`,
+m:`Backup, buhay mo. Parang "save as" bago i-edit ang thesis.`,
+r:`Replication? Pati mali naka-copy. Parang xerox ng maling sagot.`,
+w:{1:`Replication ay synced copy; pati mistakes puwedeng ma-replicate.`,2:`Archive ay para sa long-term retention.`}},
+{t:'B',s:'3',f:'cmp',d:2,v:'rep',q:`Which statement about replication is correct?`,o:[`It keeps another server synchronized, so changes and mistakes may replicate too`,`It is a separate offline copy that cannot copy mistakes`,`It stores older data for audit and compliance`,`It fully replaces the need for backups`],a:0,
+e:`Slide 3: Replication keeps another server synchronized; changes and mistakes may replicate too. Useful para sa availability pero hindi pamalit sa backup.`,
+m:`Replica = kopya ng kopya. Kapag nag-delete ka, pati kopya tatanggalin.`,
+r:`Replication ang sagot mo na pamalit sa backup? Kapag dinelete ang original, ang replica mag-iimitate din. Congratulations, dalawa na kayong nagkamali.`,
+w:{3:`Hindi pamalit sa backup ang replication. Pati mali puwedeng ma-copy.`,1:`Hindi siya offline copy; synced siya.`}},
+{t:'B',s:'3',f:'mc',d:2,v:'arc',q:`Which approach stores older data for long-term retention, audit, or compliance?`,o:[`Archive`,`Backup`,`Replication`,`Restore`],a:0,
+e:`Slide 3: Archive = stores older data for long-term retention, audit, or compliance.`,
+m:`Archive = lumang folder sa lumang cabinet na may alikabok. Hindi para sa recovery ng kahapon.`,
+r:`Backup? Hindi iyan para sa lumang record na itatabi. Magkaiba ang layunin nila.`,
+w:{1:`Backup ay para sa recovery, hindi para sa long-term retention.`}},
+{t:'B',s:'3',f:'sc',d:3,v:'rep',q:`Someone accidentally runs DELETE on the entire production table. The replica server mirrors the delete a second later. What can restore the data?`,o:[`A separate backup copy`,`The replica server`,`Replication logs alone`,`An archive of older records`],a:0,
+e:`Mamimirror ng replica ang mistake. Ang separate backup ang puwedeng gamitin para mabawi ang data.`,
+m:`Replica = kopya na sumusunod sa'yo kahit mali. Backup = hiwalay na safety net.`,
+r:`Replica ang pinili mo? Parehong nawala ang data. Dalawang tao ang nahulog sa parehong hukay.`,
+w:{1:`Mirror din ng mistake ang replica.`,3:`Archive ay long-term retention, hindi tamang recovery point ngayon.`}},
+{t:'B',s:'3',f:'tf',d:1,v:'rep',q:`True or False: Replication is useful for availability, and it can replace backups.`,o:[`True`,`False`],a:1,
+e:`FALSE. Replication helps availability but does not replace backups (slide 3).`,
+m:`Replication = parehong sakay sa lubog na bangka. Backup = ibang barko.`,
+r:`True? Parang sinabing ang kopya ng maling sagot ay magiging tama.`},
+{t:'B',s:'14',f:'acr',d:1,v:'rpo',q:`RPO stands for ____ ____ ____.`,ans:[`Recovery Point Objective`],h:`Una: bawi. Ikalawa: "puntos" sa oras. Ikatlo: layunin.`,
+e:`RPO = Recovery Point Objective: how much data loss, measured in time, is acceptable.`,
+m:`RPO = Recovery POINT. Anong punto ng oras ang pwedeng mawala? Yung grades mong nawala.`,
+r:`Hindi mo alam ang RPO? Marami ka nang nawalang data sa utak.`},
+{t:'B',s:'14',f:'acr',d:1,v:'rto',q:`What does RTO stand for?`,o:[`Recovery Time Objective`,`Restore Table Option`,`Replica Transfer Order`,`Record Tracking Output`],a:0,
+e:`RTO = Recovery Time Objective: how long the system can be unavailable. Example: RTO = 2 hours means recovery should finish within 2 hours.`,
+m:`RTO = Recovery TIME. Tagal bago bumalik ang system. Ang tagal mong umiyak bago mag-recover.`,
+r:`Restore Table Option? Option lang? Hindi ito dropdown sa SIS.`},
+{t:'B',s:'14',f:'cmp',d:2,v:'rpo',q:`Which metric asks, "How much data loss (measured in time) is acceptable?"`,o:[`RPO`,`RTO`,`Replication`,`Archive`],a:0,
+e:`Ang RPO ang sumasagot sa dami ng data loss na acceptable, sukat sa oras. Ang RTO naman ay kung gaano katagal puwedeng down ang system.`,
+m:`RPO = Data na mawawala. RTO = Oras na maghihintay.`,
+r:`RTO? Oras na maghihintay iyon, hindi data na mawawala. Naipagpalit mo ang timeline mo sa stopwatch mo.`,
+w:{1:`RTO ay downtime, hindi data loss.`}},
+{t:'B',s:'14',f:'sc',d:2,v:'rpo',q:`A system has RPO = 24 hours. Which backup frequency may be sufficient?`,o:[`Daily backups`,`Backups every minute`,`Yearly backups`,`No backups are needed`],a:0,
+e:`Slide 14 example: RPO = 24 hours means daily backups may be sufficient.`,
+m:`24 hours = isang araw. Ang max na mawawala ay isang araw na data. Araw-araw ang backup.`,
+r:`Yearly? Gusto mong mawala ang buong taon ng grades?`},
+{t:'B',s:'14',f:'sc',d:3,v:'rto',q:`Management says: "We can accept losing at most 15 minutes of data, but the system must be back within 1 hour." Which is correct?`,o:[`RPO = 15 minutes; RTO = 1 hour`,`RPO = 1 hour; RTO = 15 minutes`,`Both values are RPO`,`Both values are RTO`],a:0,
+e:`RPO: gaano karami ang data loss (15 min). RTO: gaano katagal bago bumalik (1 hour). Ang backup frequency at restoration procedures ay dapat sumunod sa mga layuning ito.`,
+m:`RPO = 15 min na data. RTO = 1 hour na downtime.`,
+r:`Naghalo ang RPO at RTO. Yung grades mong nawala versus yung tagal mong umiyak, magkaiba iyon.`,
+w:{1:`Baligtad.`}},
+
+/* ---------------- S: DATABASE SECURITY & CONCURRENCY (25) ---------------- */
+{t:'S',s:'3',f:'mc',d:1,v:'cia',q:`Database security focuses on ____, while concurrency focuses on safe parallel execution and consistent results.`,o:[`confidentiality, integrity, and availability`,`speed, size, and storage`,`queries, views, and triggers`,`backup, restore, and archive`],a:0,
+e:`Slide 3: Security = confidentiality, integrity, availability. Concurrency = safe parallel execution at consistent results.`,
+m:`CIA: Confidential, Integrity, Available. Hindi ito CIA na may agents.`,
+r:`Speed, size, storage? Hindi iyan security triad. Hardware spec iyan.`},
+{t:'S',s:'3',f:'fb',d:1,v:'cia',q:`Confidentiality, integrity, and ____ are the focus of database security.`,ans:[`AVAILABILITY`],h:`Labindalawang letra. Ibig sabihin: laging maaabot kapag kailangan.`,
+e:`Availability = authorized users can access the database when needed (slide 3 at 4 context).`,
+m:`CIA = Confidentiality (secret), Integrity (tama), Availability (bukas kapag kailangan).`,
+r:`Nawala ang A sa CIA mo. Parang server na down pag deadline.`},
+{t:'S',s:'3',f:'cmp',d:2,v:'cia',q:`Which description matches database concurrency?`,o:[`Coordinate simultaneous transactions without corrupting data`,`Protect data and services from misuse, exposure, and damage`,`Store older data for long-term retention`,`Transform data so only holders of a key can read it`],a:0,
+e:`Slide 3: Concurrency = coordinate simultaneous transactions without corrupting data. Security = protect data and services from misuse, exposure, damage.`,
+m:`Security = bantay. Concurrency = traffic enforcer.`,
+r:`Security ang pinili mo? Iyon ang pangalawang card. Hindi ka na nagbasa nang mabuti.`,
+w:{1:`Iyon ang DATABASE SECURITY.`}},
+{t:'S',s:'6',f:'mc',d:1,v:'fw',q:`Which core type of database security uses firewalls to restrict and inspect network traffic?`,o:[`Network security`,`Access management`,`Threat protection`,`Information protection`],a:0,
+e:`Slide 6: Network Security: firewalls restrict and inspect network traffic; they provide a focused control point.`,
+m:`Firewall = guard sa gate ng barangay.`,
+r:`Access management ang sagot mo? Hindi ang ID checking ang tinatanong, kundi ang pader.`,
+w:{1:`Access management ay authentication/authorization.`}},
+{t:'S',s:'6',f:'mc',d:2,v:'audit',q:`Which core type covers auditing and threat detection?`,o:[`Threat protection`,`Network security`,`Access management`,`Information protection`],a:0,
+e:`Slide 6: Threat Protection: auditing records database events; threat detection identifies anomalous activity.`,
+m:`Audit = CCTV recording. Threat detection = alarm kapag kakaiba ang galaw.`,
+r:`Network security? Firewall iyon. Dito, naghahanap tayo ng kakaibang galaw.`},
+{t:'S',s:'6',f:'mc',d:2,v:'enc',q:`Encryption, backups, and physical security belong to which core type?`,o:[`Information protection`,`Threat protection`,`Network security`,`Access management`],a:0,
+e:`Slide 6: Information Protection: encryption protects sensitive data; backups support recovery; physical security restricts hardware access.`,
+m:`Encrypt (kandado), backup (spare), physical (locked room).`,
+r:`Access management? Iyon ay ID at permissions. Ang sagot dito ay protection ng impormasyon.`},
+{t:'S',s:'6',f:'mc',d:2,v:'cia',q:`How do the core types of database security work together?`,o:[`They create overlapping safeguards rather than relying on one security measure`,`They replace each other, so only one is needed`,`They only work if the firewall is disabled`,`They apply only to cloud databases`],a:0,
+e:`Slide 6 (How They Work Together): overlapping safeguards, hindi iisang hadlang lang.`,
+m:`Layered defense: gate, guard, CCTV, vault.`,
+r:`Iisang measure lang daw? Parang isang lock sa bahay, tapos bukas ang bintana.`},
+{t:'S',s:'6',f:'fb',d:2,v:'cia',q:`Physical security restricts ____ access.`,ans:[`HARDWARE`],h:`Walong letra. Server rack at kable.`,
+e:`Slide 6: Physical security restricts hardware access (locked rooms, restricted hardware access).`,
+m:`Lock the server room, hindi lang ang password.`,
+r:`Software? Hindi. Hardware ang kailangan mong i-lock. Hindi mo sinara ang pinto ng server room?`},
+{t:'S',s:'7',f:'mc',d:1,v:'auth',q:`Which process verifies that a user is who they claim to be, commonly through a user ID and password?`,o:[`Authentication`,`Authorization`,`Role-based access control`,`Row-level security`],a:0,
+e:`Slide 7: Authentication = verifies identity (user ID and password).`,
+m:`Authentication muna bago authorization. Hindi porket kilala ka ng guard, pwede ka nang pumasok sa faculty room. Feeling dean ka?`,
+r:`Authorization? Ayun na ang kasunod na step. Hindi mo pa nga napapakita ang ID, gusto mo nang pumasok sa faculty room.`,
+w:{1:`Authorization ay para sa permissions, hindi pagpapatunay ng identity.`}},
+{t:'S',s:'7',f:'mc',d:2,v:'authz',q:`After login succeeds, which process decides which data objects and database operations the user may access?`,o:[`Authorization`,`Authentication`,`Encryption`,`Replication`],a:0,
+e:`Slide 7: Authorization determines which data objects and operations a user may access.`,
+m:`Authentication = ID check sa gate. Authorization = aling kwarto ang pwede mong pasukin.`,
+r:`Authentication ulit? Nasa loob ka na, ang tanong ay kung saang kwarto ka pwede.`,
+w:{1:`Natapos na ang identity check; permissions na ang usapan.`}},
+{t:'S',s:'7',f:'acr',d:2,v:'rbac',q:`RBAC stands for ____-____ ____ ____ (four words).`,ans:[`Role-Based Access Control`,`Role Based Access Control`],h:`Ang una ay "tungkulin". Ang huli ay "kontrol".`,
+e:`RBAC = Role-Based Access Control: nagg-group ng users sa roles at nag-aassign ng permissions sa roles.`,
+m:`RBAC = Role muna bago access. Student, Instructor, Registrar: iba-iba ang pinto.`,
+r:`Hindi mo alam ang RBAC? Sana naka-role ka na lang bilang "audience".`},
+{t:'S',s:'7',f:'sc',d:2,v:'rls',q:`In a shared grades table, each student should only read and write their own rows. Which control fits?`,o:[`Row-level security (RLS)`,`Role-based access control (RBAC) only`,`Authentication only`,`Replication`],a:0,
+e:`Slide 7: RLS puwedeng i-restrict ang read/write access sa particular rows base sa identity, role membership, o query context.`,
+m:`Grades mo lang dapat ang tinitingnan mo. Hindi ka registrar, tigilan mo ang pagiging Marites ng buong section.`,
+r:`RBAC lang? Naka-role ka nga, pero lahat ng row nakikita mo pa rin. Marites mode ON.`,
+w:{1:`RBAC ay role-level permissions, hindi per-row control.`}},
+{t:'S',s:'7',f:'mc',d:2,v:'rbac',q:`Access control assigns permissions such as read, modify, or delete. How should administrators grant them?`,o:[`Only what each role requires`,`Everything to everyone`,`Admin rights to all users`,`Only to the database creator`],a:0,
+e:`Slide 7: Administrators should grant only what each role requires.`,
+m:`Bigyan lang ng susi na kailangan. Hindi mo kailangan ng susi ng faculty room para mag-enroll.`,
+r:`Everything to everyone? Parang binigay mo ang buong grading system sa buong batch.`},
+{t:'S',s:'14',f:'mc',d:1,v:'dirty',q:`Database concurrency enables two or more users to ____ at the same time without compromising data integrity.`,o:[`retrieve information from a database`,`format the hard drive`,`encrypt each table`,`archive all rows`],a:0,
+e:`Slide 14: Database concurrency enables two or more users to retrieve information from a database at the same time without compromising data integrity.`,
+m:`Concurrency = maraming users, isang database, walang gulo.`,
+r:`Format ang hard drive? Wow, concurrency ba o sabotage?`},
+{t:'S',s:'14',f:'mc',d:2,v:'lock',q:`Which term indicates the total units of work executed concurrently in a system and helps assess performance?`,o:[`Coexistent Query Workload`,`Simultaneous Data Access`,`Defense in depth`,`Row-level security`],a:0,
+e:`Slide 14: Coexistent Query Workload = total units of work executed concurrently; helps assess performance. Simultaneous Data Access = maraming user na sabay-sabay ang retrieve.`,
+m:`Workload = dami ng gawain na sabay-sabay. Parang dami ng group project na sabay-sabay ang deadline.`,
+r:`Simultaneous Data Access ang pinili mo. Close, pero hindi iyon ang total units ng work.`,
+w:{1:`Iyon ay ang kakayahang sabay-sabay mag-access, hindi ang total workload.`}},
+{t:'S',s:'14',f:'mc',d:3,v:'lock',q:`What do DBMSs use to help preserve consistency during concurrent work?`,o:[`Transaction mechanisms, including temporary logs`,`Firewalls and physical locks`,`Encryption keys`,`Role assignments only`],a:0,
+e:`Slide 14: DBMSs coordinate concurrent work and use transaction mechanisms, including temporary logs, to help preserve consistency.`,
+m:`Temporary logs = scratch paper habang may transaction.`,
+r:`Firewalls? Pinoprotektahan nito ang network, hindi ang consistency ng transactions.`},
+{t:'S',s:'16',f:'fb',d:1,v:'dirty',q:`What concurrency problem occurs when a transaction reads another transaction's uncommitted data?`,ans:[`DIRTY READ`,`DIRTYREAD`],h:`Dalawang salita: D _ _ _ _ at R _ _ _.`,
+e:`Dirty Read: nagbabasa ang isang transaction ng uncommitted change ng ibang transaction.`,
+m:`Hindi pa nga committed, binasa mo na. Marites ka ba? Hintayin mong maging official bago ka magkalat ng information.`,
+r:`Hindi mo nasagot ang Dirty Read. Ikaw na ang nagbabasa ng chismis na hindi pa confirmed.`,
+k:`Aba! Hindi ka dirty reader sa exam na ito. Official lang ang sagot.`},
+{t:'S',s:'16',f:'mc',d:1,v:'dead',q:`Which problem occurs when transactions wait indefinitely for resources held by one another?`,o:[`Deadlock`,`Lost update`,`Phantom read`,`Dirty read`],a:0,
+e:`Deadlock: Transactions wait indefinitely for resources held by one another.`,
+m:`Parehong may hawak, parehong may hinihintay, parehong ayaw bumitaw. Parang dalawang taong mas mataas ang pride kaysa grades.`,
+r:`Lost update? Hindi, beh. Ang deadlock ay parehong naghihintay at parehong ayaw bumitaw.`,
+w:{1:`Lost update ay overwrite ng update, hindi paghihintay.`}},
+{t:'S',s:'16',f:'cmp',d:3,v:'phantom',q:`Which pairing of read anomalies is correct?`,o:[`Unrepeatable read: same row returns a different value after another transaction commits; Phantom read: repeating a query returns a different set of rows`,`Unrepeatable read: different set of rows; Phantom read: same row returns a different value`,`Unrepeatable read and Phantom read both mean reading uncommitted data`,`Unrepeatable read and Phantom read both mean transactions wait indefinitely`],a:0,
+e:`Unrepeatable read = same row, ibang value after commit. Phantom read = same query, ibang set ng rows (parang may multo na bagong row).`,
+m:`Unrepeatable = value nagbago. Phantom = bagong row na parang multo.`,
+r:`Binaligtad mo. Parang sinabing ang multo ay nagpalit lang ng damit. Hindi, may bagong tao talaga.`,
+w:{1:`Baligtad.`,2:`Uncommitted ay Dirty Read, hindi ito.`,3:`Deadlock ang naghihintayan.`}},
+{t:'S',s:'16',f:'sc',d:2,v:'lost',q:`Two cashiers both read a balance of 500. One writes 400 after a withdrawal; the other writes 600 after a deposit, overwriting the first. Which problem is this?`,o:[`Lost update`,`Dirty read`,`Phantom read`,`Deadlock`],a:0,
+e:`Lost update: nag-overwrite ang isang transaction sa update ng isa pa.`,
+m:`Parehong sumulat sa iisang papel. Yung huli ang nanalo, yung una nawala.`,
+r:`Dirty read? Walang uncommitted dito. May overwrite lang. Parang group project na isa lang ang nakakita ng file.`,
+w:{1:`Dirty read ay pagbabasa ng uncommitted.`}},
+{t:'S',s:'19',f:'mc',d:1,v:'lock',q:`Which technique has transactions acquire locks before access, with shared locks for multiple readers and exclusive locks for writing?`,o:[`Lock-based protocols`,`Timestamp-based protocols`,`Multiversion concurrency control`,`Optimistic concurrency control`],a:0,
+e:`Slide 19: Lock-based protocols: transactions acquire locks before access. Shared locks allow multiple readers; exclusive locks reserve an item for writing.`,
+m:`Shared lock = maraming nagbabasa. Exclusive lock = isa lang ang puwedeng sumulat.`,
+r:`Optimistic? Ang optimistic ay walang locks, beh. Dapat may lock dito.`,
+w:{3:`Optimistic ay walang locks hanggang validation.`}},
+{t:'S',s:'19',f:'acr',d:2,v:'lock',q:`2PL stands for ____-____ Locking.`,ans:[`Two-Phase Locking`,`Two Phase Locking`],h:`Una ay isang numero sa English. Ikalawa ay "yugto".`,
+e:`2PL = Two-Phase Locking: tumutulong mamahala ng lock acquisition at release. Ang locks ay puwedeng mag-ambag sa deadlocks.`,
+m:`2PL = dalawang yugto: kumuha ng locks, tapos magbitaw.`,
+r:`Hindi mo alam ang 2PL? Locks ang tinanong, hindi love triangle.`},
+{t:'S',s:'19',f:'mc',d:2,v:'ts',q:`Which technique uses timestamp order to resolve conflicts, may roll back and restart a younger transaction, and avoids deadlocks but may increase restarts?`,o:[`Timestamp-based protocols`,`Lock-based protocols`,`MVCC`,`Optimistic concurrency control`],a:0,
+e:`Slide 19: Timestamp-based protocols: gumagamit ng timestamp order; ang younger transaction ay puwedeng mag-roll back at mag-restart. Iwas deadlock pero maraming restarts.`,
+m:`Timestamp = pila ayon sa oras. Ang mas bago, puwedeng mag-restart.`,
+r:`Lock-based ang sagot mo? Eh locks ang nagdudulot ng deadlock, hindi iyon ang iwas-deadlock.`,
+w:{1:`Locks can contribute to deadlocks.`}},
+{t:'S',s:'19',f:'mc',d:2,v:'mvcc',q:`Which technique lets readers use a version appropriate to their transaction snapshot while writers create new versions?`,o:[`Multiversion Concurrency Control (MVCC)`,`Lock-based protocols`,`Timestamp-based protocols`,`Optimistic concurrency control`],a:0,
+e:`Slide 19: MVCC maintains multiple versions. Readers use snapshot version; writers create new versions. Supports concurrent reads and writes.`,
+m:`Parang Google Docs history: may version ka, may version din ako.`,
+r:`Optimistic? Hindi siya tungkol sa versions. Tungkol siya sa pag-validate bago commit.`,
+w:{3:`Optimistic = no locks, validate before commit.`}},
+{t:'S',s:'19',f:'sc',d:3,v:'opt',q:`In an app where conflicts are rare, transactions proceed without locks, then validate for conflicts before commit; conflicts cause rollback. Which technique is this?`,o:[`Optimistic concurrency control`,`Lock-based protocols`,`Timestamp-based protocols`,`MVCC`],a:0,
+e:`Slide 19: Optimistic Concurrency Control: proceed without locks, validate before commit. Conflicts cause rollback; efficient when conflicts are rare.`,
+m:`Optimistic = "Ayos lang yan, walang conflict," hanggang may conflict. Tapos rollback.`,
+r:`Lock-based? Walang locks dito. Optimistic ito, hindi paranoid.`,
+w:{1:`Hindi. Optimistic ay walang locks.`}}
+];
+/* ===== FLASHCARDS: [topic, term, definition, trick, slide] ===== */
+const CARDS=[
+['A','Subquery','A query nested inside another SQL query; the result of the inner query is used by the outer query.','GC sa loob ng GC.','4'],
+['A','Uses of a subquery (slide 4)','Apply aggregate functions (SUM, COUNT, AVG) dynamically; update data using values from other tables; delete rows based on conditions returned by another query.','Sum, Update, Delete: SUD.','4'],
+['A','Subquery in WHERE (IN)','Inner query returns a list (e.g., ROLL_NO of Section A); outer query filters with IN.','IN = "Kasama ba ako sa list?"','12'],
+['A','DELETE with subquery','Inner query finds ROLL_NO <= 101 OR = 201; wrapped as a derived table with alias temp. Remaining rows: 102-105.','TEMP = temporary: parang situationship.','13'],
+['A','UPDATE with subquery','Changes NAME to "Geeks" where LOCATION is in London or Berlin (rows 102 and 105).','Mass rename sa GC.','14'],
+['A','Subquery in FROM','Subquery used as a temporary table with an alias (subquery_table). LIKE \'T%\' returns Daniel (Toronto).','FROM = temporary table.','15'],
+['A','Stored Procedure','Groups SQL statements and business logic into a single reusable unit that runs inside the database. Executes multiple statements as one, accepts input, returns output, reduces repeated code, enforces consistent business rules.','Recipe card.','18'],
+['A','Stored procedure syntax','CREATE PROCEDURE creates it; @parameters pass values in; BEGIN...END contains the SQL code.','C-P, @P, B-E.','19'],
+['A','System Stored Procedures','Predefined by SQL Server for administrative tasks (database management, troubleshooting, system configuration). Examples: sp_help, sp_rename.','Pre-installed apps.','20'],
+['A','sp_help / sp_rename','sp_help: viewing database object information. sp_rename: renaming database objects.','Help! / Rename!','20'],
+['A','User-Defined Stored Procedures (UDPs)','Created by users for specific business operations, e.g., calculating total sales, processing customer orders.','U-D-P: You Did Procedure.','21'],
+['A','Extended Stored Procedures','Let SQL Server execute external programs written in languages such as C or C++; connect to external tools; run operating system functions.','Extended = labas.','22'],
+['A','CLR Stored Procedures','Written in .NET languages like C# and executed inside SQL Server; complex string processing, calling external web services.','CLR = C# inside.','23'],
+['A','Use cases of stored procedures','Order Processing System (insert orders, update stock, generate invoices); Employee Management System (salaries, taxes, monthly payslips); Data Validation (check existing email IDs); Audit Logs (track changes to user roles and permissions).','O-E-D-A: Order, Employee, Data, Audit.','28'],
+['A','CREATE VIEW','Creates a virtual table based on a SELECT query. Does not store data itself; displays data from tables when accessed. WHERE condition is optional.','Bintana, hindi bodega.','31'],
+['A','View benefits','Simplifies complex queries and helps control access to data.','Bintana na may kurtina.','32'],
+['A','expensive_products view','CREATE VIEW expensive_products AS SELECT product_id, product_name, price FROM products WHERE price > 100; returns IDs 1, 2, 3, 5 (not Headphone 80).','Sale items excluded.','33'],
+['A','Trigger','A special stored procedure that runs automatically when INSERT, UPDATE or DELETE occurs on a table; automates actions and keeps data consistent.','Domino.','38'],
+['A','Types of SQL Server triggers','DDL, DML, and Logon (Login Event) triggers.','Structure, Data, Login.','44'],
+['A','DDL triggers','Data Definition Language triggers run when CREATE, ALTER or DROP are used; track or stop structure changes. Example: prevent_table_creation ON DATABASE FOR CREATE_TABLE, ALTER_TABLE, DROP_TABLE with PRINT and ROLLBACK.','Bantay ng gusali.','45-46'],
+['A','DML triggers','Fire when data is manipulated with INSERT, UPDATE or DELETE; validate data, log changes, cascade updates across related tables. Example: prevent_update uses RAISERROR.','Bantay ng laman.','47-48'],
+['A','Logon triggers','Run when a user logs in; track logins, control access, limit sessions; messages are stored in the SQL Server error log.','Guard sa gate.','49'],
+['A','BEFORE vs AFTER triggers','BEFORE: runs before the action; validation or changing values. AFTER: runs after the action; logging or updating other tables.','Checkpoint vs Attendance.','54'],
+['I','LOAD DATA INFILE','SQL statement (with database wizards) for importing/exporting CSV/Text files; programming languages can also read/write files.','Load papasok.','9'],
+['I','Excel files (import/export)','Use database wizards or specific drivers; convert Excel files to CSV for simpler import/export.','Excel to CSV.','9'],
+['I','Considerations (3)','1) Data Format and Schema Mapping; 2) Performance Optimization (bulk operations); 3) Error Handling and Logging (monitoring and auditing).','F-P-E.','10-11'],
+['I','Best Practices (3)','1) Data Validation (before and after); 2) Backup (before import/export); 3) Security (encrypt during transfer, access controls).','V-B-S.','12'],
+['B','Backup','A separate copy used to recover data after loss or damage.','Safety copy.','3'],
+['B','Replication','Keeps another server synchronized; changes and mistakes may replicate too. Useful for availability, but does not replace backups.','Kopya ng kopya.','3'],
+['B','Archive','Stores older data for long-term retention, audit, or compliance.','Dusty cabinet.','3'],
+['B','RPO','Recovery Point Objective: how much data loss (measured in time) is acceptable. RPO = 24 hours means daily backups may be sufficient.','Data na mawawala.','14'],
+['B','RTO','Recovery Time Objective: how long the system can be unavailable. RTO = 2 hours means recovery should finish within 2 hours.','Oras ng paghihintay.','14'],
+['S','Security vs Concurrency','Security: protect data and services (confidentiality, integrity, availability). Concurrency: coordinate simultaneous transactions without corrupting data.','Bantay vs traffic enforcer.','3'],
+['S','Core types of database security','Network security (firewalls); Access management (authentication, authorization, permissions); Threat protection (auditing, threat detection); Information protection (encryption, backups, physical security).','N-A-T-I.','6'],
+['S','Authentication vs Authorization','Authentication verifies identity (user ID + password). Authorization determines which data objects and operations a user may access.','ID check vs room access.','7'],
+['S','RBAC','Role-Based Access Control: groups users into roles; permissions assigned to roles. Administrators grant only what each role requires.','Role muna.','7'],
+['S','RLS','Row-Level Security: restrict read and write access to particular rows based on identity, role membership, or query context.','Grades mo lang.','7'],
+['S','Database concurrency','Enables two or more users to retrieve information at the same time without compromising data integrity. Includes Simultaneous Data Access and Coexistent Query Workload.','Maraming users, isang DB.','14'],
+['S','Dirty Read','A transaction reads another transaction\'s uncommitted change.','Marites.','16'],
+['S','Lost Update','One transaction overwrites another transaction\'s update.','Dalawang sumulat sa iisang papel.','16'],
+['S','Unrepeatable Read','Same row returns a different value after another transaction commits a change.','Nagbago ang value.','16'],
+['S','Phantom Read','Repeating a query returns a different set of rows.','Bagong row, parang multo.','16'],
+['S','Deadlock','Transactions wait indefinitely for resources held by one another.','Pride vs pride.','16'],
+['S','Lock-based protocols','Acquire locks before access; shared locks allow multiple readers; exclusive locks reserve an item for writing; Two-Phase Locking (2PL) manages lock acquisition and release; locks can contribute to deadlocks.','Shared = readers, Exclusive = writer.','19'],
+['S','Timestamp-based protocols','Use timestamp order to resolve conflicts; a younger transaction may roll back and restart; avoids deadlocks but may increase restarts.','Pila ayon sa oras.','19'],
+['S','MVCC','Multiversion Concurrency Control: maintains multiple versions; readers use snapshot version; writers create new versions; supports concurrent reads and writes.','Google Docs history.','19'],
+['S','Optimistic Concurrency Control','Proceed without locks, validate for conflicts before commit; conflicts cause rollback; efficient when conflicts are rare.','Optimistic hanggang may conflict.','19']
+];
+
+/* ===== MUST-KNOW NOTES: [title, body, trick, slide, code] ===== */
+const NOTES={
+A:[
+{h:'Definitions',i:[
+['Subquery','Query nested inside another SQL query. Allows complex filtering, aggregation, and data manipulation. Essential for: SUM/COUNT/AVG dynamically; UPDATE using values from other tables; DELETE based on conditions returned by another query.','GC sa loob ng GC.','4'],
+['Stored Procedure','Groups SQL statements and business logic into a single reusable unit running inside the database. Executes multiple statements as one operation; accepts input and returns output; reduces repeated code; enforces consistent business rules.','Recipe card.','18'],
+['View (CREATE VIEW)','A virtual table based on a SELECT query. Does not store data itself; displays data from one or more tables when accessed. Simplifies complex queries and helps control access to data.','Bintana, hindi bodega.','31-32'],
+['Trigger','A special stored procedure that runs automatically when an INSERT, UPDATE or DELETE operation occurs on a table. Automates actions and keeps data consistent.','Domino.','38']]},
+{h:'Classifications / Enumerations',i:[
+['4 Types of Stored Procedures','1) System (predefined by SQL Server for admin: sp_help, sp_rename). 2) User-Defined (UDPs: total sales, customer orders). 3) Extended (external programs in C/C++, OS functions). 4) CLR (.NET languages like C#, executed inside SQL Server).','S-U-E-C.','20-23'],
+['Stored Procedure Use Cases','Order Processing System; Employee Management System; Data Validation; Audit Logs.','O-E-D-A.','28'],
+['3 Types of Triggers','DDL (CREATE/ALTER/DROP), DML (INSERT/UPDATE/DELETE), Logon (Login Event).','Structure, Data, Login.','44-49'],
+['BEFORE vs AFTER','BEFORE: runs before action; validation or changing values. AFTER: runs after action; logging or updating other tables.','Checkpoint vs attendance.','54']]},
+{h:'Syntax and Examples',i:[
+['Subquery in WHERE (slide 12)','Inner query: ROLL_NO in Section A. Output: Sophia (London), Emma (Sydney).','','12','SELECT NAME, LOCATION, PHONE_NUMBER\nFROM Student_Info\nWHERE ROLL_NO IN (\n   SELECT ROLL_NO\n   FROM Student_Section\n   WHERE SECTION = \'A\'\n);'],
+['DELETE with subquery (slide 13)','Alias temp. Output: rows 102-105 remain.','','13','DELETE FROM Student_Info\nWHERE ROLL_NO IN (\n   SELECT ROLL_NO FROM (\n      SELECT ROLL_NO FROM Student_Info\n      WHERE ROLL_NO <= 101 OR ROLL_NO = 201\n   ) AS temp\n);'],
+['UPDATE with subquery (slide 14)','NAME becomes Geeks for London/Berlin (102, 105).','','14','UPDATE Student_Info\nSET NAME = \'Geeks\'\nWHERE LOCATION IN (\n   SELECT LOCATION\n   FROM Student_Info\n   WHERE LOCATION IN (\'London\', \'Berlin\')\n);'],
+['Subquery in FROM (slide 15)','Acts as a temporary table. Output: Daniel, 7654321098.','','15','SELECT NAME, PHONE_NUMBER\nFROM (\n   SELECT NAME, PHONE_NUMBER, LOCATION\n   FROM Student_Info\n   WHERE LOCATION LIKE \'T%\'\n) AS subquery_table;'],
+['CREATE PROCEDURE syntax (slide 19)','CREATE PROCEDURE creates; @parameters pass values in; BEGIN...END holds the SQL code.','','19','CREATE PROCEDURE procedure_name\n(parameter1 data_type, parameter2 data_type, ...)\nAS\nBEGIN\n   -- SQL statements to be executed\nEND'],
+['CREATE VIEW syntax (slide 31)','WHERE condition is optional.','','31','CREATE VIEW view_name AS\nSELECT column1, column2, ...\nFROM table_name\nWHERE condition;'],
+['View example (slides 32-33)','Shows IDs 1, 2, 3, 5 (price > 100).','','32-33','CREATE VIEW expensive_products AS\nSELECT product_id, product_name, price\nFROM products\nWHERE price > 100;'],
+['DDL trigger (slide 46)','Prints message and rolls back; output says the transaction ended in the trigger and the batch has been aborted.','','46','CREATE TRIGGER prevent_table_creation\nON DATABASE\nFOR CREATE_TABLE, ALTER_TABLE, DROP_TABLE\nAS\nBEGIN\n PRINT \'you can not create, drop and alter table in this database\';\n ROLLBACK;\nEND;'],
+['DML trigger (slide 48)','RAISERROR blocks the change; ROLLBACK TRANSACTION can be included for safety, but RAISERROR itself usually prevents the DML.','','48','CREATE TRIGGER prevent_update\nON students\nFOR UPDATE, INSERT, DELETE\nAS\nBEGIN\n  RAISERROR (\'You can not insert, update and delete rows in this table.\', 16, 1);\nEND;']]},
+{h:'Commonly Confused',i:[
+['Trigger vs Stored Procedure','Trigger runs automatically on an event. Stored procedure runs when executed.','Si Trigger, automatic. Si Procedure, kailangan tawagin.','38'],
+['DDL vs DML trigger','DDL = structure (CREATE, ALTER, DROP). DML = data (INSERT, UPDATE, DELETE).','Gusali vs laman.','45-47'],
+['Extended vs CLR','Extended = external C/C++ programs. CLR = .NET (C#) executed inside SQL Server.','Labas vs loob.','22-23'],
+['View vs Subquery','View = virtual table (stored definition). Subquery = nested query.','Bintana vs GC sa loob ng GC.','4, 31']]}],
+I:[
+{h:'File-Based Storage (Slide 9)',i:[
+['CSV/Text Files','Import/Export using database wizards or LOAD DATA INFILE SQL statements; or use programming languages to read/write the files and interact with databases.','Load papasok.','9'],
+['Excel Files','Import/Export using database wizards or specific drivers; convert Excel files to CSV for simpler import/export.','Excel to CSV.','9']]},
+{h:'Considerations (Slides 10-11)',i:[
+['1. Data Format and Schema Mapping','Ensure format compatibility between source and target; map the schema appropriately.','Tugma dapat.','11'],
+['2. Performance Optimization','Optimize queries or processes for large datasets; use bulk operations where possible.','Isang bagsakan.','11'],
+['3. Error Handling and Logging','Implement mechanisms to handle errors; log data movement activities for monitoring and auditing.','May resibo.','11']]},
+{h:'Best Practices (Slide 12)',i:[
+['1. Data Validation','Always validate data before and after import/export to ensure integrity and consistency.','Successful import ≠ tama ang data.','12'],
+['2. Backup','Regularly back up databases before performing import/export to prevent data loss in case of errors.','Save bago edit.','12'],
+['3. Security','Encrypt sensitive data during transfer; ensure proper access controls.','Lock ang GCash PIN.','12']]}],
+B:[
+{h:'Backup vs Replication vs Archive (Slide 3)',i:[
+['Backup','A separate copy used to recover data after loss or damage.','Safety copy.','3'],
+['Replication','Keeps another server synchronized; changes and mistakes may replicate too. Useful for availability but does not replace backups.','Kopya ng kopya.','3'],
+['Archive','Stores older data for long-term retention, audit, or compliance.','Dusty cabinet.','3']]},
+{h:'RPO and RTO (Slide 14)',i:[
+['RPO — Recovery Point Objective','How much data loss (measured in time) is acceptable. RPO = 24 hours: daily backups may be sufficient.','Data na mawawala.','14'],
+['RTO — Recovery Time Objective','How long the system can be unavailable. RTO = 2 hours: recovery should finish within 2 hours.','Oras ng hintay.','14'],
+['Strategy','Backup frequency and restoration procedures should be designed around RPO and RTO.','Plano ayon sa layunin.','14']]}],
+S:[
+{h:'Security vs Concurrency (Slide 3)',i:[
+['Database Security','Protects the database, its data, and supporting infrastructure from accidental and intentional threats. Focus: confidentiality, integrity, availability.','CIA.','3'],
+['Database Concurrency','Enables multiple users and transactions to access data at the same time; safe parallel execution and consistent results.','Traffic enforcer.','3']]},
+{h:'Core Types of Security (Slide 6)',i:[
+['Network Security','Firewalls restrict and inspect network traffic; focused control point.','Gate guard.','6'],
+['Access Management','Authentication verifies identity; authorization and permissions determine allowed actions.','ID tapos room.','6'],
+['Threat Protection','Auditing records database events; threat detection identifies anomalous activity.','CCTV + alarm.','6'],
+['Information Protection','Encryption protects sensitive data; backups support recovery; physical security restricts hardware access.','Kandado, spare, locked room.','6'],
+['How They Work Together','Overlapping safeguards rather than relying on one security measure.','Layered defense.','6']]},
+{h:'Access Management (Slide 7)',i:[
+['Authentication','Verifies a user is who they claim to be, commonly through user ID and password.','ID check.','7'],
+['Authorization','Determines which data objects and operations a user may access.','Room access.','7'],
+['Access Control','Assigns permissions such as read, modify, delete; grant only what each role requires.','Susi lang na kailangan.','7'],
+['RBAC','Role-Based Access Control: groups users into roles and assigns permissions to roles.','Role muna.','7'],
+['RLS','Row-Level Security: restrict read/write access to particular rows by identity, role membership, or query context.','Grades mo lang.','7']]},
+{h:'Concurrency (Slides 14, 16, 19)',i:[
+['Database Concurrency (14)','Two or more users retrieve information at the same time without compromising data integrity. Simultaneous Data Access; Coexistent Query Workload (total units of work executed concurrently). DBMS uses transaction mechanisms, including temporary logs.','Maraming users.','14'],
+['5 Concurrency Problems (16)','Dirty Read (uncommitted change read); Lost Update (overwritten update); Unrepeatable Read (same row, different value after commit); Phantom Read (repeated query returns different set of rows); Deadlock (transactions wait indefinitely).','D-L-U-P-D.','16'],
+['4 Techniques (19)','Lock-based (shared/exclusive, 2PL); Timestamp-based (younger may roll back, avoids deadlocks); MVCC (multiple versions, snapshots); Optimistic (no locks, validate before commit).','L-T-M-O.','19']]}]
+};
+
+/* ===== VISUALS: tiny animated scenes ===== */
+const flow=(a,c)=>`<div class="viz"><div class="fl">${a.map((x,i)=>`<span class="fi" style="animation-delay:${i*.35}s">${x}</span>`).join('')}</div><p class="vc">${c}</p></div>`;
+const VIZ={
+sub:`<div class="viz"><div class="nb"><small>SELECT ... WHERE x IN</small><div class="nb2"><small>(SELECT ...)</small></div></div><p class="vc">📦 Subquery: maliit na kahon sa loob ng malaking query box. Inner muna ang tumatakbo.</p></div>`,
+view:flow(['🐱','🪟','📋'],'View: pusa na sumisilip sa bintana na piling rows lang ang nakikita.'),
+proc:flow(['😴🐱','⚡ CALL / EXEC','😼 gising na!'],'Stored Procedure: tulog hanggang tawagin.'),
+trg:flow(['🧨 INSERT','🁢','🁢','🁢','📝 AUTO LOG'],'Trigger: domino effect. May event, sunod-sunod na ang takbo.'),
+before:flow(['🐱✋ BEFORE','✅ validate','📥 INSERT'],'BEFORE: checkpoint bago pumasok.'),
+after:flow(['📥 INSERT','🐱📝 AFTER','🗂️ log'],'AFTER: log pagkatapos ng action.'),
+imp:flow(['📄 file','➡️','🗄️ database'],'Import: file pumapasok sa database.'),
+exp:flow(['🗄️ database','➡️','📄 file'],'Export: data lumalabas papunta sa file.'),
+bak:flow(['🗄️','📁','🛟 safety copy'],'Backup: hiwalay na kopya para sa recovery.'),
+rep:flow(['🐱🗄️','🔁','🐱🗄️ (pati mali!)'],'Replication: dalawang DB na ginagaya ang isa\'t isa, pati mistakes.'),
+arc:flow(['🗂️ lumang data','➡️','🗄️🕸️ cabinet'],'Archive: lumang folder sa mabuhok na cabinet. Para sa retention.'),
+rpo:`<div class="viz"><div class="tl"><span>💾 last backup</span><i></i><span class="gap">😱 data na mawawala</span><i></i><span>💥 crash</span></div><p class="vc">RPO: gaano karaming data loss (sa oras) ang tanggap?</p></div>`,
+rto:flow(['💥 down','⏱️ 02:00:00','✅ up!'],'RTO: stopwatch ng pag-recover ng system.'),
+auth:flow(['🐱','🪪','👮 "ikaw ba talaga yan?"'],'Authentication: guard na chine-check ang ID.'),
+authz:flow(['🐱 verified','👮 "saan ka puwede?"','🚪✅ 🚪❌'],'Authorization: aling kwarto ang puwede mong pasukin.'),
+dirty:flow(['✍️ T1 (di pa commit)','☕🐱 Marites T2','🗣️ "narinig ko na raw..."'],'Dirty Read: binasa ng Marites cat ang uncommitted record.'),
+lost:flow(['🐱✍️ T1','⚔️','🐱✍️ T2'],'Lost Update: dalawang pusa, isang papel. Isa ang nabura.'),
+phantom:flow(['👥 5 rows','👻','👥 6 rows!'],'Phantom Read: may bagong row na lumitaw na parang multo.'),
+dead:flow(['🐱🔑A','🔒 ⇄ 🔒','🐱🔑B'],'Deadlock: parehong may hawak, parehong naghihintay.'),
+mvcc:flow(['🐱📜 v1','🐱📜 v2','✅ sabay okay'],'MVCC: iba-ibang version ng iisang record.'),
+lock:flow(['🔓','🔒 shared / exclusive','🔓'],'Locks: kumuha, gumamit, bumitaw.'),
+ts:flow(['⏱️ T1 (mas luma)','⏱️ T2 (mas bago)','↩️ restart'],'Timestamp: mas bago, puwedeng mag-restart.'),
+opt:flow(['🏃 walang lock','✅ validate','↩️ conflict = rollback'],'Optimistic: tuloy-tuloy, check bago commit.'),
+cia:flow(['🤫 Confidentiality','🧾 Integrity','🟢 Availability'],'CIA triad: secret, tama, bukas.'),
+rbac:flow(['👥 users','🎭 roles','🔑 permissions'],'RBAC: users → roles → permissions.'),
+rls:flow(['🐱','🔍 filter','🧾 sarili mong row'],'RLS: row mo lang ang nakikita mo.'),
+enc:flow(['📄 plain','🔐','🗝️ key lang'],'Encryption: key lang ang makakabasa.'),
+fw:flow(['🌐 traffic','🧱🔥','🗄️'],'Firewall: bantay ng network traffic.'),
+audit:flow(['📋 events','🔎','🕵️ anomaly'],'Auditing + threat detection.')
+};
+
+/* ===== HUMOR POOLS (3 modes: g gentle, r barkada roast, s savage) ===== */
+const OK={g:[`Tama! Ang galing mo. 🌟`,`Correct! Proud si DB Mingming sa'yo.`,`Nice one! Tuloy lang.`,`Ayos! Mukhang nag-review ka talaga.`,`Perfect! Isa pa!`],
+r:[`Aba! Gumagana pa pala ang processor.`,`Correct! Hindi sayang ang tuition. Ay, PUP nga pala.`,`May laman ang database ng utak mo!`,`Congratulations! Hindi ka na database liability.`,`Approved by the Department of MeowSQL.`,`Pasok! Parang pila sa eMabini na walang hang.`,`Tama! Hindi ito "luck" ha, may effort yan.`],
+s:[`Tama. Bihira lang, kaya i-celebrate na natin.`,`Wow, hindi ka pumalpak. Mark the calendar.`,`Nakahula ka ba o nag-aral? Either way, okay.`,`Tama. Ngayon, gawin mo ulit para hindi mukhang swerte.`,`Correct. Hindi pa rin ito grade-saver, pero okay.`]};
+const BAD={g:[`Hindi pa. Okay lang, matututo ka rin.`,`Close! Basahin natin ulit.`,`Mali, pero hindi ka nag-iisa. Review natin.`,`Okay lang magkamali; ito ang review mode.`,`Hindi ito ang tamang sagot, pero kaya mo yan.`],
+r:[`Mali, beh. Review tayo.`,`Aray ko, SQL error 1064 sa utak mo.`,`Hindi iyan. Hawak mo ba ang tamang slide?`,`Nag-guess ka ba? Parang nag-click ng "Remind me later."`,`Oops. Query returned 0 correct rows.`,`Mali. Pero huwag mag-alala, may second chance ang buhay (at ang Retry mode).`],
+s:[`Hindi lang mali, nakakabilib pa ang confidence.`,`Sa lahat ng pagpipilian, iyan pa talaga?`,`Ang lakas ng loob mo. Kulang lang ang tama.`,`Nag-aral ka ba, o nag-stream lang ng reviewer?`,`SELECT * FROM Utak: 0 rows returned.`]};
+const SAV2=[`Hindi ka database liability, pero malapit na.`,`Tingnan natin kung makakabawi ka. Sana.`,`Mingming is disappointed, pero hindi nagulat.`,`Ang explanation sa baba ay libre. Sulitin mo.`,`Hindi pa huli. Pero huli ka na sa pagsasaulo.`];
+const GIVE=[`Sumuko ka na? Okay. Ito ang sagot, wag kang umiyak.`,`Give up agad? Eto na lang. Isulat mo sa utak.`,`Okay, binigyan kita ng sagot. Ngayon, tandaan mo, huwag itapon.`];
+const HINTL=[`Hint used. Half credit lang, pero okay.`,`May hint ka pa rin, mahalaga ang progress.`,`Ayos, tulong lang. Wag masanay.`];
+const STREAKL={3:`3 sunod-sunod! Mainit ang processor mo. 🔥`,5:`5 straight! Nagsusuot na ng sunglasses si Mingming. 😎`,10:`10 STREAK! Certified Hall of Fame ka na ng MeowSQL. 🏆`};
+const LOSEL=[`Tatlong mali na sunod-sunod. Nagulat si Mingming. 😱`,`Nasa losing streak ka. Inhale, exhale, basahin ang explanation.`];
+const BUB={idle:`Ready ka na ba, future DBA? 😺`,happy:`Meow-gic! 🎉`,sad:`Facepalm... 🤦`,shock:`Nag-crash ang kumpiyansa! 😱`,cool:`Winning streak, bebe. 😎`,party:`Natapos mo! Party tayo! 🎊`};
+const LEVELS=[[90,`Certified MeowSQL Administrator 😼🎓`],[80,`Backup Mo, Buhay Mo 💾`],[70,`SQL Survivor 🛟`],[55,`Commitment Issues — Concurrency Trainee 💔`],[40,`Certified Marites — Dirty Read Survivor ☕`],[0,`SELECT * FROM Utak 🧠 (0 rows returned)`]];
+
+/* ===== CONFIG ===== */
+const LEC={A:'Advanced SQL Objects',I:'Importing and Exporting Data',B:'Database Backup',S:'Database Security & Concurrency'};
+const TOP={A:'Advanced SQL Objects',I:'Importing & Exporting',B:'Database Backup',S:'Security & Concurrency'};
+const TI={A:'🧩',I:'🔄',B:'💾',S:'🛡️'};
+const FMT={mc:'Multiple Choice',tf:'True or False',fb:'Fill in the Blank',sc:'Scenario',code:'SQL Code',out:'Output Prediction',acr:'Acronym',cmp:'Compare & Contrast'};
+const DIF={1:'Easy',2:'Moderate',3:'Challenging'};
+const PTR={A:[4,12,13,14,15,18,19,20,21,22,23,28,31,32,33,38,44,45,46,47,48,49,54],I:[9,10,11,12],B:[3,14],S:[3,6,7,14,16,19]};
+const HUM={gentle:['g','Gentle Mode'],roast:['r','Barkada Roast Mode'],savage:['s','Savage but Educational']};
+const slides=s=>String(s).includes('-')?(()=>{const [a,b]=s.split('-').map(Number);const r=[];for(let x=a;x<=b;x++)r.push(x);return r})():[+s];
+const slLabel=s=>/-/.test(s)?'Slides '+s.replace('-','–'):'Slide '+s;
+
+/* ===== HELPERS ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fm=s=>esc(s).replace(/\{\{(.+?)\}\}/g,'<code>$1</code>');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sq=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const check=(q,r)=>q.ans.some(a=>sq(a)===sq(r));
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.className='toast s';clearTimeout(tt);tt=setTimeout(()=>t.className='toast',3200)};
+const IDS=t=>BANK.map((q,i)=>q.t===t?i:-1).filter(i=>i>=0);
+
+/* ===== STORAGE ===== */
+const KEY='sqlmo-finals-v2';let canStore=true;
+const DEF=()=>({best:{pct:0,n:0},bestStreak:0,q:{},badges:{},tot:{ans:0,pts:0,ind:0,hint:0,give:0,sess:0},topic:{A:{n:0,p:0},I:{n:0,p:0},B:{n:0,p:0},S:{n:0,p:0}},cfg:{humor:'roast',anim:true,theme:'dark',topic:'all',count:'20',fmt:'all'},sess:null});
+let P=DEF();
+try{const r=localStorage.getItem(KEY);if(r){const L=JSON.parse(r),D=DEF();P=Object.assign(D,L);P.cfg=Object.assign(DEF().cfg,L.cfg||{});P.tot=Object.assign(DEF().tot,L.tot||{});P.topic=Object.assign(DEF().topic,L.topic||{});if(typeof P.best!=='object'||!P.best)P.best={pct:0,n:0}}}catch(e){canStore=false}
+const save=()=>{if(!canStore)return;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){canStore=false}};
+let V='home',G=null,FC={t:'all',deck:[],i:0,f:false},NT='A',RC=false;
+
+/* ===== MASCOT ===== */
+const CATSVG=`<svg viewBox="0 0 120 120" class="cat" aria-hidden="true"><g><ellipse cx="60" cy="104" rx="30" ry="15" fill="#ffb36b"/><rect x="44" y="96" width="32" height="18" rx="5" fill="#6a4cf0"/><text x="60" y="109" font-size="8" text-anchor="middle" fill="#fff" font-family="monospace">MeowSQL</text></g><polygon points="26,42 32,10 54,30" fill="#ffb36b"/><polygon points="94,42 88,10 66,30" fill="#ffb36b"/><polygon points="32,32 34,19 46,29" fill="#ff8fa3"/><polygon points="88,32 86,19 74,29" fill="#ff8fa3"/><circle cx="60" cy="58" r="37" fill="#ffb36b"/><path d="M50 24v10M60 22v12M70 24v10" stroke="#e08a3a" stroke-width="3" stroke-linecap="round"/><g class="e-n"><circle cx="46" cy="56" r="5" fill="#222"/><circle cx="74" cy="56" r="5" fill="#222"/><circle cx="47.6" cy="54" r="1.6" fill="#fff"/><circle cx="75.6" cy="54" r="1.6" fill="#fff"/></g><g class="e-h"><path d="M39 58q7-10 14 0M67 58q7-10 14 0" stroke="#222" stroke-width="3.5" fill="none" stroke-linecap="round"/></g><g class="e-s"><circle cx="46" cy="55" r="9" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="74" cy="55" r="9" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="46" cy="55" r="2.2" fill="#222"/><circle cx="74" cy="55" r="2.2" fill="#222"/></g><g class="e-x"><path d="M40 56h12M68 56h12" stroke="#222" stroke-width="3.5" stroke-linecap="round"/></g><ellipse cx="60" cy="66" rx="3.5" ry="2.5" fill="#ff6b8b"/><path class="m-n" d="M52 72q4 5 8 0q4 5 8 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse class="m-s" cx="60" cy="76" rx="5" ry="7" fill="#7a2230"/><path class="m-d" d="M52 78q8-8 16 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30 64h-14M30 70l-13 5M90 64h14M90 70l13 5" stroke="#6b4a2a" stroke-width="1.6" stroke-linecap="round"/><g class="sg"><rect x="34" y="47" width="26" height="15" rx="5" fill="#111"/><rect x="62" y="47" width="26" height="15" rx="5" fill="#111"/><path d="M60 53h2" stroke="#111" stroke-width="3"/><path d="M38 50l7 0" stroke="#7df" stroke-width="2"/></g><g class="ph"><polygon points="60,0 44,26 76,26" fill="#ff5c9a"/><circle cx="60" cy="0" r="4" fill="#ffd45e"/></g><g class="paw"><ellipse cx="56" cy="56" rx="22" ry="11" fill="#ffa15a" stroke="#c9742c" stroke-width="2"/><path d="M44 52v10M56 50v12M68 52v10" stroke="#c9742c" stroke-width="2"/></g></svg>`;
+const mascot=(mood,big)=>`<div class="mw mood-${mood}${big?' big':''}">${CATSVG}${mood==='party'?'<div class="cf"><span>🎉</span><span>🎊</span><span>✨</span><span>🎉</span><span>🎊</span></div>':''}</div>`;
+
+/* ===== SESSION ===== */
+const newA=()=>({sel:null,txt:'',hints:0,clue:0,give:false,miss:0,res:null,done:false,msg:''});
+const cur=()=>G.pool[G.i],qq=()=>BANK[cur().id],A=()=>G.ans[G.i]||(G.ans[G.i]=newA());
+function startFrom(ids,mode){
+  ids=shuf(ids);
+  G={mode,pool:ids.map(id=>({id,ord:BANK[id].f==='tf'?[0,1]:shuf((BANK[id].o||[]).map((_,k)=>k))})),i:0,ans:{},streak:0,wrong:0,mood:'idle',say:'',fin:false};
+  V='quiz';persist();render(true)}
+function startSession(mode){
+  const c=P.cfg;let ids=BANK.map((_,i)=>i);
+  if(mode==='retry'){ids=ids.filter(i=>P.q[i]&&P.q[i].ok===0);if(!ids.length){toast('Walang mali pa sa record mo. Magaling, o hindi ka pa nag-aaral? 😼');return}mode='study'}
+  else{if(c.topic!=='all')ids=ids.filter(i=>BANK[i].t===c.topic);if(c.fmt!=='all')ids=ids.filter(i=>BANK[i].f===c.fmt);
+    if(!ids.length){toast('Walang tanong sa filter na iyan. Palitan ang topic o format.');return}
+    ids=shuf(ids);if(c.count!=='all')ids=ids.slice(0,Math.min(+c.count,ids.length))}
+  startFrom(ids,mode)}
+function persist(){P.sess=(G&&!G.fin&&V==='quiz')?{mode:G.mode,pool:G.pool,i:G.i,ans:G.ans,streak:G.streak,wrong:G.wrong,mood:G.mood,say:G.say}:null;save()}
+
+/* ===== GRADING ===== */
+function grade(i,silent){
+  const e=G.pool[i],q=BANK[e.id],a=G.ans[i]||(G.ans[i]=newA());if(a.done)return a.res;let pts=0;
+  if(q.ans){pts=a.give?0:(check(q,a.txt||'')?((a.hints||a.clue||a.miss)?.5:1):0)}else pts=a.sel===q.a?1:0;
+  a.res=pts;a.done=true;
+  const o=P.q[e.id]||{n:0};P.q[e.id]={ok:pts,n:(o.n||0)+1,hint:(a.hints||a.clue)?1:0};
+  P.tot.ans++;P.tot.pts+=pts;if(pts===1)P.tot.ind++;else if(pts===.5)P.tot.hint++;if(a.give)P.tot.give++;
+  const T=P.topic[q.t];T.n++;T.p+=pts;
+  if(!silent){
+    if(pts>0){G.streak++;G.wrong=0;if(G.streak>P.bestStreak)P.bestStreak=G.streak;G.mood=G.streak>=5?'cool':'happy';if(STREAKL[G.streak])toast(STREAKL[G.streak])}
+    else{G.streak=0;G.wrong++;G.mood=G.wrong>=3?'shock':'sad';if(G.wrong===3)toast(rnd(LOSEL))}
+    const v=verdict(i);G.say=v.line}
+  badges();return pts}
+function verdict(i){
+  const e=G.pool[i],q=BANK[e.id],a=G.ans[i],h=HUM[P.cfg.humor][0];
+  if(a.res>0)return{ok:true,line:(a.res===1&&q.k&&h!=='g')?q.k:rnd(OK[h]),extra:a.res===.5?rnd(HINTL):''};
+  let spec='';if(h!=='g')spec=(q.w&&a.sel!=null&&q.w[a.sel])||q.r||'';
+  return{ok:false,line:a.give?rnd(GIVE):rnd(BAD[h]),spec,extra:h==='s'?rnd(SAV2):''}}
+
+/* ===== BADGES ===== */
+const okV=v=>BANK.some((q,i)=>q.v===v&&P.q[i]&&P.q[i].ok>0);
+const allOK=t=>IDS(t).every(i=>P.q[i]&&P.q[i].ok>0);
+const BADGES=[
+['first','🧠','SELECT * FROM Utak','Finish your first session.',()=>P.tot.sess>=1],
+['surv','🛟','SQL Survivor','Answer 50 questions in total.',()=>P.tot.ans>=50],
+['mar','☕','Certified Marites — Dirty Read Survivor','Get any Dirty Read question right.',()=>okV('dirty')],
+['con','💔','Commitment Issues — Concurrency Trainee','Get 10 Security & Concurrency questions right.',()=>IDS('S').filter(i=>P.q[i]&&P.q[i].ok>0).length>=10],
+['bak','💾','Backup Mo, Buhay Mo','Get all 10 Database Backup questions right at least once.',()=>allOK('B')],
+['trg','🧨','Trigger-Happy','Get 10 Advanced SQL Objects questions right.',()=>IDS('A').filter(i=>P.q[i]&&P.q[i].ok>0).length>=10],
+['str','😎','Sunglasses Unlocked','Reach a 10-answer streak.',()=>P.bestStreak>=10],
+['meow','😼','Certified MeowSQL Administrator','Score 90%+ in a session of 50 or more questions.',()=>P.best.pct>=90&&P.best.n>=50]];
+function badges(){BADGES.forEach(b=>{if(!P.badges[b[0]]&&b[4]()){P.badges[b[0]]=1;toast(`🏅 Achievement: ${b[2]}`)}})}
+
+/* ===== ACTIONS ===== */
+const ACT={
+topic(d){P.cfg.topic=d.v;save();render(true)},humor(d){P.cfg.humor=d.v;save();render(true)},
+theme(){P.cfg.theme=P.cfg.theme==='dark'?'light':'dark';save();render(true)},anim(){P.cfg.anim=!P.cfg.anim;save();render(true)},
+home(){V='home';RC=false;render(true)},study(){startSession('study')},mock(){startSession('mock')},retry(){startSession('retry')},
+resume(){if(P.sess){G=JSON.parse(JSON.stringify(P.sess));G.fin=false;V='quiz';render(true)}},
+cards(){FC={t:'all',deck:shuf(CARDS),i:0,f:false};V='cards';render(true)},notes(){V='notes';render(true)},prog(){V='prog';render(true)},
+pick(d){const a=A();if(G.mode==='mock'){a.sel=+d.k;persist();render()}else{if(a.done)return;a.sel=+d.k;grade(G.i);persist();render()}},
+check(){const a=A(),q=qq(),el=$('#fbin');if(!el||a.done)return;const v=el.value;a.txt=v;if(!v.trim()){toast('Mag-type ka muna ng sagot.');return}
+  if(check(q,v)){grade(G.i)}else{a.miss++;a.msg=rnd(BAD[HUM[P.cfg.humor][0]==='g'?'g':'r'])+` ("${v.trim()}" ay hindi tama.) Subukan ulit, o humingi ng hint.`;G.streak=0;G.wrong++;G.mood=G.wrong>=3?'shock':'sad';G.say=a.msg}
+  persist();render()},
+letter(){const a=A();a.hints++;toast(rnd(HINTL));persist();render()},clue(){const a=A();a.clue=1;persist();render()},
+give(){const a=A();if(a.done)return;a.give=true;grade(G.i);persist();render()},
+next(){if(G.i<G.pool.length-1){G.i++;persist();render(true)}else finish()},prev(){if(G.i>0){G.i--;render(true)}},
+goto(d){G.i=+d.i;render(true)},
+submit(){G.confirm=true;render()},cancel(){G.confirm=false;render()},
+confirm(){G.pool.forEach((e,i)=>grade(i,true));finish()},
+quit(){V='home';RC=false;render(true)},
+flip(){FC.f=!FC.f;render()},cnext(){FC.i=(FC.i+1)%FC.deck.length;FC.f=false;render()},cprev(){FC.i=(FC.i-1+FC.deck.length)%FC.deck.length;FC.f=false;render()},
+cshuf(){FC.deck=shuf(FC.deck);FC.i=0;FC.f=false;render()},ctopic(d){FC.t=d.v;FC.deck=shuf(CARDS.filter(c=>d.v==='all'||c[0]===d.v));FC.i=0;FC.f=false;render()},
+ntab(d){NT=d.v;render()},
+reset(){if(!RC){RC=true;render();return}P=DEF();G=null;RC=false;V='home';save();toast('Na-reset ang progress. Fresh start!');render(true)},
+retrySess(){const ids=G.pool.filter((e,i)=>((G.ans[i]||{}).res||0)<1).map(e=>e.id);if(!ids.length)return;startFrom(ids,'study')},
+again(){startSession(G&&G.mode==='mock'?'mock':'study')}};
+
+function finish(){
+  const S=stats();G.fin=true;P.tot.sess++;
+  if(S.n>=10&&(S.pct>P.best.pct||(S.pct===P.best.pct&&S.n>P.best.n)))P.best={pct:S.pct,n:S.n};
+  G.mood=S.pct>=60?'party':'shock';G.S=S;badges();P.sess=null;save();V='res';render(true);window.scrollTo(0,0)}
+function stats(){const n=G.pool.length;let pts=0,ind=0,hint=0,wrong=0,give=0;const T={};
+  G.pool.forEach((e,i)=>{const a=G.ans[i]||{},r=a.res||0,t=BANK[e.id].t;pts+=r;if(r===1)ind++;else if(r===.5)hint++;else wrong++;if(a.give)give++;(T[t]=T[t]||{n:0,p:0}).n++;T[t].p+=r});
+  return{n,pts,ind,hint,wrong,give,T,pct:Math.round(100*pts/n)}}
+
+/* ===== VIEWS ===== */
+const barRow=(l,p,n)=>`<div class="bar"><span>${l}</span><div><i style="width:${p}%"></i></div><em>${n}</em></div>`;
+function hdr(){document.documentElement.dataset.theme=P.cfg.theme;document.body.classList.toggle('na',!P.cfg.anim);
+  $('#hdr').innerHTML=`<div class="logo" data-a="home">😼 SQL MO, SAGOT MO!</div><div class="tools"><button class="btn sm" data-a="home" title="Home">🏠</button><button class="btn sm" data-a="theme" title="Dark/Light">${P.cfg.theme==='dark'?'☀️':'🌙'}</button><button class="btn sm" data-a="anim" title="Animations on/off">${P.cfg.anim?'✨ Anim ON':'🚫 Anim OFF'}</button></div>`}
+function vHome(){
+  const c=P.cfg,miss=Object.values(P.q).filter(x=>x.ok===0).length;
+  const chips=[['all','All Topics','🌐']].concat(['A','I','B','S'].map(k=>[k,TOP[k],TI[k]]));
+  let n=BANK.filter(q=>(c.topic==='all'||q.t===c.topic)&&(c.fmt==='all'||q.f===c.fmt)).length;
+  const cov=Object.keys(PTR).map(t=>`<p><b>${TI[t]} ${LEC[t]}</b><br><span class="cov">${PTR[t].map(s=>{const k=BANK.filter(q=>q.t===t&&slides(q.s).includes(s)).length;return `<span>${k?'✅':'⚠️'} S${s} · ${k}Q</span>`}).join('')}</span></p>`).join('');
+  return `<div class="card hero">${mascot(G&&G.mood?G.mood:'idle',true)}<div style="flex:1;min-width:230px"><h1>SQL MO, SAGOT MO!</h1><div class="sub"><b>Database Administration Finals Survival Arcade</b></div><div class="tagline">“Kung hindi mo ma-backup ang grades mo, i-backup mo man lang ang knowledge mo.”</div><div class="small mut">Hosted by <b>DB Mingming — Certified MeowSQL Administrator</b> · ${BANK.length} questions · English exam terms, Taglish explanations</div></div></div>
+  ${P.sess?`<div class="card row"><div style="flex:1"><b>May unfinished session ka.</b><div class="small mut">${P.sess.mode==='mock'?'Mock Exam':'Study Mode'} · question ${P.sess.i+1} of ${P.sess.pool.length}</div></div><button class="btn pri" data-a="resume">▶ Resume</button></div>`:''}
+  <div class="card"><h3>🎛️ Setup</h3><div class="small mut">Topic</div><div class="chips">${chips.map(x=>`<button class="chip ${c.topic===x[0]?'on':''}" data-a="topic" data-v="${x[0]}">${x[2]} ${x[1]}</button>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><label>Question format<select data-cfg="fmt"><option value="all">All formats</option>${Object.keys(FMT).map(k=>`<option value="${k}" ${c.fmt===k?'selected':''}>${FMT[k]}</option>`).join('')}</select></label><label>Session length<select data-cfg="count">${['10','20','50','all'].map(k=>`<option value="${k}" ${c.count===k?'selected':''}>${k==='all'?'All 100 questions':k+' questions'}</option>`).join('')}</select></label><div class="small mut">${n} question${n===1?'':'s'} match your filters.</div></div>
+  <div class="small mut" style="margin-top:12px">Humor setting</div><div class="chips">${Object.keys(HUM).map(k=>`<button class="chip ${c.humor===k?'on':''}" data-a="humor" data-v="${k}">${{gentle:'🌸',roast:'🔥',savage:'💀'}[k]} ${HUM[k][1]}</button>`).join('')}</div></div>
+  <div class="modes"><button class="mode" data-a="study"><b>📚 Study Mode</b><span>Immediate feedback, roasts, memory tricks, hints.</span></button><button class="mode" data-a="mock"><b>📝 Mock Exam</b><span>No feedback until you submit. Answers revealed after.</span></button><button class="mode" data-a="cards"><b>🃏 Flashcards</b><span>Definitions, acronyms, classifications.</span></button><button class="mode" data-a="retry"><b>🔁 Retry Incorrect</b><span>${miss} missed question${miss===1?'':'s'} waiting for redemption.</span></button><button class="mode" data-a="notes"><b>📌 Must-Know Notes</b><span>Last-minute review by lecture and slide.</span></button><button class="mode" data-a="prog"><b>📊 Progress &amp; Titles</b><span>Best: ${P.best.n?P.best.pct+'% ('+P.best.n+' Qs)':'wala pa'} · best streak ${P.bestStreak}</span></button></div>
+  <details class="card"><summary>🗺️ Slide coverage check</summary><p class="small mut">Bawat slide pointer ng prof ay may tanong at/o notes. Lahat ng slides ay nabasa mula sa mga PDF.</p>${cov}</details>
+  ${canStore?'':'<p class="small mut">Hindi available ang localStorage dito, kaya temporary lang ang progress.</p>'}`}
+
+const pat=(q,a)=>{const w=q.ans[0],cs=[...w].map((ch,i)=>({ch,al:/[A-Za-z0-9]/.test(ch),show:false,first:i===0||w[i-1]===' '||!/[A-Za-z0-9]/.test(w[i-1])}));
+  cs.forEach(c=>{if(c.al&&c.first)c.show=true});let k=a.hints||0;cs.forEach(c=>{if(c.al&&!c.show&&k>0){c.show=true;k--}});
+  return cs.map(c=>c.ch===' '?'<span class="wg"></span>':(c.al?(c.show?esc(c.ch.toUpperCase()):'_'):esc(c.ch))).join(' ')};
+const hidden=(q,a)=>{const w=q.ans[0];const cs=[...w];let h=0;cs.forEach((c,i)=>{if(/[A-Za-z0-9]/.test(c)&&!(i===0||!/[A-Za-z0-9]/.test(w[i-1])))h++});return h-(a.hints||0)};
+
+function fbCard(i,compact){
+  const e=G.pool[i],q=BANK[e.id],a=G.ans[i]||{},v=verdict(i),corr=q.ans?q.ans[0]:q.o[q.a];
+  const yours=q.ans?(a.give?'(sumuko)':(a.txt||'(walang sagot)')):(a.sel!=null?q.o[a.sel]:'(hindi nasagot)');
+  return `<div class="fb ${v.ok?'good':'bad'}"><div class="vd">${v.ok?'✅':'❌'} ${esc(v.line)} ${v.extra?`<small>${esc(v.extra)}</small>`:''}</div>
+  ${compact?`<p class="small mut"><b>Tanong:</b> ${fm(q.q)}</p><p class="small mut"><b>Sagot mo:</b> ${fm(yours)}</p>`:''}
+  ${v.spec?`<p class="roast">🔥 ${fm(v.spec)}</p>`:''}
+  <p><b>Correct answer:</b> <span class="ans">${fm(corr)}</span> ${a.res===1?'<span class="tag">independent</span>':a.res===.5?'<span class="tag">with hints · half credit</span>':''}</p>
+  <p>${fm(q.e)}</p><p class="trick">🧠 <b>Memory trick:</b> ${fm(q.m)}</p>${compact?'':(VIZ[q.v]||'')}<p class="ref">📖 ${LEC[q.t]} — ${slLabel(q.s)}</p></div>`}
+
+function vQuiz(){
+  const q=qq(),a=A(),mock=G.mode==='mock',n=G.pool.length,L='ABCD';
+  const answered=Object.values(G.ans).filter(x=>mock?(x.sel!=null||(x.txt&&x.txt.trim())):x.done).length;
+  const pts=Object.values(G.ans).reduce((s,x)=>s+(x.res||0),0);
+  const bub=mock?(G.confirm?'Sure ka na ba? Hindi na mababago pagkatapos. 😼':'Mock exam: walang feedback hanggang submit. Good luck! 🍀'):(G.say||BUB[G.mood||'idle']);
+  let h=`<div class="top"><span class="pill">${mock?'📝 Mock Exam':'📚 Study'} · ${G.i+1}/${n}</span><span class="pill">🔥 Streak ${G.streak}</span>${mock?`<span class="pill">Answered ${answered}/${n}</span>`:`<span class="pill">Score ${pts}/${answered}</span>`}<button class="btn sm" data-a="quit">⏹ Menu</button></div><div class="prog"><div class="progf" style="width:${Math.round(100*answered/n)}%"></div></div>
+  <div class="mrow">${mascot(mock?'idle':(G.mood||'idle'))}<div class="bub">${esc(bub)}</div></div>
+  <div class="card qcard"><div class="tags"><span class="tag">${TI[q.t]} ${TOP[q.t]}</span><span class="tag">${FMT[q.f]}</span><span class="tag">${DIF[q.d]}</span>${(!mock&&a.done)?`<span class="tag">${LEC[q.t]} · ${slLabel(q.s)}</span>`:''}</div><div class="qt">${fm(q.q)}</div>${q.c?`<pre class="code">${esc(q.c)}</pre>`:''}`;
+  if(q.ans){
+    if(mock||!a.done){
+      h+=`${mock?'':`<div class="hp" aria-label="hint pattern">${pat(q,a)}</div>`}<input type="text" id="fbin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="I-type ang sagot mo..." value="${esc(a.txt&&mock?a.txt:'')}">`;
+      if(!mock){h+=`${a.msg?`<div class="msg">${esc(a.msg)}</div>`:''}${a.clue?`<div class="clue">💡 ${fm(q.h)}</div>`:''}<div class="btns"><button class="btn pri" data-a="check">✔ Check</button><button class="btn" data-a="letter" ${hidden(q,a)<=0?'disabled':''}>🔤 Reveal a letter</button><button class="btn" data-a="clue" ${a.clue?'disabled':''}>💡 Simple clue</button><button class="btn" data-a="give">🏳️ Give up</button></div><div class="small mut">Tip: puwedeng maliit o malaki ang letra, at puwedeng may espasyo o wala. Independent = 1 point · may hint = 0.5 · give up = 0.</div>`}
+    }
+  }else{h+=`<div class="opts">${G.pool[G.i].ord.map((oi,p)=>{let c='opt';if(mock){if(a.sel===oi)c+=' sel'}else if(a.done){c+=oi===q.a?' ok':(a.sel===oi?' bad':' dim')}
+    return `<button class="${c}" data-a="pick" data-k="${oi}" ${(!mock&&a.done)?'disabled':''}><b>${q.f==='tf'?(oi===0?'T':'F'):L[p]}</b><span>${fm(q.o[oi])}</span></button>`}).join('')}</div>`}
+  if(!mock&&a.done)h+=fbCard(G.i);
+  h+=`</div>`;
+  if(mock){
+    h+=`<div class="dots">${G.pool.map((e,i)=>{const x=G.ans[i]||{},an=x.sel!=null||(x.txt&&x.txt.trim());return `<button class="dot ${an?'an':''} ${i===G.i?'cur':''}" data-a="goto" data-i="${i}">${i+1}</button>`}).join('')}</div>
+    <div class="btns"><button class="btn" data-a="prev" ${G.i===0?'disabled':''}>◀ Prev</button><button class="btn" data-a="next2" ${G.i===n-1?'disabled':''}>Next ▶</button><button class="btn pri" data-a="submit">📨 Submit exam</button></div>
+    ${G.confirm?`<div class="card"><b>${n-answered>0?`May ${n-answered} na hindi pa nasasagutan. `:''}Submit na?</b><div class="btns"><button class="btn pri" data-a="confirm">Oo, submit na</button><button class="btn" data-a="cancel">Balik muna</button></div></div>`:''}`}
+  else if(a.done)h+=`<div class="btns"><button class="btn pri" data-a="next">${G.i<n-1?'Next ▶':'🏁 Finish'}</button></div>`;
+  return h}
+ACT.next2=()=>{if(G.i<G.pool.length-1){const el=$('#fbin');if(el)A().txt=el.value;G.i++;render(true)}};
+
+function vRes(){
+  const S=G.S||stats(),lv=LEVELS.find(x=>S.pct>=x[0])[1],bad=G.pool.map((e,i)=>i).filter(i=>((G.ans[i]||{}).res||0)<1);
+  const T=Object.keys(S.T).map(t=>barRow(`${TI[t]} ${TOP[t]}`,Math.round(100*S.T[t].p/S.T[t].n),`${S.T[t].p}/${S.T[t].n}`)).join('');
+  return `<div class="card" style="text-align:center">${mascot(G.mood,true)}<div class="big-score">${S.pts}/${S.n} · ${S.pct}%</div><h2>${lv}</h2><p class="mut">${S.pct>=90?'Approved by the Department of MeowSQL.':S.pct>=70?'Pasado! Konting review na lang sa mga mali.':S.pct>=50?'Kaya pa yan. Basahin ang explanations sa ibaba.':'Hindi ka pa ready, pero ngayon alam mo na kung saan tatamaan. Review tayo.'}</p>
+  <div class="chips" style="justify-content:center"><span class="pill">Independent: ${S.ind}</span><span class="pill">With hints: ${S.hint}</span><span class="pill">Gave up: ${S.give}</span><span class="pill">Incorrect: ${S.wrong-S.give}</span><span class="pill">Personal best: ${P.best.pct}% (${P.best.n} Qs)</span></div></div>
+  <div class="card"><h3>Topic performance</h3>${T}</div>
+  <div class="btns">${bad.length?`<button class="btn pri" data-a="retrySess">🔁 Retry ${bad.length} incorrect</button>`:''}<button class="btn" data-a="again">▶ New session</button><button class="btn" data-a="home">🏠 Menu</button></div>
+  <h3>${bad.length?'Review: mga hindi mo nakuha nang buo':'Perfect! Walang kailangang i-review. 😼'}</h3>${bad.map(i=>fbCard(i,true)).join('')}`}
+
+function vCards(){
+  const d=FC.deck,c=d[FC.i];
+  return `<div class="top"><span class="pill">🃏 Flashcards · ${FC.i+1}/${d.length}</span><button class="btn sm" data-a="quit">⏹ Menu</button></div>
+  <div class="chips" style="margin:8px 0">${[['all','All','🌐']].concat(['A','I','B','S'].map(k=>[k,TOP[k],TI[k]])).map(x=>`<button class="chip ${FC.t===x[0]?'on':''}" data-a="ctopic" data-v="${x[0]}">${x[2]} ${x[1]}</button>`).join('')}</div>
+  <div class="fcard ${FC.f?'flip':''}" data-a="flip"><div class="fin2"><div class="face"><div class="small mut">${TI[c[0]]} ${LEC[c[0]]} — ${slLabel(c[4])}</div><h2>${esc(c[1])}</h2><div class="small mut">Tap to flip</div></div><div class="face bk"><div>${fm(c[2])}</div><p class="trick">🧠 ${fm(c[3])}</p><div class="small mut">${LEC[c[0]]} — ${slLabel(c[4])}</div></div></div></div>
+  <div class="btns" style="justify-content:center"><button class="btn" data-a="cprev">◀ Prev</button><button class="btn" data-a="flip">🔄 Flip</button><button class="btn" data-a="cnext">Next ▶</button><button class="btn" data-a="cshuf">🔀 Shuffle</button></div>`}
+
+function vNotes(){
+  const sec=NOTES[NT];
+  return `<div class="top"><span class="pill">📌 Must-Know Notes</span><button class="btn sm" data-a="quit">⏹ Menu</button></div>
+  <div class="chips" style="margin:8px 0">${['A','I','B','S'].map(k=>`<button class="chip ${NT===k?'on':''}" data-a="ntab" data-v="${k}">${TI[k]} ${LEC[k]}</button>`).join('')}</div>
+  <p class="small mut">Slide pointers ng prof: ${PTR[NT].join(', ')}.</p>
+  ${sec.map(s=>`<div class="card"><h3>${esc(s.h)}</h3>${s.i.map(x=>`<div class="nt"><h4>${esc(x[0])} <span class="tag">${slLabel(x[3])}</span></h4><div>${fm(x[1])}</div>${x[4]?`<pre class="code">${esc(x[4])}</pre>`:''}${x[2]?`<div class="small">🧠 ${fm(x[2])}</div>`:''}</div>`).join('')}</div>`).join('')}`}
+
+function vProg(){
+  const T=Object.keys(P.topic).map(t=>{const x=P.topic[t];return barRow(`${TI[t]} ${TOP[t]}`,x.n?Math.round(100*x.p/x.n):0,x.n?`${Math.round(100*x.p/x.n)}%`:'—')}).join('');
+  const t=P.tot,acc=t.ans?Math.round(100*t.pts/t.ans):0,mastered=Object.values(P.q).filter(x=>x.ok>0).length;
+  return `<div class="top"><span class="pill">📊 Progress</span><button class="btn sm" data-a="quit">⏹ Menu</button></div>
+  <div class="card"><div class="row"><div class="big-score">${acc}%</div><div class="small mut">overall accuracy<br>${t.ans} answers · ${t.sess} sessions</div></div><div class="chips"><span class="pill">Independent ${t.ind}</span><span class="pill">With hints ${t.hint}</span><span class="pill">Gave up ${t.give}</span><span class="pill">Mastered ${mastered}/${BANK.length}</span><span class="pill">Best ${P.best.pct}% (${P.best.n} Qs)</span><span class="pill">Best streak ${P.bestStreak}</span></div></div>
+  <div class="card"><h3>Topic performance</h3>${T}</div>
+  <div class="card"><h3>🏅 Achievements</h3>${BADGES.map(b=>`<div class="badge ${P.badges[b[0]]?'':'off'}"><span class="ic">${b[1]}</span><div><b>${b[2]}</b><div class="small mut">${b[3]}</div></div></div>`).join('')}</div>
+  <div class="card"><b>Reset</b><div class="small mut">Buburahin ang lahat ng progress, scores, at achievements.</div><div class="btns"><button class="btn" data-a="reset">${RC?'⚠️ Sigurado ka? I-click ulit para i-reset':'🗑️ Reset progress'}</button>${RC?'<button class="btn" data-a="prog">Cancel</button>':''}</div></div>`}
+
+function render(top){hdr();const m=$('#main');
+  m.innerHTML=V==='home'?vHome():V==='quiz'?vQuiz():V==='res'?vRes():V==='cards'?vCards():V==='notes'?vNotes():vProg();
+  if(V==='quiz'){const el=$('#fbin');if(el&&!A().done){try{el.focus({preventScroll:true})}catch(e){}}}
+  if(top)window.scrollTo(0,0)}
+
+/* ===== EVENTS ===== */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const f=ACT[t.dataset.a];if(f){if(t.dataset.a==='next2'&&V!=='quiz')return;f(t.dataset)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.cfg){P.cfg[t.dataset.cfg]=t.value;save();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='fbin'&&V==='quiz'&&G.mode!=='mock')ACT.check()});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='fbin'&&V==='quiz'){const a=A();if(!a.done){a.txt=e.target.value;if(G.mode==='mock')persist()}}});
+render(true);
+
+</script>
+</body>
+</html>
